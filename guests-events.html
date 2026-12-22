@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Xanadu 3 Guests & Events</title>
+<title>Xanadu Guests & Events</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -264,7 +264,7 @@ $('save').onclick = () => { const e = cur || { id: Date.now().toString(36) }; FI
   if (!e.name || !e.d1) return msg('Add a name and a start date.', true); if (e.d2 && e.d2 < e.d1) return msg('The end date is before the start date.', true);
   if (!cur) S.push(e); save(); render(); setForm(e); msg('Saved. Use Email Brief to send it to Jake, SJC and security.'); };
 $('new').onclick = () => { setForm(null); msg(''); };
-$('backup').onclick = async () => msg(SolaceSaved(await SolaceSave('Xanadu 3 Guests and Events Backup ' + ymd(new Date()) + '.json', new Blob([JSON.stringify(S)],{type:'application/json'}), 'json'), 'Backup'));
+$('backup').onclick = async () => msg(SolaceSaved(await SolaceSave('Xanadu Guests and Events Backup ' + ymd(new Date()) + '.json', new Blob([JSON.stringify(S)],{type:'application/json'}), 'json'), 'Backup'));
 $('restore').onchange = async ev => { const f = ev.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); if (!Array.isArray(d)) throw 0; S = d; save(); render(); msg('Backup restored.'); } catch(x){ msg('That file isn’t a Guests and Events backup.', true); } ev.target.value=''; };
 setForm(null); render();
 

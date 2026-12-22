@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Xanadu 3 Staff Schedule</title>
+<title>Xanadu Staff Schedule</title>
 <meta name="description" content="A weekly housekeeping duty schedule for two houses with AM, PM and event shifts. Pick who is on each shift, then download a calendar file and email it to the owner, the manager and security so everyone knows who is on duty. Soft blue and white grid.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -346,7 +346,7 @@ $('ics').onclick = async () => {
   if (!dl) return msg('Downloads aren’t available here.', true);
   const list = shifts(); if (!list.length && !TO_LIST.length) return msg('Nobody is scheduled this week yet.', true);
   const now = new Date(), stamp = now.toISOString().replace(/[-:]/g,'').slice(0,15) + 'Z';
-  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Xanadu 3 LLC//Staff Schedule//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Xanadu 3 Staff Schedule','BEGIN:VTIMEZONE','TZID:America/Los_Angeles','BEGIN:DAYLIGHT','TZOFFSETFROM:-0800','TZOFFSETTO:-0700','TZNAME:PDT','DTSTART:19700308T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:-0700','TZOFFSETTO:-0800','TZNAME:PST','DTSTART:19701101T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE'];
+  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Xanadu 3 LLC//Staff Schedule//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Xanadu Staff Schedule','BEGIN:VTIMEZONE','TZID:America/Los_Angeles','BEGIN:DAYLIGHT','TZOFFSETFROM:-0800','TZOFFSETTO:-0700','TZNAME:PDT','DTSTART:19700308T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:-0700','TZOFFSETTO:-0800','TZNAME:PST','DTSTART:19701101T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE'];
   list.forEach(s => { const day = ymd(dayDate(s.i)).replace(/-/g,''); const t = x => x.replace(':','') + '00';
     L.push('BEGIN:VEVENT','UID:solace-' + ymd(dayDate(s.i)) + '-' + s.c[0] + '@solacemgmt','DTSTAMP:' + stamp,
       'DTSTART;TZID=America/Los_Angeles:' + day + 'T' + t(s.c[4]), 'DTEND;TZID=America/Los_Angeles:' + day + 'T' + t(s.c[5]),
