@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xanadu Calendar Invite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F3F7FA,#0F1720);--card:light-dark(#FFFFFF,#16212C);--ink:light-dark(#22313F,#E6EDF3);--mut:light-dark(#5F6F7D,#9FB0BF);--line:light-dark(#DCE4EB,#2A3A49);--fld:light-dark(#FFFFFF,#1B2834);--acc:light-dark(#3C7DB4,#6AA8DD);--accbg:light-dark(#DCEAF5,#1D3A55);--accink:light-dark(#1F4F78,#B9D7F1);--flagbg:light-dark(#FBE8DF,#3A2418);--flagink:light-dark(#8A3F1E,#F2B59A);--okbg:light-dark(#E2F3EA,#173326);--okink:light-dark(#1E6B45,#8FD9B1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+header,main{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding-top:28px}
+h1{font-weight:700;letter-spacing:-.01em;font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 6px}
+header p{margin:0;color:var(--mut);max-width:72ch}
+.who{display:inline-block;margin-top:10px;background:var(--accbg);color:var(--accink);border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 18px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+h2{font-size:22px;margin:26px 0 8px}
+h3{font-size:16px;margin:18px 0 6px;color:var(--accink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px}
+.span2{grid-column:span 2}.full{grid-column:1/-1}
+@media(max-width:760px){form{grid-template-columns:1fr 1fr}.span2{grid-column:1/-1}}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--fld);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--accbg);outline-offset:0;border-color:var(--acc)}
+button{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff}
+button.sm{min-height:36px;padding:0 12px;font-size:14px}
+button.ok{background:var(--okbg);color:var(--okink);border-color:transparent}
+button.no{background:var(--flagbg);color:var(--flagink);border-color:transparent}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 6px}
+.wk{font-weight:700;font-size:22px;margin-right:auto}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.item .t{font-weight:700}
+.item .m{color:var(--mut);font-size:14px}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:600;margin-right:6px;background:var(--accbg);color:var(--accink)}
+.pill.rp{background:var(--fld);border:1px solid var(--line);color:var(--ink)}
+.pill.roll{background:var(--flagbg);color:var(--flagink)}
+.pill.done{background:var(--okbg);color:var(--okink)}
+.empty{color:var(--mut);font-size:15px;padding:6px 2px}
+#msg{font-weight:600;min-height:24px;margin:8px 0}#msg.err{color:var(--flagink)}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.sum span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px}
+.sum .bad{background:var(--flagbg);color:var(--flagink);border-color:transparent}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font:14px/1.5 ui-monospace,Menlo,monospace;max-height:420px;overflow:auto}
+.foot{color:var(--mut);font-size:14px;margin:34px 0 40px}
+[hidden]{display:none!important}
+
+fieldset{border:0;margin:0;padding:0}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0}
+.sec h2{margin:0 0 10px;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.rb{display:flex;flex-wrap:wrap;gap:6px}
+.rb label{margin:0;font-weight:500;font-size:14px}
+.rb input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.rb span{display:inline-flex;align-items:center;min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:var(--fld);cursor:pointer}
+.rb input:checked+span{background:var(--accbg);color:var(--accink);border-color:var(--acc);font-weight:700}
+.rb input:focus-visible+span{outline:3px solid var(--accbg)}
+.hint{font-weight:400;color:var(--mut)}
+.rating{border-top:1px solid var(--line);padding-top:10px}
+.rating:first-of-type{border-top:0;padding-top:0}
+.list .item{grid-template-columns:minmax(0,1fr) auto}
+.page form{display:block}
+.page .sec{padding:20px 22px;margin:14px 0}
+.page .grid{gap:14px 18px;align-items:start}
+.page .grid>div>label:first-child{min-height:0}
+.page .nav{justify-content:flex-start}
+.page .nav .wk{margin-right:auto;font-size:22px;font-weight:700}
+.page .rating{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.page .rating:first-child{border-top:0;padding-top:4px}
+.page .rating>label{margin:0}
+.page .rating .hint{display:block;font-size:13px}
+.page .rb{gap:8px}
+.page .rb span{min-height:38px;white-space:nowrap}
+.page .out{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:14px 0}
+.page .out h3{margin:0 0 6px;font-size:15px}
+.page .out p{margin:0 0 14px}
+.page .out pre{margin:0;max-height:480px}
+.page .autobox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.page .autohd{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-bottom:10px}
+.page .autohd .sm{margin-left:auto}
+.page .tag{background:var(--accbg);color:var(--accink);font-weight:700;font-size:12px;border-radius:999px;padding:2px 9px}
+.page .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px}
+.page .autonote{margin:8px 0 0;font-size:13px;color:var(--mut)}
+@media(max-width:700px){.page .g3{grid-template-columns:1fr}}
+.page .item.w-u{border-left:5px solid #b91c1c} .page .item.w-u .m{color:#b91c1c;font-weight:600}
+.page .item.w-n{border-left:5px solid #b45f00} .page .item.w-n .m{color:#b45f00;font-weight:600}
+.page .item.w-g{border-left:5px solid #2f7d4f}
+.page .rb input[value="Unsatisfactory"]:checked+span{background:#fde8e8;color:#b91c1c;border-color:#b91c1c}
+.page .rb input[value="Needs Improvement"]:checked+span{background:#fff1dc;color:#b45f00;border-color:#b45f00}
+.htag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin-right:8px;vertical-align:2px}
+.hs.bh,.hcol.bh{color:#0C447C}.hs.mb,.hcol.mb{color:#2a7bcf}
+.hs.bh .htag,.pill.bh{background:#E6F1FB;color:#0C447C}.hs.mb .htag,.pill.mb{background:#dcecfb;color:#185FA5}
+.sec.bh{border-left:5px solid #0C447C}.sec.mb{border-left:5px solid #378ADD}
+@media (prefers-color-scheme:dark){.hs.bh,.hcol.bh{color:#85B7EB}.hs.mb,.hcol.mb{color:#9fd0ff}}
+:root[data-theme=dark] .hs.bh{color:#85B7EB} :root[data-theme=dark] .hs.mb{color:#9fd0ff}
+.page .vrow .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.page .vc{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 10px;font-size:13px;border:1px solid var(--line)}
+.page .vc b{font-weight:800}
+.page .vc.ok{background:#e6f4ea;color:#15733c;border-color:#b7dfc4} .page .vc.no{background:#fde8e8;color:#b91c1c;border-color:#f3c1c1}
+.page .vc.warn{background:#fff1dc;color:#b45f00;border-color:#f3d4a6} .page .vc.na{color:var(--mut)}
+.page .item.w-na{opacity:.75} .page .vrow .m{color:var(--mut)!important;font-weight:400!important}
+.page button.on{background:var(--accbg);color:var(--accink);border-color:var(--acc)}
+.page .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.page .btnrow button{flex:0 0 auto}
+@media(max-width:700px){.page .nav .wk{flex-basis:100%;margin-right:0} .page .rating{grid-template-columns:1fr} .page .sec,.page .out{padding:16px}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* Solace shared helpers: save files (lets you pick a folder such as OneDrive) and turn an email into a PDF */
+window.SolaceSave = async function (name, blob, kind) {
+  const types = kind === 'pdf' ? [{ description: 'PDF', accept: { 'application/pdf': ['.pdf'] } }]
+    : kind === 'ics' ? [{ description: 'Calendar file', accept: { 'text/calendar': ['.ics'] } }]
+    : kind === 'json' ? [{ description: 'Backup', accept: { 'application/json': ['.json'] } }] : undefined;
+  if (window.showSaveFilePicker && kind) {
+    try {
+      const h = await window.showSaveFilePicker({ suggestedName: name, id: 'solace-' + kind, startIn: 'documents', types });
+      const w = await h.createWritable(); await w.write(blob); await w.close(); return 'saved';
+    } catch (e) { if (e && e.name === 'AbortError') return 'cancel'; }
+  }
+  const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); return 'downloaded';
+};
+window.SolaceSaved = function (r, what) {
+  return r === 'saved' ? what + ' saved to the folder you picked.' : r === 'cancel' ? 'Not saved.' : what + ' downloaded to the Downloads folder.';
+};
+window.SolaceTextPdf = function (title, subtitle, text, colorOf) {
+  if (!window.jspdf) throw new Error('nopdf');
+  const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'letter' });
+  const W = 612, M = 54, B = 742; let y = 56;
+  const fix = s => String(s).replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/·/g, '-').replace(/…/g, '...').replace(/→/g, '->');
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(110);
+  doc.text('SOLACE MANAGEMENT, LLC  -  BEVERLY HILLS & MALIBU', M, y); y += 20;
+  doc.setTextColor(17); doc.setFont('helvetica', 'bold'); doc.setFontSize(16);
+  doc.splitTextToSize(fix(title), W - M * 2).forEach(l => { doc.text(l, M, y); y += 19; });
+  if (subtitle) { doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(90); doc.text(fix(subtitle), M, y); y += 8; }
+  doc.setDrawColor(60); doc.setLineWidth(1); doc.line(M, y, W - M, y); y += 18;
+  fix(text).split('\n').forEach(line => {
+    const head = /^===/.test(line) || (/^[A-Z0-9 ()'&/,.-]{4,}$/.test(line.trim()) && line.trim() === line.trim().toUpperCase() && /[A-Z]/.test(line));
+    const t = line.replace(/^=== | ===$/g, '');
+    doc.setFont('helvetica', head ? 'bold' : 'normal'); doc.setFontSize(head ? (line.startsWith('===') ? 12 : 10) : 10); doc.setTextColor(head ? 17 : 40);
+    const cc = colorOf && colorOf(line); if (cc) { doc.setTextColor(...cc); if (!head) doc.setFont('helvetica', 'bold'); }
+    if (head && line.startsWith('===')) y += 4;
+    const ind = /^\s+/.test(line) ? 14 : 0;
+    const parts = t.trim() ? doc.splitTextToSize(t.trim(), W - M * 2 - ind) : [''];
+    parts.forEach(p => { if (y > B) { doc.addPage(); y = 56; } doc.text(p, M + ind, y); y += t.trim() ? 13.5 : 7; });
+  });
+  const n = doc.getNumberOfPages();
+  for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(130); doc.text('Xanadu 3 LLC  -  Confidential', M, 770); doc.text(i + ' / ' + n, W - M, 770, { align: 'right' }); }
+  return doc.output('blob');
+};
+window.SolaceSecurity = {
+  get() { try { const s = JSON.parse(localStorage.getItem('solace-staff-schedule:settings/recipients') || 'null'); return (s && s.security) || localStorage.getItem('solace-security-email') || ''; } catch (e) { return ''; } },
+  set(v) { try { localStorage.setItem('solace-security-email', v); const s = JSON.parse(localStorage.getItem('solace-staff-schedule:settings/recipients') || '{}') || {}; s.security = v; localStorage.setItem('solace-staff-schedule:settings/recipients', JSON.stringify(s)); } catch (e) {} }
+};
+
+</script>
+</head>
+<body class="page">
+<header>
+  <h1>Calendar Invite</h1>
+  <p>Drag in an email to fill it in, or type it in four steps. Then tap Open in Outlook to Send, and guests get a real invite from your calendar.</p>
+  <div class="who">Personal Assistant Forms · For SJC</div>
+</header>
+<main>
+<div id="msg" role="status"></div>
+
+<form id="f" autocomplete="off">
+<div class="sec" style="border-left:5px solid #0C447C"><h2>Start From an Email <span class="hint" style="font-size:14px;font-weight:500">(optional)</span></h2>
+<div id="drop" style="border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;cursor:pointer;background:var(--bg)"><b>Drag an email here</b><br><span class="hint">from Mail or Outlook, or tap to pick a saved email (.eml)</span><input type="file" id="emlf" accept=".eml,message/rfc822,.txt" hidden></div>
+<label for="paste" style="margin-top:12px">Or paste the email text</label><textarea id="paste" rows="3" placeholder="Paste the whole email, including From and To if you can"></textarea>
+<div class="btnrow" style="margin:10px 0 0"><button type="button" id="fill">Fill In From Email</button></div>
+</div>
+<div class="sec"><h2>1. What</h2>
+<label for="ti">Title</label><input id="ti" placeholder="e.g. Lunch with David" style="font-size:18px">
+</div>
+<div class="sec"><h2>2. When</h2>
+<div class="grid">
+<div><label for="d">Date</label><input id="d" type="date" style="font-size:18px"></div>
+<div><label for="st">Start time</label><input id="st" type="time" step="900" style="font-size:18px"></div>
+</div>
+<label style="margin-top:14px">How long</label><div id="dur_rb"></div>
+<label style="margin-top:14px;display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" id="allday" style="width:22px;height:22px;min-height:0"> All day</label>
+</div>
+<div class="sec"><h2>3. Where</h2>
+<div id="loc_rb"></div>
+<input id="where" style="margin-top:10px;font-size:17px" placeholder="Address, phone number or video link">
+</div>
+<div class="sec"><h2>4. Who</h2>
+<label for="who">Guest emails <span class="hint">Separate with commas</span></label><input id="who" type="email" multiple style="font-size:17px" placeholder="name@example.com, name2@example.com">
+<div id="recent" style="margin-top:10px"></div>
+<label for="notes" style="margin-top:14px">Notes for guests <span class="hint">(optional)</span></label><textarea id="notes" rows="3"></textarea>
+</div>
+<div class="btnrow"><button type="button" class="go" id="ol" style="font-size:18px;min-height:52px">Open in Outlook to Send</button><button type="button" id="ics">Download Calendar File</button><button type="button" id="clear">Start Over</button></div>
+<p class="autonote">Open in Outlook opens a new event with everything filled in. Check it and tap Send: the guests get a real invite from your calendar. The calendar file is for adding it on a phone or sending it another way.</p>
+</form>
+
+<p class="foot">Xanadu 3 LLC · Beverly Hills (1014 N. Roxbury Drive) and Malibu (26814 Malibu Cove Colony). Drafts save in this browser on this computer.</p>
+</main>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const monday = d => { const x = new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate()-((x.getDay()+6)%7)); return x; };
+const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const range = w => { const e = addDays(w,6), o = {month:'short',day:'numeric'}; return w.toLocaleDateString('en-US',o)+' to '+e.toLocaleDateString('en-US',o)+', '+e.getFullYear(); };
+function msg(t,e){ $('msg').textContent = t; $('msg').className = e ? 'err' : ''; window.scrollTo({top:0,behavior:'smooth'}); }
+function el(tag, props, ...kids){ const e = document.createElement(tag); for (const k in props||{}){ if (k==='text') e.textContent = props[k]; else if (k.startsWith('on')) e[k] = props[k]; else e.setAttribute(k, props[k]); } e.append(...kids.filter(x=>x!=null)); return e; }
+const val = id => { const e = $(id); if (!e) { const r = document.querySelector('input[name="'+id+'"]:checked'); return r ? r.value : ''; } return (e.value||'').trim(); }
+function openMail(to, subject, body){ location.href = 'mailto:'+to.join(',')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body); }
+function radios(name, opts){ return el('div',{class:'rb',role:'radiogroup'}, ...opts.map(o => el('label',null, el('input',{type:'radio',name,value:o}), el('span',{text:o})))); }
+
+const LOCS = [["Beverly Hills house", "1014 N. Roxbury Drive, Beverly Hills, CA 90210"], ["Malibu house", "26814 Malibu Cove Colony, Malibu, CA 90265"], ["Phone call", ""], ["Video call", ""], ["Somewhere else", ""]], DUR = [['30 min',30],['1 hour',60],['1.5 hours',90],['2 hours',120],['3 hours',180]], K = 'solace-invite-draft', RK = 'solace-invite-recent';
+$('dur_rb').append(radios('dur', DUR.map(x => x[0]))); $('loc_rb').append(radios('loc', LOCS.map(x => x[0])));
+function setR(n,v){ document.querySelectorAll('input[name="'+n+'"]').forEach(i => i.checked = i.value === v); }
+document.querySelectorAll('input[name="loc"]').forEach(i => i.addEventListener('change', () => { const l = LOCS.find(x => x[0] === i.value); $('where').value = l[1]; $('where').placeholder = i.value === 'Phone call' ? 'Phone number' : i.value === 'Video call' ? 'Video link' : 'Address'; keep(); }));
+const F = ['ti','d','st','where','who','notes'];
+function keep(){ const s = {}; F.forEach(i => s[i] = $(i).value); s.dur = val('dur'); s.loc = val('loc'); s.allday = $('allday').checked; try { localStorage.setItem(K, JSON.stringify(s)); } catch(e){} }
+function load(){ let s = {}; try { s = JSON.parse(localStorage.getItem(K)) || {}; } catch(e){} F.forEach(i => $(i).value = s[i] || ''); setR('dur', s.dur || '1 hour'); setR('loc', s.loc || ''); $('allday').checked = !!s.allday; if (!s.d) $('d').value = ymd(new Date()); allday(); }
+function allday(){ const a = $('allday').checked; $('st').disabled = a; document.querySelectorAll('input[name="dur"]').forEach(i => i.disabled = a); }
+$('allday').addEventListener('change', allday);
+$('f').addEventListener('input', keep); $('f').addEventListener('change', keep);
+const recent = () => { try { return JSON.parse(localStorage.getItem(RK)) || []; } catch(e){ return []; } };
+function drawRecent(){ const r = recent(); $('recent').replaceChildren(...(r.length ? [el('div',{class:'hint',style:'font-size:13px;margin-bottom:6px',text:'Tap to add:'}), el('div',{class:'rb'}, ...r.map(e => el('button',{type:'button',class:'sm',text:e,onclick:()=>{ const cur = emails(); if (!cur.includes(e)) { $('who').value = cur.concat(e).join(', '); keep(); } }})))] : [])); }
+const emails = () => val('who').split(/[,;\s]+/).map(x => x.trim()).filter(x => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x));
+function times(){ const d = $('d').value; if ($('allday').checked) { const s = new Date(d + 'T00:00'), e = new Date(s); e.setDate(e.getDate()+1); return {s, e, all:true}; }
+  const s = new Date(d + 'T' + $('st').value), mins = (DUR.find(x => x[0] === val('dur')) || DUR[1])[1]; return {s, e: new Date(s.getTime() + mins*60000), all:false}; }
+function ok(){ const miss = []; if (!val('ti')) miss.push('Title'); if (!$('d').value) miss.push('Date'); if (!$('allday').checked && !$('st').value) miss.push('Start time');
+  const bad = val('who') && val('who').split(/[,;\s]+/).filter(Boolean).filter(x => !emails().includes(x)); if (bad && bad.length) miss.push('check these emails: ' + bad.join(', '));
+  if (miss.length) { msg('Fill in: ' + miss.join(', ') + '.', true); return false; } return true; }
+function where(){ const l = val('loc'), w = val('where'); if (l === 'Beverly Hills house' || l === 'Malibu house') return l.replace(' house','') + ' house, ' + w; return w || (l === 'Somewhere else' ? '' : l); }
+function remember(){ const r = recent().filter(x => !emails().includes(x)); try { localStorage.setItem(RK, JSON.stringify(emails().concat(r).slice(0,12))); } catch(e){} drawRecent(); }
+$('ol').onclick = () => { if (!ok()) return; const t = times(); const iso = d => d.toISOString().slice(0,19) + 'Z';
+  const p = new URLSearchParams({path:'/calendar/action/compose', rru:'addevent', subject: val('ti'), startdt: t.all ? $('d').value : iso(t.s), enddt: t.all ? ymd(t.e) : iso(t.e), allday: t.all ? 'true' : 'false', location: where(), body: val('notes')});
+  if (emails().length) p.set('to', emails().join(','));
+  remember(); window.open('https://outlook.office.com/calendar/0/deeplink/compose?' + p.toString(), '_blank');
+  msg('Outlook opened in a new tab. Check the details and tap Send.'); };
+$('ics').onclick = async () => { if (!ok()) return; const t = times();
+  const z = d => d.toISOString().replace(/[-:]/g,'').slice(0,15) + 'Z', dd = d => ymd(d).replace(/-/g,''), esc = s => (s||'').replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g,'\\n');
+  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Xanadu 3 LLC//Calendar Invite//EN','CALSCALE:GREGORIAN','METHOD:' + (emails().length ? 'REQUEST' : 'PUBLISH'),'BEGIN:VEVENT',
+    'UID:' + Date.now().toString(36) + Math.random().toString(36).slice(2,8) + '@xanadu3', 'DTSTAMP:' + z(new Date()),
+    t.all ? 'DTSTART;VALUE=DATE:' + dd(t.s) : 'DTSTART:' + z(t.s), t.all ? 'DTEND;VALUE=DATE:' + dd(t.e) : 'DTEND:' + z(t.e),
+    'SUMMARY:' + esc(val('ti'))];
+  if (where()) L.push('LOCATION:' + esc(where())); if (val('notes')) L.push('DESCRIPTION:' + esc(val('notes')));
+  if (emails().length) { L.push('ORGANIZER;CN=SJC:mailto:sjc@clooco.com'); emails().forEach(e => L.push('ATTENDEE;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:' + e)); }
+  L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:' + esc(val('ti')),'TRIGGER:-PT30M','END:VALARM','END:VEVENT','END:VCALENDAR');
+  remember(); const name = val('ti').replace(/[^A-Za-z0-9 _.-]+/g,'').trim().slice(0,60) || 'Invite';
+  msg(SolaceSaved(await SolaceSave(name + ' ' + $('d').value + '.ics', new Blob([L.join('\r\n')], {type:'text/calendar'}), 'ics'), 'Calendar file')); };
+$('clear').onclick = () => { try { localStorage.removeItem(K); } catch(e){} load(); msg(''); };
+load(); drawRecent();
+
+const ME = ['sjc@clooco.com'];
+function qp(t){ return t.replace(/=\r?\n/g,'').replace(/=([0-9A-F]{2})/gi,(m,h)=>String.fromCharCode(parseInt(h,16))); }
+function mimeWord(t){ return t.replace(/=\?[^?]+\?([BQ])\?([^?]*)\?=/gi,(m,enc,x)=>{ try { return enc.toUpperCase()==='B' ? decodeURIComponent(escape(atob(x))) : qp(x.replace(/_/g,' ')); } catch(e){ return x; } }); }
+function parseEmail(raw){
+  raw = raw.replace(/\r\n/g,'\n'); let head = '', body = raw;
+  const m = raw.match(/^([\s\S]*?)\n\n([\s\S]*)$/); if (m && /^(from|to|subject|date|received|return-path|mime-version|message-id):/im.test(m[1])) { head = m[1].replace(/\n[ \t]+/g,' '); body = m[2]; }
+  const H = k => { const r = head.match(new RegExp('^' + k + ':\\s*(.*)$','im')) || raw.match(new RegExp('^' + k + ':\\s*(.*)$','im')); return r ? mimeWord(r[1].trim()) : ''; };
+  if (/content-transfer-encoding:\s*quoted-printable/i.test(raw)) body = qp(body);
+  if (/content-transfer-encoding:\s*base64/i.test(raw)) { const b = body.match(/\n\n([A-Za-z0-9+\/=\n]{40,})/); if (b) { try { body = decodeURIComponent(escape(atob(b[1].replace(/\n/g,'')))); } catch(e){} } }
+  const plain = body.match(/content-type:\s*text\/plain[\s\S]*?\n\n([\s\S]*?)(\n--|$)/i); if (plain) body = plain[1];
+  body = body.replace(/<style[\s\S]*?<\/style>/gi,'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/p>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\n{3,}/g,'\n\n').trim();
+  const addr = (H('From') + ',' + H('To') + ',' + H('Cc') + ',' + H('Reply-To')).match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || [];
+  const guests = [...new Set(addr.map(x => x.toLowerCase()))].filter(x => !ME.includes(x));
+  return { subject: H('Subject').replace(/^((re|fw|fwd):\s*)+/i,''), guests, body };
+}
+function findWhen(t){ const out = {}; const now = new Date();
+  const MO = 'jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec';
+  let m = t.match(new RegExp('\\b(' + MO + ')[a-z]*\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s+(\\d{4}))?','i'));
+  if (m) { const mi = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(m[1].toLowerCase().slice(0,3)); let y = m[3] ? +m[3] : now.getFullYear(); let d = new Date(y, mi, +m[2]); if (!m[3] && d < new Date(now.getFullYear(), now.getMonth(), now.getDate())) d = new Date(y+1, mi, +m[2]); out.d = ymd(d); }
+  else if ((m = t.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/))) { let y = m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : now.getFullYear(); out.d = ymd(new Date(y, +m[1]-1, +m[2])); }
+  else if ((m = t.match(/\b(tomorrow)\b/i))) { const d = new Date(); d.setDate(d.getDate()+1); out.d = ymd(d); }
+  else if ((m = t.match(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i))) { const days = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday']; const d = new Date(); let n = (days.indexOf(m[1].toLowerCase()) - d.getDay() + 7) % 7 || 7; d.setDate(d.getDate()+n); out.d = ymd(d); }
+  m = t.match(/\b(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)\b/i);
+  if (m) { let h = +m[1] % 12; if (/p/i.test(m[3])) h += 12; out.st = String(h).padStart(2,'0') + ':' + (m[2] || '00'); }
+  else if ((m = t.match(/\b(noon)\b/i))) out.st = '12:00';
+  const link = t.match(/https?:\/\/[^\s<>"]*(zoom\.us|teams\.microsoft|meet\.google|webex)[^\s<>"]*/i); if (link) out.video = link[0];
+  return out; }
+function applyEmail(raw){ if (!raw || !raw.trim()) return msg('Drop an email or paste its text first.', true);
+  const e = parseEmail(raw), w = findWhen(e.subject + '\n' + e.body), got = [];
+  if (e.subject) { $('ti').value = e.subject; got.push('title'); }
+  if (e.guests.length) { const cur = emails(); $('who').value = [...new Set(cur.concat(e.guests))].join(', '); got.push(e.guests.length + ' guest' + (e.guests.length>1?'s':'')); }
+  if (w.d) { $('d').value = w.d; got.push('date'); } if (w.st) { $('st').value = w.st; $('allday').checked = false; allday(); got.push('time'); }
+  if (w.video) { setR('loc','Video call'); $('where').value = w.video; got.push('video link'); }
+  if (e.body) $('notes').value = e.body.slice(0, 1500);
+  keep(); msg(got.length ? 'Filled in: ' + got.join(', ') + '. Check everything, especially the date and time, before sending.' : 'Couldn’t find details in that email. Fill it in below.', !got.length); }
+const dz = $('drop');
+dz.onclick = () => $('emlf').click();
+['dragenter','dragover'].forEach(ev => dz.addEventListener(ev, x => { x.preventDefault(); dz.style.borderColor = '#0C447C'; }));
+['dragleave','drop'].forEach(ev => dz.addEventListener(ev, x => { x.preventDefault(); dz.style.borderColor = ''; }));
+dz.addEventListener('drop', async x => { const f = x.dataTransfer.files && x.dataTransfer.files[0]; if (f) { if (/\.msg$/i.test(f.name)) return msg('That’s an Outlook .msg file, which can’t be read here. Open the email, copy the text and paste it in the box instead.', true); return applyEmail(await f.text()); } const t = x.dataTransfer.getData('text/plain'); if (t) applyEmail(t); else msg('Nothing came through. Copy the email text and paste it in the box instead.', true); });
+$('emlf').onchange = async x => { const f = x.target.files[0]; if (f) applyEmail(await f.text()); x.target.value = ''; };
+$('fill').onclick = () => applyEmail($('paste').value);
+
+})();
+</script>
+</body>
+</html>
