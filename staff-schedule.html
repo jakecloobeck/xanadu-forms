@@ -79,8 +79,9 @@ td.dup select{border:2px solid var(--red);color:var(--red);font-weight:700}
   <div id="msg" role="status"></div>
   <div class="scroll"><table id="grid"></table></div>
   <div class="sum" id="sum"></div>
-  <h2 style="font-weight:700;font-size:24px;margin:30px 0 4px">Time Off</h2>
-  <p style="color:var(--mut);margin:0 0 10px">When time off is approved, log it here. It shows as Off on the schedule, goes in Friday’s email and calendar file, and you can save a calendar file for it right away.</p>
+  <h2 id="timeoff" style="font-weight:700;font-size:24px;margin:30px 0 4px">Time Off</h2>
+  <div id="to_req" hidden style="background:#FFF1DC;border:1px solid #F3D4A6;color:#6B4A1F;border-radius:14px;padding:12px 16px;margin:8px 0 12px;font-weight:600"></div>
+  <p style="color:var(--mut);margin:0 0 10px">Requests from the Housekeeper Home fill in here. Send each one to Jake for approval, then log it once he approves. It shows as Off on the schedule, goes in Friday’s email and calendar file, and you can save a calendar file for it right away.</p>
   <div class="tobox" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px">
     <div><label class="tl" for="to_emp">Housekeeper</label><select id="to_emp"></select></div>
     <div><label class="tl" for="to_from">First day off</label><input id="to_from" type="date"></div>
@@ -88,7 +89,7 @@ td.dup select{border:2px solid var(--red);color:var(--red);font-weight:700}
     <div><label class="tl" for="to_type">Type</label><select id="to_type"><option>Vacation</option><option>Sick</option><option>Personal</option><option>Bereavement</option><option>Other</option></select></div>
     <div><label class="tl" for="to_cover">Who is covering</label><input id="to_cover" placeholder="Name"></div>
     <div><label class="tl" for="to_note">Notes</label><input id="to_note" placeholder="Optional"></div>
-    <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="go" id="to_add">Log Approved Time Off</button></div>
+    <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="to_ask">1. Send to Jake for Approval</button><button type="button" class="go" id="to_add">2. Jake Approved: Log It</button></div>
   </div>
   <div id="to_list" style="margin-top:10px"></div>
   <style>.tl{display:block;font-weight:600;font-size:14px;margin-bottom:4px}@media(max-width:700px){.tobox{grid-template-columns:1fr!important}}.toi{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px}.toi .m{color:var(--mut);font-size:14px}.offline{display:block;font-size:13px;color:var(--flagink);margin-top:4px}</style>
@@ -400,6 +401,19 @@ $('wa_daybtn').onclick = () => { const i = +$('wa_day').value; waShow('*' + WT[W
 $('wa_week').onclick = () => { const T = WT[WL]; waShow('*' + T.title + ' · ' + wdate(dayDate(0)) + ' ' + T.to + ' ' + wdate(dayDate(6)) + '*\n\n' + DAYS.map((d,i) => waDay(i)).join('\n\n')); };
 ['prev','now','next'].forEach(id => $(id).addEventListener('click', () => setTimeout(waDays, 50)));
 build(); toRender(); fill(); waLang(WL);
+// ---- time off approvals ----
+(function(){ const q = new URLSearchParams(location.search); if (!q.get('timeoff')) return;
+  const emp = q.get('emp') || '', map = {'Something else':'Other'}, type = map[q.get('type')] || q.get('type') || 'Vacation';
+  if (EMP.includes(emp)) $('to_emp').value = emp; if (q.get('from')) $('to_from').value = q.get('from'); $('to_to').value = q.get('to') || q.get('from') || '';
+  if ([...$('to_type').options].some(o => o.value === type)) $('to_type').value = type; $('to_note').value = q.get('note') || '';
+  $('to_req').hidden = false; $('to_req').textContent = 'Time off request from ' + (emp || 'a housekeeper') + '. Step 1: tap Send to Jake for Approval. Step 2: when Jake approves, tap Jake Approved: Log It.';
+  setTimeout(() => $('timeoff').scrollIntoView({behavior:'smooth'}), 300); })();
+$('to_ask').onclick = () => { const emp = $('to_emp').value, f = $('to_from').value, t = $('to_to').value || f;
+  if (!emp || !f) return msg('Pick the housekeeper and the first day off.', true);
+  const fd = d => new Date(d + 'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+  const B = ['Hi Jake,', '', 'Time off request for your approval:', '', '- Housekeeper: ' + emp, '- Type: ' + $('to_type').value, '- Days off: ' + fd(f) + (t !== f ? ' to ' + fd(t) : ''), '- Who would cover: ' + ($('to_cover').value.trim() || 'Not set yet'), '- Notes: ' + ($('to_note').value.trim() || 'None'), '', 'Please reply Approved or Not approved.', '', 'Thank you,', 'Xanadu 3 LLC'];
+  const a = document.createElement('a'); a.href = 'mailto:jake@clooco.com?subject=' + encodeURIComponent('[Solace] Time Off Approval: ' + emp + ' - ' + $('to_type').value + ' - ' + f) + '&body=' + encodeURIComponent(B.join('\n')); document.body.append(a); a.click(); a.remove();
+  msg('Email to Jake opened. Send it. When he approves, come back and tap Jake Approved: Log It.'); };
 claude.use('downloads').then(d => { dl = d; }).catch(() => {});
 claude.use('db').then(d => { db = d; if (!d) { $('load').textContent = 'The shared schedule isn’t available. Make sure you are signed in and this page was shared with you.'; return; } load(); d.doc('settings/recipients').get().then(s => { if (s.exists && s.data().security && !$('sec').value) $('sec').value = s.data().security; }).catch(() => {}); }).catch(() => { $('load').textContent = 'The shared schedule isn’t available.'; });
 }

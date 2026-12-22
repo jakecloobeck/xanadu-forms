@@ -154,17 +154,19 @@ document.querySelectorAll('.back').forEach(b => b.onclick = () => show('home'));
 $('l_en').onclick = () => lang('en'); $('l_es').onclick = () => lang('es');
 const EN = T.en, house = i => EN.houses[i];
 function fail(sec, k){ const e = $(sec).querySelector('.err'); e.textContent = T[L][k]; e.hidden = false; window.scrollTo(0,0); return false; }
-function mail(subject, lines){ location.href = 'mailto:' + KELLY + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n')); setTimeout(() => show('done'), 400); }
+function mail(subject, lines, cc){ location.href = 'mailto:' + KELLY + '?' + (cc ? 'cc=' + cc + '&' : '') + 'subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n')); setTimeout(() => show('done'), 400); }
 const tag = i => i === 1 ? 'MB' : 'BH', note = () => L === 'es' ? ['(Sent in Spanish. Typed notes may be in Spanish.)', ''] : [];
 document.querySelectorAll('[data-send]').forEach(b => b.onclick = () => {
   const k = b.dataset.send, sec = 's_' + k, p = pick[sec] || {};
   if (k === 'broke') { if (p.house == null) return fail(sec,'e_house'); if (p.kind == null) return fail(sec,'e_kind');
-    mail('[Solace] Something Broke: ' + EN.kinds[p.kind] + ' - ' + house(p.house) + ' - ' + first(me), [...note(), '- From: ' + me, '- House: ' + house(p.house), '- What: ' + EN.kinds[p.kind], '', 'DETAILS', $('broke_txt').value.trim() || 'None given', '', 'Sent from the housekeeper page. Reply to ' + first(me) + ' if you need a photo.']); }
+    const det = $('broke_txt').value.trim(), link = 'https://jakecloobeck.github.io/xanadu-forms/project-review.html?' + new URLSearchParams({repair:'1', house:house(p.house), what:EN.kinds[p.kind] + (det ? ': ' + det : ''), by:me}).toString();
+    mail('[Solace] Something Broke: ' + EN.kinds[p.kind] + ' - ' + house(p.house) + ' - ' + first(me), [...note(), '- From: ' + me, '- House: ' + house(p.house), '- What: ' + EN.kinds[p.kind], '', 'DETAILS', det || 'None given', '', 'TO ADD IT TO REPAIRS AND BOOK A VENDOR, OPEN THIS LINK:', link, '', 'Reply to ' + first(me) + ' if you need a photo.']); }
   if (k === 'low') { const it = (p.items || []).map(i => EN.items[i]); if (p.house == null) return fail(sec,'e_house'); if (!it.length && !$('low_txt').value.trim()) return fail(sec,'e_items');
     mail('[Solace] Running Low: ' + house(p.house) + ' - ' + first(me), [...note(), '- From: ' + me, '- House: ' + house(p.house), '', 'RUNNING LOW', ...it.map(x => '- ' + x), ...($('low_txt').value.trim() ? ['', 'NOTES', $('low_txt').value.trim()] : [])]); }
   if (k === 'off') { if (p.type == null) return fail(sec,'e_type'); const f = $('off_from').value, t = $('off_to').value || $('off_from').value; if (!f) return fail(sec,'e_dates');
     const fd = d => new Date(d + 'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
-    mail('[Solace] Time Off Request: ' + first(me) + ' - ' + EN.types[p.type] + ' - ' + f, [...note(), '- From: ' + me, '- Type: ' + EN.types[p.type], '- Days off: ' + fd(f) + (t !== f ? ' to ' + fd(t) : ''), '', 'NOTES', $('off_txt').value.trim() || 'None', '', 'Not approved until confirmed. Log it on the Staff Schedule once approved.']); }
+    const link = 'https://jakecloobeck.github.io/xanadu-forms/staff-schedule.html?' + new URLSearchParams({timeoff:'1', emp:me, from:f, to:t, type:EN.types[p.type], note:$('off_txt').value.trim()}).toString() + '#timeoff';
+    mail('[Solace] Time Off Request: ' + first(me) + ' - ' + EN.types[p.type] + ' - ' + f, [...note(), '- From: ' + me, '- Type: ' + EN.types[p.type], '- Days off: ' + fd(f) + (t !== f ? ' to ' + fd(t) : ''), '', 'NOTES', $('off_txt').value.trim() || 'None', '', 'TO SEND IT TO JAKE FOR APPROVAL, OPEN THIS LINK:', link, '', 'Not approved until Jake approves.']); }
 });
 lang(L); show(me ? 'home' : 'who');
 })();
