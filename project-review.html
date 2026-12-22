@@ -150,7 +150,7 @@ window.SolaceSecurity = {
         <div><label for="f_house">House</label><select id="f_house"><option>Beverly Hills</option><option>Malibu</option></select></div>
         <div><label for="f_date">Date</label><input id="f_date" type="date" required></div>
         <div><label for="f_time">Arrival time <span style="font-weight:400;color:var(--mut)">(optional)</span></label><input id="f_time" type="time"></div>
-        <div class="span2"><label for="f_who" id="l_who">Vendor</label><input id="f_who" required placeholder="e.g. JB Pools"></div>
+        <div class="span2"><label for="f_who" id="l_who">Vendor</label><input id="f_who" required placeholder="e.g. JB Pools" list="vbook" autocomplete="off"><datalist id="vbook"></datalist></div>
         <div class="span2"><label for="f_what" id="l_what">Work being done</label><input id="f_what" required placeholder="e.g. Weekly pool service"></div>
         <div class="span2"><label for="f_where">Where <span style="font-weight:400;color:var(--mut)">(room or area, optional)</span></label><input id="f_where" placeholder="e.g. Backyard, Master bath"></div>
         <div><label for="f_contact">Contact person</label><input id="f_contact" placeholder="Name"></div>
@@ -255,13 +255,23 @@ function row(i, withActions){
   const fin = el('input',{class:'cost',inputmode:'decimal',placeholder:'Final $','aria-label':'Final cost for '+label(i),value:i.final||''});
   fin.onchange = () => { i.final = fin.value.trim(); save(); render(); };
   files.append(fin);
-  const left = el('div',null, el('div',null,...pills), el('div',{class:'t',text:label(i)}), el('div',{class:'m',text:meta}), contact?el('div',{class:'m',text:'Contact: '+contact}):null, costs?el('div',{class:'m',text:costs}):null, files);
+  let book1 = null;
+  if (withActions && i.type !== 'order' && i.status !== 'done') {
+    const bd = el('input',{type:'date',value:i.date,'aria-label':'Visit date for '+label(i),style:'max-width:160px'}), bt = el('input',{type:'time',value:i.time||'','aria-label':'Visit time for '+label(i),style:'max-width:130px'});
+    const bv = el('input',{value:i.who||'',placeholder:'Vendor',list:'vbook','aria-label':'Vendor for '+label(i),style:'max-width:200px'});
+    book1 = el('div',{class:'btns',style:'margin-top:8px;align-items:center'}, el('span',{style:'font-size:13px;font-weight:700;color:var(--mut)',text:'Booked:'}), bv, bd, bt,
+      el('button',{class:'sm',type:'button',text:'Save',onclick:()=>{ const nw = bv.value.trim(); if (nw && nw !== i.who) { const v = book()[nw.toLowerCase()]; i.who = nw; if (v) { i.contact = i.contact || v.contact; i.phone = i.phone || v.phone; i.email = i.email || v.email; } }
+        if (bd.value) i.date = bd.value; i.time = bt.value; i.seq = (i.seq||0) + 1; save(); render(); msg('Saved. Tap Email Vendor or Calendar Invite on the job.'); }}));
+  }
+  const left = el('div',null, el('div',null,...pills), el('div',{class:'t',text:label(i)}), el('div',{class:'m',text:meta}), contact?el('div',{class:'m',text:'Contact: '+contact}):null, costs?el('div',{class:'m',text:costs}):null, book1, files);
   const right = el('div',{class:'btns'});
   if (withActions){
     if (i.status==='done') right.append(el('button',{class:'sm',type:'button',text:'Undo',onclick:()=>{ i.status='open'; delete i.doneOn; save(); render(); }}));
     else right.append(
       el('button',{class:'sm ok',type:'button',text:'Done',onclick:()=>{ i.status='done'; i.doneOn=ymd(new Date()); save(); render(); msg('Marked done. It goes in this week’s review.'); }}),
       el('button',{class:'sm no',type:'button',text:'Not done → next week',onclick:()=>{ moveItem(i, ymd(addDays(parse(i.date),7)), 'Not finished', ''); render(); msg('Moved to next week. It will show as rolling over in this week’s review.'); }}),
+      i.type!=='order' ? el('button',{class:'sm',type:'button',text:'Email Vendor',onclick:()=>vendorMail(i)}) : null,
+      i.type!=='order' ? el('button',{class:'sm',type:'button',text:'Calendar Invite',onclick:()=>vendorInvite(i)}) : null,
       el('button',{class:'sm',type:'button',text:'Reschedule',onclick:()=>{ openResched = openResched===i.id ? null : i.id; render(); }}));
   }
   right.append(el('button',{class:'sm',type:'button',text:'Delete','aria-label':'Delete '+label(i),onclick:()=>{ if (!confirmDel(i)) return; S.items=S.items.filter(x=>x!==i); save(); fdel(i.id+':proposal'); fdel(i.id+':invoice'); render(); }}));
@@ -428,9 +438,35 @@ $('f_type').onchange = () => { const t = $('f_type').value, v = t==='vendor', o 
 $('f').onsubmit = e => { e.preventDefault();
   const i = { id: Date.now().toString(36)+Math.random().toString(36).slice(2,6), type:$('f_type').value, house:$('f_house').value, date:$('f_date').value, time:$('f_time').value, who:$('f_who').value.trim(), what:$('f_what').value.trim(), where:$('f_where').value.trim(), cost:$('f_cost').value.trim(), final:$('f_final').value.trim(), contact:$('f_contact').value.trim(), phone:$('f_phone').value.trim(), email:$('f_email').value.trim(), paper:$('f_paper').value, status:'open', rolled:0, created:ymd(new Date()) };
   if (!i.date || !i.what || (i.type==='vendor' && !i.who)) return msg('Fill in the date, '+(i.type==='vendor'?'vendor and work.':'and what needs fixing.'), true);
-  S.items.push(i); save();
+  S.items.push(i); save(); bookSave(i);
   ['f_time','f_who','f_what','f_where','f_cost','f_final','f_contact','f_phone','f_email'].forEach(id=>$(id).value=''); $('f_paper').value='';
   msg('Added: '+label(i)+' on '+fmt(i.date)+'.'+(i.cost?' Tap Forward Proposal on it to send the proposal to Jake.':'')); render(); };
+
+// ---- vendor book: names from the Vendors page, contacts remembered on this computer ----
+const VB = 'solace-vendor-book'; let VNAMES = [];
+const book = () => { try { return JSON.parse(localStorage.getItem(VB)) || {}; } catch(e){ return {}; } };
+function bookSave(i){ if (!i.who || !(i.contact || i.phone || i.email)) return; const b = book(); b[i.who.toLowerCase()] = {name:i.who, contact:i.contact, phone:i.phone, email:i.email}; try { localStorage.setItem(VB, JSON.stringify(b)); } catch(e){} fillBook(); }
+function fillBook(){ const names = [...new Set([...Object.values(book()).map(v => v.name), ...VNAMES])].sort((a,b) => a.localeCompare(b)); $('vbook').replaceChildren(...names.map(n => el('option',{value:n}))); }
+fetch('vendors.html').then(r => r.text()).then(h => { const m = h.match(/const V = (\[[\s\S]*?\]);\n/); if (m) { VNAMES = JSON.parse(m[1]).map(v => v.n); fillBook(); } }).catch(() => {});
+fillBook();
+$('f_who').addEventListener('change', () => { const v = book()[$('f_who').value.trim().toLowerCase()]; if (!v) return; if (!$('f_contact').value) $('f_contact').value = v.contact || ''; if (!$('f_phone').value) $('f_phone').value = v.phone || ''; if (!$('f_email').value) $('f_email').value = v.email || ''; msg('Filled in ' + v.name + '’s contact from last time.'); });
+function vendorMail(i){ if (!i.email) return msg('No email saved for this vendor. Add it once in Add Vendor, Repair or Order (with the vendor’s name) and it will be remembered.', true);
+  const when = i.time ? fmt(i.date) + ' at ' + t12(i.time) : null;
+  const B = ['Hi ' + (i.contact || i.who || 'there') + ',', '',
+    (i.type === 'repair' ? 'We need a repair at one of our residences:' : 'Confirming a service visit:'), '',
+    '- What: ' + i.what, i.where ? '- Where: ' + i.where : null, '- Address: ' + ADDR[i.house], when && i.type !== 'repair' ? '- When: ' + when : null, '',
+    i.type === 'repair' ? 'Please reply with your earliest availability and a quote. A calendar invite will follow once the time is set.' : 'Please reply to confirm. A calendar invite will follow.',
+    i.paper ? 'Before your visit we also need: ' + i.paper.replace(' needed','') + '. Please send it to jake@clooco.com.' : null,
+    'All vendors check in with security at the gate with photo ID.', '', 'Thank you,', 'Xanadu 3 LLC'].filter(x => x !== null);
+  location.href = 'mailto:' + i.email + '?subject=' + encodeURIComponent((i.type === 'repair' ? 'Service request: ' : 'Visit confirmation: ') + i.what + ' - ' + i.house) + '&body=' + encodeURIComponent(B.join('\n'));
+  msg('Email to ' + (i.who || 'the vendor') + ' opened. When they reply with a time, fill in Booked on the job and tap Save, then Calendar Invite.'); }
+function vendorInvite(i){ if (!i.time) return msg('Set the visit time first: fill in Booked on the job, tap Save, then Calendar Invite.', true);
+  const [H,M] = i.time.split(':').map(Number), st = new Date(parse(i.date)); st.setHours(H, M, 0, 0); const en = new Date(st.getTime() + 2*3600e3);
+  const iso = d => d.toISOString().slice(0,19) + 'Z';
+  const p = new URLSearchParams({path:'/calendar/action/compose', rru:'addevent', subject:'Vendor: ' + (i.who || 'TBD') + ' · ' + i.what + ' · ' + i.house, startdt:iso(st), enddt:iso(en), location:ADDR[i.house], body:i.what + (i.where ? ' (' + i.where + ')' : '') + '\nCheck in with security at the gate with photo ID.' + (i.contact || i.phone ? '\nVendor contact: ' + [i.contact, i.phone].filter(Boolean).join(', ') : '')});
+  if (i.email) p.set('to', i.email);
+  window.open('https://outlook.office.com/calendar/0/deeplink/compose?' + p.toString(), '_blank');
+  msg('Outlook opened with the invite filled in' + (i.email ? ' and the vendor added' : '') + '. Add anyone else, then tap Send.'); }
 
 const tabs = {week:'p-week', add:'p-add', send:'p-send'};
 Object.keys(tabs).forEach(k => $('t-'+k).onclick = () => { Object.keys(tabs).forEach(j => { $('t-'+j).setAttribute('aria-selected', j===k); $(tabs[j]).hidden = j!==k; }); msg(''); render(); });
@@ -549,7 +585,7 @@ if (location.hash === '#send') $('t-send').click();
   $('f_what').value = q.get('what') || ''; $('f_where').value = q.get('where') || '';
   const b = document.createElement('div'); b.setAttribute('role','status');
   b.style.cssText = 'background:#FDE8E8;border:1px solid #F3C1C1;color:#8F1D1D;border-radius:14px;padding:12px 16px;margin:0 0 12px;font-weight:600';
-  b.textContent = 'Reported by ' + (q.get('by') || 'a housekeeper') + '. Tap Add It now so it’s on the list. Add the vendor and date once one is booked.';
+  b.textContent = 'Reported by ' + (q.get('by') || 'a housekeeper') + '. Pick the vendor to call (their contact fills in if you’ve used them before), then tap Add It. On the job, tap Email Vendor.';
   $('f').closest('.card').before(b); setTimeout(() => $('f_who').focus(), 300); })();
 })();
 </script>
