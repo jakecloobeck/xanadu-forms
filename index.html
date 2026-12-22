@@ -11,71 +11,65 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#F3F6FA;color:#1F2937;font:16px/1.45 Figtree,-apple-system,system-ui,sans-serif}
-main{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+body{margin:0;background:#0F2A47;color:#fff;font:16px/1.45 Figtree,-apple-system,system-ui,sans-serif;min-height:100vh}
+main{max-width:1160px;margin:0 auto;padding:32px 22px 56px}
 a{color:inherit}
-.head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;margin-bottom:20px}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5B6B80}
-h1{margin:4px 0 0;font-size:clamp(32px,5vw,44px);font-weight:800;color:#0F2A47;line-height:1.05}
-.search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #DCE3EC;border-radius:999px;padding:0 18px;height:52px;flex:0 1 420px;min-width:260px}
+.head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;margin-bottom:24px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9FC4EC}
+h1{margin:4px 0 0;font-size:clamp(32px,5vw,44px);font-weight:800;line-height:1.05}
+.search{display:flex;align-items:center;gap:10px;background:#fff;color:#1F2937;border-radius:999px;padding:0 18px;height:52px;flex:0 1 420px;min-width:260px}
 .search input{border:0;outline:0;font:inherit;font-size:16px;flex:1;background:transparent;min-width:0}
-.search:focus-within{border-color:#0C447C;box-shadow:0 0 0 3px #E6F1FB}
-.top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.house{background:#fff;border:1px solid #DCE3EC;border-radius:18px;padding:18px 20px;border-top:6px solid #0C447C}
+.search:focus-within{box-shadow:0 0 0 3px #378ADD}
+.dayseg{display:inline-flex;background:#ffffff1a;border-radius:999px;padding:4px;gap:4px;margin-bottom:12px}
+.dayseg button{border:0;background:transparent;color:#CFE0F3;font:inherit;font-weight:700;font-size:15px;border-radius:999px;padding:8px 18px;min-height:40px;cursor:pointer}
+.dayseg button[aria-pressed=true]{background:#fff;color:#0F2A47}
+.houses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.house{background:#fff;color:#1F2937;border-radius:22px;padding:20px;border-top:6px solid #0C447C}
 .house.mb{border-top-color:#378ADD}
-.house h2{margin:0;font-size:19px;font-weight:800;color:#0C447C;display:flex;justify-content:space-between;align-items:center}
+.house h2{margin:0 0 14px;font-size:21px;font-weight:800;color:#0C447C;display:flex;justify-content:space-between;align-items:center}
 .house.mb h2{color:#1F6DB5}
-.tag{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:#E6F1FB;color:#0C447C}
-.mb .tag{background:#DCECFB;color:#185FA5}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.stats b{display:block;font-size:28px;font-weight:800;line-height:1.1}
-.stats span{font-size:13px;color:#5B6B80}
-.today{margin-top:10px;font-size:14px;color:#374151;min-height:20px}
-.fri{background:#0C447C;color:#fff;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
-.fri .eyebrow{color:#CFE0F3}
-.fri .count{font-size:30px;font-weight:800;line-height:1.1}
-.fri ul{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
-.fri li{display:flex;gap:8px;align-items:center;margin:3px 0}
-.fri li i{width:18px;height:18px;border-radius:50%;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800;background:#ffffff33}
-.fri li.ok i{background:#4ADE80;color:#0F2A47}
-.attn{margin-top:16px;background:#fff;border:1px solid #DCE3EC;border-radius:18px;padding:6px 18px}
-.task{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid #EEF2F7}
-.task:first-child{border-top:0}
-.dot{width:12px;height:12px;border-radius:50%;margin-left:5px}
-.due .dot{background:#D97706}.late .dot{background:#B91C1C}.info .dot{background:#378ADD}.ok .dot{background:#15733C}
-.task b{display:block}.task small{color:#5B6B80;font-size:14px}.late small{color:#B91C1C}
-.go{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #CFD8E3;background:#fff;color:#0C447C;font-weight:700;text-decoration:none;font-size:14px;white-space:nowrap}
-.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:30px 0 12px}
-.sec-h h2{margin:0;font-size:21px;font-weight:800;color:#0F2A47}
-.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"hk hk pa se" "hk hk va va";gap:16px;align-items:start}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:#E6F1FB;color:#0C447C}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{border:2px solid transparent;border-radius:18px;padding:14px 12px;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:104px;transition:transform .12s}
+.stat:hover{transform:translateY(-1px)}
+.stat:focus-visible{outline:3px solid #0C447C;outline-offset:2px}
+.stat b{font-size:38px;font-weight:800;line-height:1}
+.stat span{font-size:14px;font-weight:700}
+.stat small{font-size:12px;color:#5B6B80;margin-top:auto}
+.stat.s{background:#E6F1FB;color:#0C447C}.stat.v{background:#FFF1DC;color:#8A4A00}.stat.g{background:#EDE9FC;color:#4B3A99}
+.stat[aria-expanded=true]{border-color:currentColor}
+.panel{margin-top:14px;border-top:1px solid #EEF2F7;padding-top:12px}
+.panel h3{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5B6B80}
+.row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid #F1F4F8}
+.row:first-of-type{border-top:0}
+.av{width:38px;height:38px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.av.s{background:#E6F1FB;color:#0C447C}.av.v{background:#FFF1DC;color:#8A4A00}.av.g{background:#EDE9FC;color:#4B3A99}
+.row b{display:block;font-size:16px;line-height:1.25}
+.row small{display:block;color:#5B6B80;font-size:14px}
+.row .done{font-size:12px;font-weight:700;color:#15733C;background:#E6F4EA;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.none{color:#5B6B80;font-size:15px;padding:6px 0}
+.plink{display:inline-flex;margin-top:10px;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #CFD8E3;color:#0C447C;font-weight:700;text-decoration:none;font-size:14px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:34px 0 12px}
+.sec-h h2{margin:0;font-size:22px;font-weight:800}
+.empty{color:#9FC4EC;font-size:14px}
+.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"hk hk pa se" "hk hk va va";gap:18px;align-items:start}
 .grp.hk{grid-area:hk}.grp.pa{grid-area:pa}.grp.se{grid-area:se}.grp.va{grid-area:va}
-.grp.hk .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
-.grp h3{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#5B6B80}
-.tile{display:flex;align-items:center;gap:12px;border-radius:16px;padding:14px 14px;margin-bottom:10px;text-decoration:none;color:#0F2A47;min-height:64px;border:1px solid transparent;transition:transform .12s}
-.tile:hover{transform:translateY(-1px);border-color:#0000001a}
-.tile:focus-visible{outline:3px solid #0C447C;outline-offset:2px}
-.tile svg{flex:0 0 auto}
-.tile b{display:block;font-size:16px;line-height:1.2}
-.tile span{display:block;font-size:13px;color:#4B5B70;margin-top:2px}
+.tiles{display:grid;gap:12px}
+.grp.hk .tiles,.grp.va .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grp h3{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9FC4EC}
+.tile{display:flex;flex-direction:column;gap:10px;border-radius:18px;padding:20px 18px;text-decoration:none;color:#0F2A47;min-height:124px;transition:transform .12s}
+.tile:hover{transform:translateY(-2px)}
+.tile:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tile b{display:block;font-size:17px;line-height:1.2}
+.tile span{display:block;font-size:13px;color:#4B5B70;margin-top:3px}
 .hk .tile{background:#E6F1FB}.va .tile{background:#FFF1DC}.pa .tile{background:#EDE9FC}.se .tile{background:#E6F4EA}
 .tile.red{background:#FDE8E8!important}
-.tile.phone{background:#0C447C!important;color:#fff}.tile.phone span{color:#CFE0F3}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-.day{background:#fff;border:1px solid #DCE3EC;border-radius:14px;padding:10px;min-height:140px;display:flex;flex-direction:column;gap:6px}
-.day.now{border:2px solid #0C447C;background:#F5FAFF}
-.day h4{margin:0;font-size:14px;font-weight:800}.day.now h4{color:#0C447C}
-.day .staff{font-size:12px;color:#5B6B80}
-.ev{font-size:12px;border-radius:8px;padding:5px 7px;line-height:1.3;border-left:4px solid}
-.ev.v{background:#FFF1DC;border-color:#F3A64B}.ev.g{background:#EEEAFB;border-color:#8B7BE0}.ev.d{background:#FDE8E8;border-color:#B91C1C;color:#8F1D1D;font-weight:700}
-.more{font-size:12px;color:#5B6B80}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#4B5B70}
-.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.rule{margin-top:26px;background:#E6F1FB;color:#0C447C;border-radius:14px;padding:12px 16px;font-size:14px}
-.empty{color:#5B6B80;font-size:14px;padding:4px 0}
+.tile.phone{background:#378ADD!important;color:#fff}.tile.phone span{color:#E6F1FB}
+.rule{margin-top:28px;color:#9FC4EC;font-size:14px}
 [hidden]{display:none!important}
-@media(max-width:900px){.top{grid-template-columns:1fr 1fr}.fri{grid-column:1/-1}.groups{grid-template-columns:1fr 1fr;grid-template-areas:"hk hk" "pa se" "va va"}}
-@media(max-width:640px){.top{grid-template-columns:1fr}.groups{grid-template-columns:1fr;grid-template-areas:"hk" "pa" "se" "va"}.grp.hk .tiles{grid-template-columns:1fr}.week{grid-template-columns:repeat(7,minmax(118px,1fr));overflow-x:auto;padding-bottom:6px}.task{grid-template-columns:22px minmax(0,1fr)}.task .go{grid-column:2;justify-self:start}}
-@media (prefers-reduced-motion: reduce){.tile{transition:none}}
+@media(max-width:900px){.houses{grid-template-columns:1fr}.groups{grid-template-columns:1fr 1fr;grid-template-areas:"hk hk" "pa se" "va va"}}
+@media(max-width:560px){.groups{grid-template-columns:1fr;grid-template-areas:"hk" "pa" "se" "va"}.stats{grid-template-columns:1fr;gap:8px}.stat{min-height:64px;display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:10px 14px}.stat b{grid-row:1/3;font-size:34px;text-align:center}.stat span{font-size:16px}.stat small{margin-top:0}.house{padding:16px}}
+@media (prefers-reduced-motion: reduce){.tile,.stat{transition:none}}
 </style>
 </head>
 <body>
@@ -85,17 +79,8 @@ h1{margin:4px 0 0;font-size:clamp(32px,5vw,44px);font-weight:800;color:#0F2A47;l
   <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6B80" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="What do you need? Try “invite” or “broken”" aria-label="Search forms"></label>
 </div>
 
-<div class="top">
-  <section class="house" aria-label="Beverly Hills today"><h2>Beverly Hills <span class="tag">BH</span></h2>
-    <div class="stats"><div><b id="bh_s">0</b><span>Staff on today</span></div><div><b id="bh_v">0</b><span>Vendors today</span></div><div><b id="bh_g">0</b><span>Guests or events</span></div></div>
-    <div class="today" id="bh_t"></div></section>
-  <section class="house mb" aria-label="Malibu today"><h2>Malibu <span class="tag">MB</span></h2>
-    <div class="stats"><div><b id="mb_s">0</b><span>Staff on today</span></div><div><b id="mb_v">0</b><span>Vendors today</span></div><div><b id="mb_g">0</b><span>Guests or events</span></div></div>
-    <div class="today" id="mb_t"></div></section>
-  <section class="fri" aria-label="Friday reports"><div class="eyebrow">Friday Reports Due In</div><div class="count" id="cd">–</div><ul id="fri"></ul></section>
-</div>
-
-<div class="attn" id="attn"></div>
+<div class="dayseg" role="group" aria-label="Pick a day"><button type="button" id="d0" aria-pressed="true">Today</button><button type="button" id="d1" aria-pressed="false">Tomorrow</button></div>
+<div class="houses" id="houses"></div>
 
 <div class="sec-h"><h2>Forms</h2><span class="empty" id="nomatch" hidden>No form matches that. Try another word.</span></div>
 <div class="groups" id="groups">
@@ -105,30 +90,31 @@ h1{margin:4px 0 0;font-size:clamp(32px,5vw,44px);font-weight:800;color:#0F2A47;l
     <a class="tile phone" href="housekeepers.html" data-k="housekeeper phone home spanish checklist broke low"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><div><b>Housekeeper Home</b><span>For their phones · English and Spanish</span></div></a>
     <a class="tile red" href="incident-report.html" data-k="incident report broken damage injury complaint accident"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><b>Incident Report</b><span>Same day · To SJC and Elias</span></div></a>
     <a class="tile" href="housekeeper-reviews.html" data-k="monthly housekeeper reviews performance"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="2" aria-hidden="true"><path d="M12 2l3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9z"/></svg><div><b>Monthly Housekeeper Reviews</b><span>By the 5th</span></div></a>
-    <a class="tile" href="new-hire.html" data-k="new hire setup onboarding gusto"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="2" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21c1-4 3.5-6 7-6s6 2 7 6M19 7v6M16 10h6"/></svg><div><b>New Hire Setup</b><span>To Jake for Gusto</span></div></a>
-    <a class="tile" href="offboarding.html" data-k="offboarding leaving quit fired keys codes final pay"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="2" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21c1-4 3.5-6 7-6s6 2 7 6M16 10h6"/></svg><div><b>Offboarding Checklist</b><span>Keys, codes, final pay</span></div></a>
-    <a class="tile" href="staff-schedule.html" data-k="staff schedule time off whatsapp shifts calendar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><div><b>Staff Schedule and Time Off</b><span>Copy to WhatsApp</span></div></a>
+    <a class="tile" href="staff-schedule.html" data-k="staff schedule whatsapp shifts calendar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><div><b>Staff Schedule</b><span>Copy to WhatsApp</span></div></a>
     <a class="tile red" href="warning-notice.html" data-k="warning notice discipline write up"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/><path d="M12 8v3M12 13.5v.5"/></svg><div><b>Warning Notice</b><span>Jake approves first</span></div></a>
   </div>
   </div>
   <div class="grp pa"><h3>Personal Assistant Forms</h3>
+  <div class="tiles">
     <a class="tile" href="calendar-invite.html" data-k="calendar invite meeting outlook email"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4B3A99" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M12 12v6M9 15h6"/></svg><div><b>Calendar Invite</b><span>Drag in an email</span></div></a>
     <a class="tile" href="guests-events.html" data-k="guests events party dinner visit meeting"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4B3A99" stroke-width="2" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg><div><b>Guests and Events</b><span>Brief to Jake, SJC, Security</span></div></a>
   </div>
+  </div>
   <div class="grp se"><h3>Security Forms</h3>
+  <div class="tiles">
     <a class="tile red" href="security-incident.html" data-k="security incident report trespass alarm theft police break in"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M12 8v4M12 15v.5"/></svg><div><b>Security Incident Report</b><span>Same day · To SJC and Elias</span></div></a>
     <a class="tile" href="security-weekly.html" data-k="security weekly l4s lions gate cameras"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#15733C" stroke-width="2" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg><div><b>Security Weekly</b><span>Fridays · To Jake and SJC</span></div></a>
   </div>
+  </div>
   <div class="grp va"><h3>Vendor Forms</h3>
+  <div class="tiles">
     <a class="tile" href="vendors.html" data-k="vendors w-9 w9 insurance coi new vendor"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8A4A00" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg><div><b>Vendors and W-9s</b><span id="vins">W-9 and insurance</span></div></a>
     <a class="tile" href="project-review.html" data-k="weekly project review friday packet vendor repair broken book reschedule proposal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8A4A00" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><div><b>Weekly Project Review and Friday Packet</b><span>Book, reschedule, report</span></div></a>
   </div>
+  </div>
 </div>
 
-<div class="sec-h"><h2 id="wkTitle">This Week</h2><div class="legend"><span><i style="background:#F3A64B"></i>Vendor</span><span><i style="background:#8B7BE0"></i>Guest or event</span><span><i style="background:#B91C1C"></i>Deadline</span></div></div>
-<div class="week" id="week"></div>
-
-<p class="rule"><b>One rule:</b> never save vendor documents, proposals or invoices on this computer. Forward the email to jake@clooco.com and it files itself in Jake’s OneDrive.</p>
+<p class="rule">Never save vendor documents, proposals or invoices on this computer. Forward the email to jake@clooco.com and it files itself in Jake’s OneDrive.</p>
 </main>
 <script>
 (() => {
@@ -138,78 +124,56 @@ const ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
 const monday = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay()+6)%7)); return x; };
 const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } };
-const sent = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
-const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-const wk = monday(today), nwk = addDays(wk,7), fri = addDays(wk,4);
-const o = {month:'short', day:'numeric'}, DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 $('date').textContent = today.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'}) + ' · Beverly Hills · Malibu';
-$('wkTitle').textContent = 'This Week · ' + wk.toLocaleDateString('en-US',o) + ' to ' + addDays(wk,6).toLocaleDateString('en-US',o);
-
-// data
-const S = get('solace-project-review-v1') || {items:[]}, ITEMS = S.items || [];
-const EV = get('solace-guests-events') || [];
-const SCH = get('solace-staff-schedule:weeks/' + ymd(wk)) || {cells:{}};
-const BHC = ['rm','ru','rf','re','rp'], MBC = ['ma','mp'];
-const isMB = h => /malibu/i.test(h || '');
-const staff = (i, cols) => new Set(cols.map(c => (SCH.cells||{})['d'+i+'_'+c]).filter(Boolean)).size;
-const vendorsOn = d => ITEMS.filter(x => x.date === ymd(d));
-const guestsOn = d => EV.filter(e => e.d1 && e.d1 <= ymd(d) && (e.d2 || e.d1) >= ymd(d));
 const hm = t => { if (!t) return ''; const [H,M] = t.split(':').map(Number); return ((H+11)%12+1) + (M ? ':' + pad(M) : '') + (H < 12 ? ' AM' : ' PM'); };
+const isMB = h => /malibu/i.test(h || '');
+const COLS = [['rm','Main Floor AM','08:00','16:00'],['ru','Upstairs AM','08:00','16:00'],['rf','Filler','10:00','18:00'],['re','Event support','13:00','21:00'],['rp','Evening PM','17:00','23:00']];
+const MCOLS = [['ma','AM','08:00','16:00'],['mp','PM','17:00','23:00']];
+const ini = n => { const p = String(n).replace(/"[^"]*"/g,'').trim().split(/\s+/); return ((p[0]||'?')[0] + (p.length > 1 ? p[p.length-1][0] : '')).toUpperCase(); };
+let day = today, open = {};
 
-// top cards
-const ti = (today.getDay()+6)%7;
-[['bh', BHC, h => !isMB(h)], ['mb', MBC, isMB]].forEach(([k, cols, f]) => {
-  const v = vendorsOn(today).filter(x => f(x.house)), g = guestsOn(today).filter(e => f(e.house));
-  $(k+'_s').textContent = staff(ti, cols); $(k+'_v').textContent = v.length; $(k+'_g').textContent = g.length;
-  const line = [...v.map(x => (x.time ? hm(x.time) + ' ' : '') + (x.who || x.what)), ...g.map(e => e.name)].slice(0,3).join(' · ');
-  $(k+'_t').textContent = line || 'Nothing scheduled today';
-});
+function data(d){
+  const sch = get('solace-staff-schedule:weeks/' + ymd(monday(d))) || {}, i = (d.getDay()+6)%7, cells = sch.cells || {};
+  const staff = cols => { const m = new Map(); cols.forEach(c => { const n = cells['d'+i+'_'+c[0]]; if (n) m.set(n, (m.get(n) ? m.get(n) + ' + ' : '') + c[1] + ' · ' + hm(c[2]) + '–' + hm(c[3])); }); return [...m].map(([n,s]) => ({n, s})); };
+  const items = ((get('solace-project-review-v1') || {}).items || []).filter(x => x.date === ymd(d) && x.type !== 'order').sort((a,b) => (a.time||'99').localeCompare(b.time||'99'));
+  const ev = (get('solace-guests-events') || []).filter(e => e.d1 && e.d1 <= ymd(d) && (e.d2 || e.d1) >= ymd(d));
+  return [['bh','Beverly Hills','BH', staff(COLS), items.filter(x => !isMB(x.house)), ev.filter(e => !isMB(e.house))],
+          ['mb','Malibu','MB', staff(MCOLS), items.filter(x => isMB(x.house)), ev.filter(e => isMB(e.house))]];
+}
+function row(cls, avtxt, title, lines, done){ const r = el('div','row'), t = el('div'); const b = el('b', null, title); if (done) b.append(el('span','done','Done')); t.append(b, ...lines.filter(Boolean).map(l => el('small', null, l))); r.append(el('div','av ' + cls, avtxt), t); return r; }
+function draw(){
+  const when = ymd(day) === ymd(today) ? 'today' : 'tomorrow';
+  $('houses').replaceChildren(...data(day).map(([k, name, tag, staff, vend, guests]) => {
+    const card = el('section','house' + (k === 'mb' ? ' mb' : '')); card.setAttribute('aria-label', name + ' ' + when);
+    const h = el('h2', null, name); h.append(el('span','tag', tag)); card.append(h);
+    const nG = guests.reduce((a,e) => a + (parseInt(e.count) || 0), 0);
+    const S = [['s', staff.length, staff.length === 1 ? 'Housekeeper' : 'Housekeepers', 'on property ' + when], ['v', vend.length, vend.length === 1 ? 'Vendor' : 'Vendors', 'on site ' + when], ['g', guests.length, guests.length === 1 ? 'Guest or event' : 'Guests or events', nG ? nG + ' people expected' : 'at the house ' + when]];
+    const st = el('div','stats');
+    S.forEach(([c, n, lab, sub]) => { const b = el('button','stat ' + c); b.type = 'button'; b.setAttribute('aria-expanded', open[k] === c); b.append(el('b', null, String(n)), el('span', null, lab), el('small', null, sub));
+      b.onclick = () => { open[k] = open[k] === c ? null : c; draw(); }; st.append(b); });
+    card.append(st);
+    const o = open[k];
+    if (o) { const p = el('div','panel');
+      if (o === 's') { p.append(el('h3', null, 'Housekeepers on property ' + when));
+        staff.length ? staff.forEach(s => p.append(row('s', ini(s.n), s.n, [s.s]))) : p.append(el('div','none','No one is on the schedule ' + when + '.'));
+        const a = el('a','plink','Open Staff Schedule'); a.href = 'staff-schedule.html'; p.append(a); }
+      if (o === 'v') { p.append(el('h3', null, 'Vendors on site ' + when));
+        vend.length ? vend.forEach(x => p.append(row('v', ini(x.who || x.what), x.who || 'Vendor not booked yet', [(x.time ? hm(x.time) + ' · ' : 'Time not set · ') + x.what + (x.where ? ' (' + x.where + ')' : ''), [x.contact, x.phone].filter(Boolean).join(' · ')], x.status === 'done'))) : p.append(el('div','none','No vendors booked ' + when + '.'));
+        const a = el('a','plink','Open Project Review'); a.href = 'project-review.html'; p.append(a); }
+      if (o === 'g') { p.append(el('h3', null, 'Guests and events ' + when));
+        guests.length ? guests.forEach(e => p.append(row('g', ini(e.name), e.name, [[e.kind, e.t1 ? hm(e.t1) + (e.t2 ? '–' + hm(e.t2) : '') : '', e.count ? e.count + ' guests' : ''].filter(Boolean).join(' · '), e.guests ? 'Who: ' + e.guests : '', e.rooms ? 'Rooms: ' + e.rooms : '']))) : p.append(el('div','none','No guests or events ' + when + '.'));
+        const a = el('a','plink','Open Guests and Events'); a.href = 'guests-events.html'; p.append(a); }
+      card.append(p); }
+    return card; }));
+}
+[['d0',0],['d1',1]].forEach(([id,n]) => $(id).onclick = () => { day = addDays(today, n); $('d0').setAttribute('aria-pressed', n === 0); $('d1').setAttribute('aria-pressed', n === 1); draw(); });
+draw();
+fetch('vendors.html').then(r => r.text()).then(h => { const m = h.match(/const V = (\[[\s\S]*?\]);\n/); if (!m) return; const V = JSON.parse(m[1]); let bad = 0;
+  V.forEach(v => { if (!v.coiReq) return; if (!v.coi || !v.exp) { if (!v.coi) bad++; return; } const [y,mo,d] = v.exp.split('-').map(Number); if (new Date(y,mo-1,d) < today) bad++; });
+  if (bad && $('vins')) $('vins').textContent = bad + ' need insurance'; }).catch(() => {});
 
-// Friday countdown
-const due = new Date(fri); due.setHours(17,0,0,0);
-const FR = [['Friday Packet', 'solace-sent:packet', ymd(wk)], ['Staff schedule to Security', 'solace-sent:schedule', ymd(nwk)], ['Vendor visits to Security', 'solace-sent:security', ymd(wk)]];
-const allSent = FR.every(f => sent(f[1]) === f[2]);
-function tick(){ const ms = due - new Date();
-  if (allSent) $('cd').textContent = 'All sent'; else if (ms <= 0) $('cd').textContent = 'Overdue';
-  else { const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60; $('cd').textContent = d ? d + 'd ' + h + 'h' : h + 'h ' + m + 'm'; } }
-tick(); setInterval(tick, 60000);
-$('fri').replaceChildren(...FR.map(f => { const li = el('li', sent(f[1]) === f[2] ? 'ok' : ''); li.append(el('i', null, sent(f[1]) === f[2] ? '✓' : ''), el('span', null, f[0])); return li; }));
-
-// needs attention
-const T = []; const add = (state, title, note, href, label) => T.push({state, title, note, href, label});
-const late = today >= fri;
-const open = ITEMS.filter(i => i.status !== 'done' && i.date >= ymd(wk) && i.date <= ymd(today)).length;
-if (open) add(late ? 'late' : 'due', open + ' job' + (open>1?'s':'') + ' to mark Done or Not done', 'Vendor visits, repairs and orders from this week', 'project-review.html', 'Open');
-const nsch = get('solace-staff-schedule:weeks/' + ymd(nwk)); const filled = !!(nsch && nsch.cells && Object.values(nsch.cells).some(Boolean));
-if (sent('solace-sent:schedule') !== ymd(nwk)) add(late ? 'late' : 'due', filled ? 'Send next week’s staff schedule' : 'Fill in next week’s staff schedule', 'To Security, Jake and SJC copied · Friday by 5 PM', 'staff-schedule.html', 'Open');
-if (sent('solace-sent:packet') !== ymd(wk)) add(late ? 'late' : 'due', 'Send the Friday Packet', 'To Jake, SJC and Elias · Friday by 5 PM', 'project-review.html#send', 'Send');
-if (sent('solace-sent:security') !== ymd(wk)) add(late ? 'late' : 'due', 'Send next week’s vendor visits to Security', 'Vendor visits, no costs · Friday', 'project-review.html#send', 'Send');
-if (today.getDate() <= 10) { const pm = new Date(today.getFullYear(), today.getMonth()-1, 1), key = pm.getFullYear() + '-' + pad(pm.getMonth()+1);
-  const n = Object.keys((get('solace-housekeeper-reviews') || {})[key] || {}).length;
-  if (n < 6) add(today.getDate() > 5 ? 'late' : 'due', pm.toLocaleDateString('en-US',{month:'long'}) + ' housekeeper reviews: ' + n + ' of 6', 'To Jake and Elias by the 5th', 'housekeeper-reviews.html', 'Open'); }
-function drawAttn(){ const box = $('attn'); box.replaceChildren();
-  if (!T.length) { const r = el('div','task ok'); const m = el('div'); m.append(el('b', null, 'All caught up'), el('small', null, 'Nothing needs attention right now.')); r.append(el('div','dot'), m); box.append(r); return; }
-  T.forEach(t => { const r = el('div','task ' + t.state); const m = el('div'); m.append(el('b', null, t.title), el('small', null, (t.state === 'late' ? 'Overdue · ' : '') + t.note));
-    const a = el('a','go', t.label); a.href = t.href; r.append(el('div','dot'), m, a); box.append(r); }); }
-drawAttn();
-fetch('vendors.html').then(r => r.text()).then(h => { const m = h.match(/const V = (\[[\s\S]*?\]);\n/); if (!m) return; const V = JSON.parse(m[1]);
-  let bad = 0, soon = 0; V.forEach(v => { if (!v.coiReq) return; if (!v.coi || !v.exp) { if (!v.coi) bad++; return; } const [y,mo,d] = v.exp.split('-').map(Number); const days = (new Date(y,mo-1,d) - today)/864e5; if (days < 0) bad++; else if (days <= 30) soon++; });
-  if (bad || soon) { add(bad ? 'late' : 'due', (bad ? bad + ' vendors need insurance' : '') + (bad && soon ? ', ' : '') + (soon ? soon + ' expiring soon' : ''), 'Request them from the Vendors page', 'vendors.html?f=need', 'Request'); $('vins').textContent = bad + ' need insurance'; drawAttn(); }
-}).catch(() => {});
-
-// mini week
-$('week').replaceChildren(...DAYS.map((d, i) => { const day = addDays(wk, i), box = el('div', 'day' + (ymd(day) === ymd(today) ? ' now' : ''));
-  box.append(el('h4', null, d + ' ' + day.getDate() + (ymd(day) === ymd(today) ? ' · Today' : '')), el('div', 'staff', 'Staff ' + staff(i, BHC) + ' BH · ' + staff(i, MBC) + ' MB'));
-  const list = [];
-  if (i === 4) list.push(['d', 'Due 5 PM: Friday reports']);
-  vendorsOn(day).forEach(x => list.push(['v', (isMB(x.house) ? 'MB ' : 'BH ') + (x.who || x.what) + (x.time ? ' · ' + hm(x.time) : '')]));
-  guestsOn(day).forEach(e => list.push(['g', (isMB(e.house) ? 'MB ' : 'BH ') + e.name]));
-  list.slice(0, 4).forEach(([c, t]) => box.append(el('div', 'ev ' + c, t)));
-  if (list.length > 4) box.append(el('div', 'more', '+' + (list.length - 4) + ' more'));
-  return box; }));
-
-// search
 $('q').addEventListener('input', () => { const q = $('q').value.trim().toLowerCase(); let any = false;
   document.querySelectorAll('.grp').forEach(g => { let n = 0; g.querySelectorAll('.tile').forEach(t => { const hit = !q || (t.textContent + ' ' + t.dataset.k).toLowerCase().includes(q); t.hidden = !hit; if (hit) n++; }); g.hidden = !n; if (n) any = true; });
   $('nomatch').hidden = any; });

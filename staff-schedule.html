@@ -25,7 +25,7 @@ header p{margin:0;color:var(--mut);max-width:72ch}
 </style>
 <header>
   <h1>Weekly Staff Schedule</h1>
-  <p>Who is on duty, at which house, every shift. Fill it in by Friday for the next week, log any approved time off below, then send it to the calendar so Jake, SJC and security know who is on and who is off. Highlighted means a Main Floor or Upstairs shift has nobody, someone is booked twice in one day, or someone is over 5 days.</p>
+  <p>Who is on duty, at which house, every shift. Fill it in by Friday for the next week, then send it to the calendar so Jake, SJC and security know who is on and who is off. Highlighted means a Main Floor or Upstairs shift has nobody, someone is booked twice in one day, or someone is over 5 days.</p>
   <div class="who">Housekeeper Forms · Sent to Security, Jake and SJC copied · Saves on this computer</div>
 </header>
 
@@ -79,6 +79,7 @@ td.dup select{border:2px solid var(--red);color:var(--red);font-weight:700}
   <div id="msg" role="status"></div>
   <div class="scroll"><table id="grid"></table></div>
   <div class="sum" id="sum"></div>
+<div id="to_wrap" hidden>
   <h2 id="timeoff" style="font-weight:700;font-size:24px;margin:30px 0 4px">Time Off</h2>
   <p style="color:var(--mut);margin:0 0 10px">Time off is requested and approved in Gusto. Log approved time off here so it shows as Off. It shows as Off on the schedule, goes in Friday’s email and calendar file, and you can save a calendar file for it right away.</p>
   <div class="tobox" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px">
@@ -91,6 +92,7 @@ td.dup select{border:2px solid var(--red);color:var(--red);font-weight:700}
     <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="go" id="to_add">Log Approved Time Off</button></div>
   </div>
   <div id="to_list" style="margin-top:10px"></div>
+</div>
   <style>.tl{display:block;font-weight:600;font-size:14px;margin-bottom:4px}@media(max-width:700px){.tobox{grid-template-columns:1fr!important}}.toi{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px}.toi .m{color:var(--mut);font-size:14px}.offline{display:block;font-size:13px;color:var(--flagink);margin-top:4px}</style>
   <p style="color:var(--mut);font-size:14px;margin:30px 0 40px">Xanadu 3 LLC · Beverly Hills (1014 N. Roxbury Drive) and Malibu (26814 Malibu Cove Colony)</p>
 </main>
