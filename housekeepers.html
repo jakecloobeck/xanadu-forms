@@ -68,9 +68,6 @@ textarea,input[type=date]{width:100%;font:inherit;font-size:19px;border:2px soli
   <button class="big" type="button" data-go="low">
     <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8A4A00" stroke-width="2" aria-hidden="true"><path d="M3 6h18l-2 13H5z"/><path d="M8 6V4h8v2"/></svg>
     <div><b data-t="b_low">We’re Running Low</b><span data-t="b_low_s">Add to the order list</span></div></button>
-  <button class="big" type="button" data-go="off">
-    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
-    <div><b data-t="b_off">Ask for Time Off</b><span data-t="b_off_s">Vacation, sick or personal</span></div></button>
   <button class="small" type="button" id="notme" data-t="notme">Not you? Tap here</button>
 </section>
 
@@ -95,16 +92,6 @@ textarea,input[type=date]{width:100%;font:inherit;font-size:19px;border:2px soli
   <div class="chips" data-pick="items"></div>
   <textarea rows="2" id="low_txt" data-ph="ph_low"></textarea>
   <button class="send" type="button" data-send="low" data-t="send">Send</button>
-</section>
-
-<section id="s_off" hidden>
-  <button class="back" type="button" data-t="back">‹ Back</button>
-  <div class="err" hidden></div>
-  <div class="q" data-t="q_type">What kind?</div>
-  <div class="chips" data-pick="type" data-one></div>
-  <div class="row2"><div><label for="off_from" data-t="from">First day off</label><input type="date" id="off_from"></div><div><label for="off_to" data-t="to">Last day off</label><input type="date" id="off_to"></div></div>
-  <textarea rows="2" id="off_txt" data-ph="ph_off"></textarea>
-  <button class="send" type="button" data-send="off" data-t="send">Send</button>
 </section>
 
 <section id="s_done" class="done" hidden>
@@ -163,10 +150,6 @@ document.querySelectorAll('[data-send]').forEach(b => b.onclick = () => {
     mail('[Solace] Something Broke: ' + EN.kinds[p.kind] + ' - ' + house(p.house) + ' - ' + first(me), [...note(), '- From: ' + me, '- House: ' + house(p.house), '- What: ' + EN.kinds[p.kind], '', 'DETAILS', det || 'None given', '', 'TO ADD IT TO REPAIRS AND BOOK A VENDOR, OPEN THIS LINK:', link, '', 'Reply to ' + first(me) + ' if you need a photo.']); }
   if (k === 'low') { const it = (p.items || []).map(i => EN.items[i]); if (p.house == null) return fail(sec,'e_house'); if (!it.length && !$('low_txt').value.trim()) return fail(sec,'e_items');
     mail('[Solace] Running Low: ' + house(p.house) + ' - ' + first(me), [...note(), '- From: ' + me, '- House: ' + house(p.house), '', 'RUNNING LOW', ...it.map(x => '- ' + x), ...($('low_txt').value.trim() ? ['', 'NOTES', $('low_txt').value.trim()] : [])]); }
-  if (k === 'off') { if (p.type == null) return fail(sec,'e_type'); const f = $('off_from').value, t = $('off_to').value || $('off_from').value; if (!f) return fail(sec,'e_dates');
-    const fd = d => new Date(d + 'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
-    const link = 'https://jakecloobeck.github.io/xanadu-forms/staff-schedule.html?' + new URLSearchParams({timeoff:'1', emp:me, from:f, to:t, type:EN.types[p.type], note:$('off_txt').value.trim()}).toString() + '#timeoff';
-    mail('[Solace] Time Off Request: ' + first(me) + ' - ' + EN.types[p.type] + ' - ' + f, [...note(), '- From: ' + me, '- Type: ' + EN.types[p.type], '- Days off: ' + fd(f) + (t !== f ? ' to ' + fd(t) : ''), '', 'NOTES', $('off_txt').value.trim() || 'None', '', 'TO SEND IT TO JAKE FOR APPROVAL, OPEN THIS LINK:', link, '', 'Not approved until Jake approves.']); }
 });
 lang(L); show(me ? 'home' : 'who');
 })();
