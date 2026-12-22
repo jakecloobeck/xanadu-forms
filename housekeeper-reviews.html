@@ -67,6 +67,9 @@ fieldset{border:0;margin:0;padding:0}
 .hint{font-weight:400;color:var(--mut)}
 .rating{border-top:1px solid var(--line);padding-top:10px}
 .rating:first-of-type{border-top:0;padding-top:0}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:700px){.g4{grid-template-columns:1fr 1fr}}
+.rb input[value="Great"]:checked+span{background:#e6f4ea;color:#15733c;border-color:#15733c}.rb input[value="Needs Work"]:checked+span{background:#fde8e8;color:#b91c1c;border-color:#b91c1c}
+.ovrow{font-weight:700}.ovrow .ovv{display:inline-block;margin-left:8px;border-radius:999px;padding:4px 12px;background:var(--fld)}.ovv.g{background:#e6f4ea;color:#15733c}.ovv.n{background:#fde8e8;color:#b91c1c}
 .list .item{grid-template-columns:minmax(0,1fr) auto}
 .page form{display:block}
 .page .sec{padding:20px 22px;margin:14px 0}
@@ -138,7 +141,7 @@ window.SolaceTextPdf = function (title, subtitle, text, colorOf) {
   const W = 612, M = 54, B = 742; let y = 56;
   const fix = s => String(s).replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/·/g, '-').replace(/…/g, '...').replace(/→/g, '->');
   doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(110);
-  doc.text('SOLACE MANAGEMENT, LLC  -  BEVERLY HILLS & MALIBU', M, y); y += 20;
+  doc.text('XANADU 3 LLC  -  BEVERLY HILLS & MALIBU', M, y); y += 20;
   doc.setTextColor(17); doc.setFont('helvetica', 'bold'); doc.setFontSize(16);
   doc.splitTextToSize(fix(title), W - M * 2).forEach(l => { doc.text(l, M, y); y += 19; });
   if (subtitle) { doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(90); doc.text(fix(subtitle), M, y); y += 8; }
@@ -167,7 +170,7 @@ window.SolaceSecurity = {
 <body class="page">
 <header>
   <h1>Monthly Housekeeper Reviews</h1>
-  <p>One review per housekeeper, every month. Fill in each one and save it, download the PDF to print and sign, then tap Open the Email: it opens already written to Jake and Elias, with every rating, anything that needs attention, and the subject filled in. Attach the signed PDFs and send. Never sent to SJC.</p>
+  <p>One short review per housekeeper, every month: four ratings and two sentences. Save each one, print the PDF and sign it together, then tap Open the Email. It opens to Jake and Elias with anything that needs action at the top.</p>
   <div class="who">Housekeeper Forms · To Jake and Elias only, by the 5th · Never SJC</div>
 </header>
 <main>
@@ -177,22 +180,18 @@ window.SolaceSecurity = {
 <div class="sum" id="sum"></div>
 <div class="sec"><h2 id="fh">Review a Housekeeper</h2><form id="f" onsubmit="return false"><div class="grid">
   <div class="full"><label for="emp">Housekeeper</label><select id="emp"></select></div>
-  <div class="full autobox"><div class="autohd"><span class="tag">Auto</span> From the Staff Schedule and Time Off log <button type="button" class="sm" id="recalc">Recalculate</button></div>
-    <div class="g3"><div><label for="days_s">Days scheduled</label><input id="days_s" inputmode="numeric"></div>
-    <div><label for="days_w">Days worked</label><input id="days_w" inputmode="numeric"></div>
-    <div><label for="off">Time off taken</label><input id="off" placeholder="None"></div></div>
-    <p class="autonote" id="autonote"></p></div>
-  <div><label for="late">Late arrivals <span class="hint">(from Gusto)</span></label><input id="late" inputmode="numeric" placeholder="0"></div>
-  <div><label for="logs">Check-off duties done / scheduled</label><input id="logs" placeholder="e.g. 410 / 420"></div>
-  <div><label for="missed">Most-missed duties</label><input id="missed" placeholder="blank = None"></div>
-  <div><label for="inc">Incident reports or warnings</label><input id="inc" placeholder="blank = None"></div>
+  <div class="full autobox"><div class="autohd"><span class="tag">Auto</span> This month, from the Staff Schedule <button type="button" class="sm" id="recalc">Recalculate</button></div>
+    <div class="g4"><div><label for="days_w">Days worked</label><input id="days_w" inputmode="numeric"></div>
+    <div><label for="days_s">of scheduled</label><input id="days_s" inputmode="numeric"></div>
+    <div><label for="late">Late <span class="hint">(Gusto)</span></label><input id="late" inputmode="numeric" placeholder="0"></div>
+    <div><label for="logs">Checklists done</label><input id="logs" placeholder="e.g. 20 / 20"></div></div>
+    <input type="hidden" id="off"><p class="autonote" id="autonote"></p></div>
   <div class="full" id="rates"></div>
-  <div class="full"><label for="ex">Examples for any Needs Improvement or Unsatisfactory</label><textarea id="ex"></textarea></div>
-  <div><label>Last month’s goals</label><div id="lg_box"></div></div>
-  <div><label>Overall rating</label><div id="ov_box"></div></div>
-  <div class="full"><label for="goals">Goals for next month <span class="hint">(specific, checkable on the logs)</span></label><textarea id="goals"></textarea></div>
-  <div class="full"><label for="ec">Employee comments <span class="hint">(optional)</span></label><textarea id="ec"></textarea></div>
-  <div class="full"><label for="by">Reviewed by</label><input id="by" placeholder="Your name"></div>
+  <div class="full ovrow" id="ovrow"></div>
+  <div class="full"><label for="wins">Going well <span class="hint">(one sentence)</span></label><input id="wins" placeholder="e.g. Upstairs is spotless every morning"></div>
+  <div class="full"><label for="goals">Work on next month <span class="hint" id="goalhint">(one sentence)</span></label><input id="goals" placeholder="e.g. Arrive by 7:50 every shift"></div>
+  <div><label for="inc">Warnings or incidents <span class="hint">(blank = none)</span></label><input id="inc"></div>
+  <div><label for="by">Reviewed by</label><input id="by" placeholder="Your name"></div>
   <div class="full btns"><button type="button" class="go" id="save">Save This Review</button><button type="button" id="pdf">Download PDF to Sign</button><button type="button" id="new">Start a New One</button></div>
 </div></form></div>
 <h2>This Month’s Reviews</h2><div id="list" class="list"></div>
@@ -217,27 +216,32 @@ function radios(name, opts){ return el('div',{class:'rb',role:'radiogroup'}, ...
 
 const TO = ['jake@clooco.com','edabaie@dabaiekelley.com'];
 const EMP = ['Angie Martinez','Angela "Cory" Monge','Erika Trevino','Mary Romero','Rita Monteza','Vilma Lopez'];
-const RATE = ['Exceeds','Meets','Needs Improvement','Unsatisfactory'];
-const AREAS = [['clean','Cleaning Standards','Areas meet the Bible and shift standards'],['shift','Shift Responsibilities','Follows her shift sheet; stays on her floor'],['time','Time Management and Punctuality','On time per Gusto; no backlog'],['detail','Attention to Detail','Restocks, expirations, spa protocols, resets'],['team','Teamwork and Communication','Flags issues right away'],['init','Initiative and Problem-Solving','Fixes what is out of place unasked'],['disc','Discretion and Professionalism','Guests, privacy, confidentiality']];
+const RATE = ['Great','OK','Needs Work'];
+const AREAS = [['clean','Cleaning','Rooms meet the standard; restocks, resets, details'],['rel','Reliability','On time; follows her shift sheet; no backlog'],['comm','Communication','Flags problems right away; works well with the team'],['disc','Discretion','Guests, privacy, confidentiality']];
 $('emp').append(el('option',{value:'',text:'Choose'}), ...EMP.map(n => el('option',{text:n})));
 AREAS.forEach(a => $('rates').append(el('div',{class:'rating'}, el('label',null, a[1], el('span',{class:'hint',text:a[2]})), radios('r_'+a[0], RATE))));
-$('lg_box').append(radios('lg',['Met','Partly met','Not met','No goals last month']));
-$('ov_box').append(radios('ov',RATE));
-const F = ['emp','days_s','days_w','late','logs','off','missed','inc','ex','lg','ov','goals','ec','by', ...AREAS.map(a => 'r_'+a[0])];
+const F = ['emp','days_s','days_w','late','logs','off','inc','wins','goals','by', ...AREAS.map(a => 'r_'+a[0])];
+const OLD = {'Exceeds':'Great','Meets':'OK','Needs Improvement':'Needs Work','Unsatisfactory':'Needs Work'};
+const low = (...v) => v.includes('Needs Work') ? 'Needs Work' : v.includes('OK') ? 'OK' : v.includes('Great') ? 'Great' : '';
+function norm(r){ if (!r || r.v2) return r; const m = x => OLD[x] || x || '';
+  r.r_clean = low(m(r.r_clean), m(r.r_detail)); r.r_rel = low(m(r.r_time), m(r.r_shift)); r.r_comm = low(m(r.r_team), m(r.r_init)); r.r_disc = m(r.r_disc);
+  if (!r.wins) r.wins = ''; if (!r.goals && r.ex) r.goals = r.ex; r.v2 = 1; return r; }
+const overall = r => { const v = AREAS.map(a => r['r_'+a[0]]); return v.includes('Needs Work') ? 'Needs Work' : v.every(x => x === 'Great') ? 'Great' : v.some(x => !x) ? '' : 'OK'; };
+function showOv(){ const o = overall(getForm()); $('ovrow').replaceChildren('Overall:', el('span',{class:'ovv ' + (o === 'Great' ? 'g' : o === 'Needs Work' ? 'n' : ''), text: o || 'Rate all four'}));
+  $('goalhint').textContent = o === 'Needs Work' ? '(required: what she will do to fix it)' : '(one sentence)'; }
+$('f').addEventListener('change', showOv);
 let mo = new Date(); mo = new Date(mo.getFullYear(), mo.getMonth() - (mo.getDate() <= 10 ? 1 : 0), 1);
 const mkey = () => mo.getFullYear()+'-'+pad(mo.getMonth()+1);
 const mname = () => mo.toLocaleDateString('en-US',{month:'long',year:'numeric'});
 const KEY = 'solace-housekeeper-reviews';
 let S; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ S = {}; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ msg('Couldn’t save in this browser.', true); } };
-const month = () => (S[mkey()] = S[mkey()] || {});
+const month = () => { const m = (S[mkey()] = S[mkey()] || {}); Object.values(m).forEach(norm); return m; };
 function setForm(r){ F.forEach(i => { const e = $(i); if (e) e.value = (r&&r[i])||''; else document.querySelectorAll('input[name="'+i+'"]').forEach(x => x.checked = !!r && x.value === r[i]); });
-  if (!$('by').value) $('by').value = localStorage.getItem('solace-reviewer') || ''; $('fh').textContent = r ? 'Edit Review: ' + r.emp : 'Review a Housekeeper'; }
+  if (!$('by').value) $('by').value = localStorage.getItem('solace-reviewer') || ''; $('fh').textContent = r ? 'Edit Review: ' + r.emp : 'Review a Housekeeper'; showOv(); }
 const getForm = () => { const r = {}; F.forEach(i => r[i] = val(i)); return r; };
 const or = (v,d) => v || d;
-const flagged = r => r.ov === 'Unsatisfactory' || AREAS.some(a => r['r_'+a[0]] === 'Unsatisfactory');
-const nis = r => AREAS.filter(a => r['r_'+a[0]] === 'Needs Improvement').map(a => a[1]);
-function prevNI(r){ const p = new Date(mo.getFullYear(), mo.getMonth()-1, 1); const pk = p.getFullYear()+'-'+pad(p.getMonth()+1); const pr = (S[pk]||{})[r.emp]; if (!pr) return []; return AREAS.filter(a => r['r_'+a[0]]==='Needs Improvement' && pr['r_'+a[0]]==='Needs Improvement').map(a => a[1]); }
+function prevNW(r){ const p = new Date(mo.getFullYear(), mo.getMonth()-1, 1); const pk = p.getFullYear()+'-'+pad(p.getMonth()+1); const pr = norm((S[pk]||{})[r.emp]); if (!pr) return []; return AREAS.filter(a => r['r_'+a[0]]==='Needs Work' && pr['r_'+a[0]]==='Needs Work').map(a => a[1]); }
 function fromSchedule(emp){
   const y = mo.getFullYear(), m = mo.getMonth(), last = new Date(y, m+1, 0);
   const COLK = ['rm','ru','rf','re','rp','ma','mp'];
@@ -272,50 +276,47 @@ function autoFill(){
 }
 $('emp').addEventListener('change', () => { const r = month()[$('emp').value]; if (r) { setForm(r); $('autonote').textContent = 'Saved review. Tap Recalculate to pull the latest schedule.'; } else autoFill(); });
 $('recalc').onclick = autoFill;
-const RED = [185,28,28], AMB = [180,95,0];
-const worst = r => { const all = [r.ov, ...AREAS.map(a => r['r_'+a[0]])]; return all.includes('Unsatisfactory') ? 'u' : all.includes('Needs Improvement') ? 'n' : 'g'; };
-const lowAreas = (r, v) => AREAS.filter(a => r['r_'+a[0]] === v).map(a => a[1]);
-const rcol = v => v === 'Unsatisfactory' ? RED : v === 'Needs Improvement' ? AMB : null;
+const RED = [185,28,28], GRN = [21,115,60];
+const nw = r => AREAS.filter(a => r['r_'+a[0]] === 'Needs Work').map(a => a[1]);
+const first = n => (n.match(/"([^"]+)"/) || [0, n.split(' ')[0]])[1];
+const facts = r => [r.days_w || r.days_s ? or(r.days_w,'-') + '/' + or(r.days_s,'-') + ' days' : null, or(r.late,'0') + ' late', r.logs ? 'checklists ' + r.logs : null].filter(Boolean).join(', ');
 const subject = () => '[Solace] Monthly Housekeeper Reviews - ' + mname();
 function body(){
-  const rs = EMP.map(n => month()[n]).filter(Boolean);
-  const L = ['Hi Jake and Elias,','','Here are the monthly housekeeper reviews for ' + mname() + '. The signed reviews are attached.','','RATINGS'];
-  if (!rs.length) L.push('- No reviews entered yet');
-  const grp = (k, label) => { const g = rs.filter(r => worst(r) === k); if (!g.length) return; L.push('', label);
-    g.forEach(r => { const u = lowAreas(r,'Unsatisfactory'), ni = lowAreas(r,'Needs Improvement');
-      L.push('- ' + r.emp + ': overall ' + or(r.ov,'not rated') + (u.length ? '. Unsatisfactory on ' + u.join(', ') : '') + (ni.length ? '. Needs Improvement on ' + ni.join(', ') : '')); }); };
-  grp('u','UNSATISFACTORY'); grp('n','NEEDS IMPROVEMENT'); grp('g','MEETS OR EXCEEDS');
-  const att = [];
-  rs.forEach(r => { const twice = prevNI(r); if (flagged(r) || twice.length) att.push('- ' + r.emp + ': ' + [flagged(r) ? 'Unsatisfactory rating' : null, twice.length ? 'Needs Improvement two months in a row on ' + twice.join(', ') : null].filter(Boolean).join('; ') + (r.goals ? '. Plan: ' + r.goals : '')); });
-  L.push('','NEEDS ATTENTION', ...(att.length ? att : ['- None']));
-  const w = rs.filter(r => r.inc).map(r => '- ' + r.emp + ': ' + r.inc);
-  L.push('','WARNINGS OR INCIDENTS THIS MONTH', ...(w.length ? w : ['- None']));
-  rs.forEach(r => {
-    L.push('','=== ' + r.emp.toUpperCase() + (worst(r) === 'u' ? ' - UNSATISFACTORY' : worst(r) === 'n' ? ' - NEEDS IMPROVEMENT' : '') + ' ===','Days scheduled: ' + or(r.days_s,'-') + ' | Days worked: ' + or(r.days_w,'-') + ' | Late arrivals: ' + or(r.late,'0'),
-      'Check-off duties done/scheduled: ' + or(r.logs,'-') + ' | Time off: ' + or(r.off,'None'), 'Most-missed duties: ' + or(r.missed,'None'));
-    AREAS.forEach(a => { const v = r['r_'+a[0]]; L.push('  ' + a[1] + ': ' + (rcol(v) ? v.toUpperCase() : or(v,'-'))); });
-    if (r.ex) L.push('Examples: ' + r.ex);
-    L.push('Last month’s goals: ' + or(r.lg,'-'), 'Goals for next month: ' + or(r.goals,'-'), 'Overall: ' + or(r.ov,'-'));
-  });
-  const missing = EMP.filter(n => !month()[n]);
-  if (rs.length && missing.length) L.push('','NOT REVIEWED THIS MONTH','- ' + missing.join(', '));
-  L.push('','Thank you,', or(rs[0] && rs[0].by,'Xanadu 3 LLC'));
+  const m = month(), rs = EMP.map(n => m[n]).filter(Boolean), miss = EMP.filter(n => !m[n]);
+  const act = rs.filter(r => overall(r) === 'Needs Work'), ok = rs.filter(r => overall(r) !== 'Needs Work');
+  const L = ['Hi Jake and Elias,', '', 'Attached are the ' + mname() + ' housekeeper reviews (' + rs.length + ' of ' + EMP.length + ' done).', '', 'NEEDS ACTION'];
+  L.push(...(act.length ? act.map(r => { const tw = prevNW(r); return '- ' + first(r.emp) + ': Needs Work on ' + nw(r).join(', ') + (tw.length ? ' (2nd month in a row)' : '') + '. Plan: ' + or(r.goals,'not set'); }) : ['- None']));
+  const w = rs.filter(r => r.inc).map(r => '- ' + first(r.emp) + ': ' + r.inc);
+  if (w.length) L.push('', 'WARNINGS OR INCIDENTS', ...w);
+  if (ok.length || (rs.length && miss.length)) L.push('');
+  if (ok.length) L.push('Everyone else is on track: ' + ok.map(r => first(r.emp)).join(', ') + '.');
+  if (rs.length && miss.length) L.push('Not reviewed yet: ' + miss.map(first).join(', ') + '.');
+  L.push('', 'Thank you,', or(rs[0] && rs[0].by, 'Xanadu 3 LLC'));
+  return L.join('\n');
+}
+function fullText(){
+  const m = month(), rs = EMP.map(n => m[n]).filter(Boolean);
+  const L = body().split('\n').slice(2, -3);
+  rs.forEach(r => { L.push('', '=== ' + r.emp.toUpperCase() + ' · ' + or(overall(r),'NOT FULLY RATED').toUpperCase() + ' ===', facts(r) + (r.inc ? ' · Warning/incident: ' + r.inc : ''),
+    ...AREAS.map(a => '  ' + a[1] + ': ' + or(r['r_'+a[0]],'-')), 'Going well: ' + or(r.wins,'-'), 'Work on next month: ' + or(r.goals,'-')); });
   return L.join('\n');
 }
 function render(){
   $('mo').textContent = mname(); $('subj').textContent = subject(); $('pv').textContent = body();
   const box = $('list'); box.replaceChildren(); const m = month();
-  EMP.forEach(n => { const r = m[n];
-    box.append(el('div',{class:'item' + (r ? ' w-' + worst(r) : '')}, el('div',null, el('div',{class:'t',text:n}), el('div',{class:'m',text: r ? 'Overall: ' + or(r.ov,'not rated') + (worst(r) === 'u' ? ' · Unsatisfactory on ' + (lowAreas(r,'Unsatisfactory').join(', ') || 'overall') : worst(r) === 'n' ? ' · Needs Improvement on ' + (lowAreas(r,'Needs Improvement').join(', ') || 'overall') : '') : 'Not reviewed yet'})),
+  EMP.forEach(n => { const r = m[n], o = r ? overall(r) : '';
+    box.append(el('div',{class:'item' + (r ? (o === 'Needs Work' ? ' w-u' : ' w-g') : '')}, el('div',null, el('div',{class:'t',text:n}), el('div',{class:'m',text: r ? (o || 'Not fully rated') + (o === 'Needs Work' ? ' on ' + nw(r).join(', ') : '') + ' · ' + facts(r) : 'Not reviewed yet'})),
       el('div',{class:'btns'}, el('button',{class:'sm',type:'button',text: r ? 'Edit' : 'Review',onclick:() => { setForm(r || {emp:n}); $('emp').value = n; if (!r) autoFill(); else $('autonote').textContent = 'Saved review. Tap Recalculate to pull the latest schedule.'; $('f').scrollIntoView({behavior:'smooth'}); }}),
         r ? el('button',{class:'sm',type:'button',text:'PDF',onclick:() => pdf(r)}) : null))); });
   const done = EMP.filter(n => m[n]).length;
   $('sum').replaceChildren(el('span',{class: done < EMP.length ? 'bad' : '', text: done + ' of ' + EMP.length + ' reviewed'}));
 }
 $('save').onclick = () => { const r = getForm(); if (!r.emp) return msg('Choose the housekeeper.', true);
-  const miss = AREAS.filter(a => !r['r_'+a[0]]).length + (r.ov ? 0 : 1); month()[r.emp] = r; save();
+  const blank = AREAS.filter(a => !r['r_'+a[0]]).length;
+  if (overall(r) === 'Needs Work' && !r.goals) return msg('Something is rated Needs Work, so fill in Work on next month with what she will do to fix it.', true);
+  r.v2 = 1; month()[r.emp] = r; save();
   try { localStorage.setItem('solace-reviewer', r.by); } catch(e){}
-  render(); msg('Saved ' + r.emp + '’s review.' + (miss ? ' ' + miss + ' rating(s) still blank.' : ''), !!miss); };
+  render(); msg('Saved ' + r.emp + '’s review.' + (blank ? ' ' + blank + ' rating(s) still blank.' : ''), !!blank); };
 $('new').onclick = () => { setForm(null); autoFill(); msg(''); };
 $('pdf').onclick = () => { const r = getForm(); if (!r.emp) return msg('Choose the housekeeper.', true); pdf(r); };
 function pdf(r){
@@ -323,29 +324,24 @@ function pdf(r){
   const doc = new window.jspdf.jsPDF({unit:'pt',format:'letter'}); const W = 612, M = 54; let y = 56;
   const need = n => { if (y + n > 740) { doc.addPage(); y = 56; } };
   const t = (s, sz, b, c) => { doc.setFont('helvetica', b ? 'bold' : 'normal'); doc.setFontSize(sz); doc.setTextColor(c||17); };
-  t('',8,false,110); doc.text('SOLACE MANAGEMENT, LLC  ·  BEVERLY HILLS & MALIBU', M, y); y += 20;
+  t('',8,false,110); doc.text('XANADU 3 LLC  ·  BEVERLY HILLS & MALIBU', M, y); y += 20;
   t('',17,true); doc.text('Monthly Housekeeper Review', M, y); y += 8; doc.setLineWidth(1.2); doc.line(M, y, W-M, y); y += 18;
-  const row = (k, v) => { t('',9,true,90); doc.text(k, M, y); t('',10); const cc = rcol(v) || (v === 'Exceeds' ? [21,115,60] : null); if (cc) { doc.setFont('helvetica','bold'); doc.setTextColor(...cc); } const lines = doc.splitTextToSize(String(v||'-'), W - M*2 - 170); need(lines.length*13); doc.text(lines, M + 170, y); y += Math.max(16, lines.length*13); };
+  const row = (k, v) => { t('',9,true,90); doc.text(k, M, y); t('',10); const cc = v === 'Needs Work' ? RED : v === 'Great' ? GRN : null; if (cc) { doc.setFont('helvetica','bold'); doc.setTextColor(...cc); } const lines = doc.splitTextToSize(String(v||'-'), W - M*2 - 170); need(lines.length*13); doc.text(lines, M + 170, y); y += Math.max(16, lines.length*13); };
   const head = s => { need(30); y += 6; t('',11,true); doc.text(s, M, y); y += 14; };
   head('Employee'); row('Housekeeper', r.emp); row('Review month', mname()); row('Reviewed by', r.by);
-  head('This Month’s Record'); row('Days scheduled', r.days_s); row('Days worked', r.days_w); row('Late arrivals', r.late || '0'); row('Check-off duties done', r.logs); row('Time off taken', r.off || 'None'); row('Most-missed duties', r.missed || 'None'); row('Incidents / warnings', r.inc || 'None');
-  head('Ratings'); AREAS.forEach(a => row(a[1], r['r_'+a[0]])); if (r.ex) row('Examples', r.ex);
-  head('Goals'); row('Last month’s goals', r.lg); row('Next month', r.goals);
-  head('Overall'); row('Overall rating', r.ov); row('Employee comments', r.ec);
+  head('This Month'); row('Days worked', or(r.days_w,'-') + ' of ' + or(r.days_s,'-') + ' scheduled'); row('Late arrivals', r.late || '0'); row('Checklists done', r.logs || '-'); row('Warnings or incidents', r.inc || 'None');
+  head('Ratings'); AREAS.forEach(a => row(a[1], r['r_'+a[0]])); row('Overall', overall(r));
+  head('Notes'); row('Going well', r.wins); row('Work on next month', r.goals);
+  need(80); y += 6; t('',9,true,90); doc.text('Employee comments', M, y); y += 26; doc.setDrawColor(170); doc.line(M, y, W-M, y); y += 24; doc.line(M, y, W-M, y);
   need(150); y += 30;
   ['Employee Signature','Reviewer Signature','Xanadu 3 LLC (Jake Cloobeck)'].forEach(s => { doc.setDrawColor(120); doc.line(M, y, M + 300, y); doc.line(M + 340, y, W - M, y); t('',8,false,90); doc.text(s, M, y + 11); doc.text('Date', M + 340, y + 11); y += 44; });
   t('',8,false,110); doc.text('Signing confirms the review was discussed, not that the employee agrees. Never sent to SJC.', M, 760);
   SolaceSave('Housekeeper Review ' + mkey() + ' ' + r.emp.replace(/[^A-Za-z ]/g,'') + '.pdf', doc.output('blob'), 'pdf').then(x => msg(x === 'cancel' ? 'Not saved.' : 'PDF saved. Print it, go over it with ' + r.emp.split(' ')[0] + ', and both sign.'));
 }
 $('send').onclick = () => { const m = month(); const n = EMP.filter(x => m[x]).length; if (!n) return msg('No reviews saved for ' + mname() + ' yet.', true);
-  openMail(TO, subject(), body()); msg(n < EMP.length ? 'Email opened. ' + (EMP.length - n) + ' housekeeper(s) not reviewed yet; they’re listed at the bottom. Attach the signed PDFs.' : 'Email opened. Attach the signed PDFs and send.', n < EMP.length); };
+  openMail(TO, subject(), body()); msg(n < EMP.length ? 'Email opened. ' + (EMP.length - n) + ' housekeeper(s) not reviewed yet; they’re listed in the email. Attach the signed PDFs.' : 'Email opened. Attach the signed PDFs (and the month summary PDF if you want the full detail), then send.', n < EMP.length); };
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(body()); msg('Copied.'); } catch(e){ msg('Couldn’t copy. Select the preview and copy it.', true); } };
-$('msum').onclick = async () => { let b; try { b = SolaceTextPdf('Monthly Housekeeper Reviews', mname() + ' - Jake and Elias only', body().split('\n').slice(3, -3).join('\n'), (() => { let sec = ''; return line => { const t = line.trim(); if (/^[A-Z][A-Z0-9 ()'’&/,.=-]+$/.test(t)) sec = t;
-      if (/UNSATISFACTORY|Unsatisfactory/.test(t) && !/^WARNINGS/.test(t)) return RED;
-      if (/NEEDS IMPROVEMENT|Needs Improvement/.test(t) && !/^NEEDS ATTENTION/.test(t)) return AMB;
-      if (sec === 'MEETS OR EXCEEDS' && (t === sec || /^- /.test(t))) return [21,115,60];
-      if (/: Exceeds$/.test(t)) return [21,115,60];
-      return null; }; })()); } catch(e){ return msg('The PDF tool is still loading.', true); } msg(SolaceSaved(await SolaceSave('Housekeeper Reviews Summary ' + mkey() + '.pdf', b, 'pdf'), 'PDF')); };
+$('msum').onclick = async () => { let b; try { b = SolaceTextPdf('Monthly Housekeeper Reviews', mname() + ' - Jake and Elias only', fullText(), (() => { let sec = ''; return line => { const t = line.trim(); if (/^[A-Z][A-Z ]+$/.test(t)) sec = t; if (sec === 'NEEDS ACTION' && /^- /.test(t) && t !== '- None') return RED; if (/^=== .*GREAT ===$/.test(t)) return GRN; if (/^=== .*NEEDS WORK ===$/.test(t) || / Needs Work$/.test(t)) return RED; return null; }; })()); } catch(e){ return msg('The PDF tool is still loading.', true); } msg(SolaceSaved(await SolaceSave('Housekeeper Reviews Summary ' + mkey() + '.pdf', b, 'pdf'), 'PDF')); };
 const go = n => { mo = new Date(mo.getFullYear(), mo.getMonth()+n, 1); setForm(null); autoFill(); render(); msg(''); };
 $('prev').onclick = () => go(-1); $('next').onclick = () => go(1); $('now').onclick = () => { const d = new Date(); mo = new Date(d.getFullYear(), d.getMonth(), 1); setForm(null); autoFill(); render(); msg(''); };
 setForm(null); autoFill(); render();
