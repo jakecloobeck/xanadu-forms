@@ -193,7 +193,7 @@ window.SolaceSecurity = {
 <label style="margin-top:14px">Follow-up</label><div id="fu_rb"></div>
 </div>
 <div class="btnrow"><button type="button" class="go" id="send">Email Report to SJC and Elias</button><button type="button" id="clear">Clear Form</button></div>
-<p class="autonote">Private. Nothing is kept on this computer after you send: the email goes to SJC and Elias and saves to Jake's OneDrive. Serious? Call Jake at (310) 717-3335 now, then send this.</p>
+<p class="autonote">Private. Nothing is kept on this computer after you send: the email goes to SJC and Elias and saves to Jake's OneDrive. Serious? Call SJC at (310) 777-2222 now, then send this.</p>
 </form>
 
 <p class="foot">Xanadu 3 LLC · Beverly Hills (1014 N. Roxbury Drive) and Malibu (26814 Malibu Cove Colony). Drafts save in this browser on this computer.</p>
@@ -212,7 +212,7 @@ const val = id => { const e = $(id); if (!e) { const r = document.querySelector(
 function openMail(to, subject, body){ location.href = 'mailto:'+to.join(',')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body); }
 function radios(name, opts){ return el('div',{class:'rb',role:'radiogroup'}, ...opts.map(o => el('label',null, el('input',{type:'radio',name,value:o}), el('span',{text:o})))); }
 
-const TYPES = ["Trespasser or suspicious person", "Alarm, gate or camera problem", "Theft or missing item", "Damage or vandalism", "Package or delivery issue", "Medical, fire or safety", "Other"], FOLLOW = ["None needed", "Repair needed", "Police report filed", "Serious: call Jake now"], K = 'solace-security-incident-draft';
+const TYPES = ["Trespasser or suspicious person", "Alarm, gate or camera problem", "Theft or missing item", "Damage or vandalism", "Package or delivery issue", "Medical, fire or safety", "Other"], FOLLOW = ["None needed", "Repair needed", "Police report filed", "Serious: call SJC now"], K = 'solace-security-incident-draft';
 $('house_rb').append(radios('house',['Beverly Hills','Malibu']));
 $('type_rb').append(radios('type',TYPES)); $('ev_rb').append(radios('evid',['Yes','No','Not applicable'])); $('fu_rb').append(radios('fu',FOLLOW));
 const F = ['by','emp','loc','d','t','desc','act','wit'], R = ['house','type','evid','fu'];
@@ -227,7 +227,7 @@ $('send').onclick = () => {
   const fu = val('fu'), serious = /^Serious/.test(fu), warn = /^Repair/.test(fu);
   const dt = $('d').value ? new Date($('d').value + 'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}) : '';
   const L = ['Hi SJC and Elias,','', 'Security incident report below. Private: SJC and Elias only.',''];
-  if (serious) L.push('URGENT: SERIOUS INCIDENT. Jake has been or is being called.','');
+  if (serious) L.push('URGENT: SERIOUS INCIDENT. SJC has been or is being called.','');
   else if (warn) L.push('REPAIR NEEDED: a vendor needs to be booked.','');
   L.push('=== ' + tag(val('house')) + ' ' + val('house').toUpperCase() + ' ===',
     '- Type: ' + val('type'), '- Date and time: ' + dt + (val('t') ? ', ' + $('t').value : ''), '- Location: ' + (val('loc') || 'Not given'),
@@ -236,7 +236,7 @@ $('send').onclick = () => {
     '- Witnesses: ' + (val('wit') || 'None'), '- Photos, CCTV or statements saved: ' + (val('evid') || 'Not answered'), '- Follow-up: ' + fu, '', 'Thank you,', val('by'));
   const subj = '[Solace] Security Incident: ' + (serious ? 'SERIOUS - ' : '') + val('type') + ' - ' + val('house') + ' - ' + ($('d').value || ymd(new Date()));
   openMail(['edabaie@dabaiekelley.com','sjc@clooco.com'], subj, L.join('\n'));
-  msg('Email opened to SJC and Elias. Tap Send in your email, then Clear Form.' + (serious ? ' Call Jake now if you haven’t.' : ''));
+  msg('Email opened to SJC and Elias. Tap Send in your email, then Clear Form.' + (serious ? ' Call SJC at (310) 777-2222 now if you haven’t.' : ''));
 };
 $('clear').onclick = ev => { const b = ev.target; if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'Tap again to clear'; return setTimeout(()=>{ b.textContent='Clear Form'; delete b.dataset.arm; },4000); }
   try { localStorage.removeItem(K); } catch(e){} load(); b.textContent='Clear Form'; delete b.dataset.arm; msg('Cleared.'); };
