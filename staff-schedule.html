@@ -64,6 +64,17 @@ td.dup select{border:2px solid var(--red);color:var(--red);font-weight:700}
     <button type="button" id="pdf">Save as PDF</button>
     <span id="load">Loading...</span>
   </div>
+  <div class="nav" id="wabox" style="border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;flex-wrap:wrap;gap:10px;align-items:center">
+    <b style="margin-right:6px">WhatsApp</b>
+    <select id="wa_day" aria-label="Which day" style="max-width:170px"></select>
+    <button type="button" id="wa_daybtn">Copy This Day</button>
+    <button type="button" id="wa_week">Copy Whole Week</button>
+    <span role="radiogroup" aria-label="Language" style="display:inline-flex;gap:6px;margin-left:auto">
+      <button type="button" id="wa_en" aria-pressed="true">English</button><button type="button" id="wa_es" aria-pressed="false">Español</button>
+    </span>
+    <textarea id="wa_txt" rows="6" readonly aria-label="WhatsApp message preview" style="flex-basis:100%;font-family:inherit;font-size:14px;display:none"></textarea>
+    <a id="wa_open" href="#" target="_blank" rel="noopener" style="display:none;font-weight:700">Open in WhatsApp →</a>
+  </div>
   <div class="nav" style="border:0;margin-top:0;padding-top:0"><label for="sec" style="font-weight:600;font-size:14px">Security (L4S) email</label><input id="sec" type="email" placeholder="L4S supervisor email" style="max-width:320px" aria-label="Security email"></div>
   <div id="msg" role="status"></div>
   <div class="scroll"><table id="grid"></table></div>
@@ -369,7 +380,26 @@ $('mail').onclick = () => {
   if (!secMail()) msg('Add the security email above, or type it in the To line. Jake and SJC are copied.', true); else msg('Email opened to security with Jake and SJC copied. Attach the calendar file and send.');
   const a = document.createElement('a'); a.href = url; document.body.append(a); a.click(); a.remove();
 };
-build(); toRender(); fill();
+// ---- WhatsApp copy ----
+let WL = (() => { try { return localStorage.getItem('solace-wa-lang') || 'en'; } catch(e){ return 'en'; } })();
+const WT = { en: { title:'Staff Schedule', days:DAYS, none:'Nobody scheduled', off:'Off', notes:'Notes', bh:'BH', mb:'MB', shifts:{rm:'Main Floor AM', ru:'Upstairs AM', rf:'Filler', re:'Event support', rp:'Evening PM', ma:'AM', mp:'PM'}, to:'to', copied:'Copied. Paste it in WhatsApp.' },
+  es: { title:'Horario del Personal', days:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'], none:'Nadie programado', off:'Libre', notes:'Notas', bh:'BH', mb:'MB', shifts:{rm:'Planta baja AM', ru:'Planta alta AM', rf:'Apoyo', re:'Apoyo para evento', rp:'Noche PM', ma:'AM', mp:'PM'}, to:'al', copied:'Copiado. Pégalo en WhatsApp.' } };
+const first = n => (n.match(/"([^"]+)"/) || [0, n.split(' ')[0]])[1];
+const wdate = d => d.toLocaleDateString(WL === 'es' ? 'es-US' : 'en-US', {month:'short', day:'numeric'});
+function waDay(i){ const T = WT[WL], d = dayDate(i);
+  const on = COLS.map(c => { const v = (doc.cells||{})['d'+i+'_'+c[0]]; return v ? (c[1] === 'Malibu' ? T.mb : T.bh) + ' ' + T.shifts[c[0]] + ' (' + hm(c[4]) + '–' + hm(c[5]) + '): ' + first(v) : null; }).filter(Boolean);
+  const tos = offOn(d).map(t => first(t.emp)), note = (doc.off||{})['d'+i];
+  return ['*' + T.days[i] + ' ' + wdate(d) + '*', ...(on.length ? on : [T.none]), tos.length ? T.off + ': ' + tos.join(', ') : null, note ? T.notes + ': ' + note : null].filter(Boolean).join('\n'); }
+function waShow(text){ const T = WT[WL]; $('wa_txt').style.display = ''; $('wa_txt').value = text; $('wa_open').style.display = ''; $('wa_open').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+  const done = () => msg(T.copied); if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => { $('wa_txt').select(); document.execCommand('copy'); done(); }); else { $('wa_txt').select(); document.execCommand('copy'); done(); } }
+function waDays(){ const sel = $('wa_day'), keep = sel.value; sel.replaceChildren(...DAYS.map((d,i) => el('option', {value:String(i), text:WT[WL].days[i] + ' ' + wdate(dayDate(i))})));
+  const t = DAYS.findIndex((d,i) => ymd(dayDate(i)) === ymd(new Date())); sel.value = keep !== '' && keep != null && sel.options[keep] ? keep : String(t >= 0 ? t : 0); }
+function waLang(l){ WL = l; try { localStorage.setItem('solace-wa-lang', l); } catch(e){} $('wa_en').setAttribute('aria-pressed', l === 'en'); $('wa_es').setAttribute('aria-pressed', l === 'es'); $('wa_en').classList.toggle('on', l === 'en'); $('wa_es').classList.toggle('on', l === 'es'); waDays(); }
+$('wa_en').onclick = () => waLang('en'); $('wa_es').onclick = () => waLang('es');
+$('wa_daybtn').onclick = () => { const i = +$('wa_day').value; waShow('*' + WT[WL].title + '*\n\n' + waDay(i)); };
+$('wa_week').onclick = () => { const T = WT[WL]; waShow('*' + T.title + ' · ' + wdate(dayDate(0)) + ' ' + T.to + ' ' + wdate(dayDate(6)) + '*\n\n' + DAYS.map((d,i) => waDay(i)).join('\n\n')); };
+['prev','now','next'].forEach(id => $(id).addEventListener('click', () => setTimeout(waDays, 50)));
+build(); toRender(); fill(); waLang(WL);
 claude.use('downloads').then(d => { dl = d; }).catch(() => {});
 claude.use('db').then(d => { db = d; if (!d) { $('load').textContent = 'The shared schedule isn’t available. Make sure you are signed in and this page was shared with you.'; return; } load(); d.doc('settings/recipients').get().then(s => { if (s.exists && s.data().security && !$('sec').value) $('sec').value = s.data().security; }).catch(() => {}); }).catch(() => { $('load').textContent = 'The shared schedule isn’t available.'; });
 }

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Xanadu">
+<meta name="theme-color" content="#0C447C">
+<title>Xanadu Housekeepers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#F3F6FA;color:#1F2937;font-family:Figtree,-apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:520px;margin:0 auto;padding:20px 18px 40px;min-height:100vh}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.brand{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#5B6B80}
+.lang{display:inline-flex;background:#E3E9F1;border-radius:999px;padding:4px}
+.lang button{border:0;background:transparent;font:inherit;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;color:#0F2A47;min-height:40px}
+.lang button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:34px;font-weight:800;margin:4px 0 6px;color:#0F2A47;line-height:1.1}
+.sub{font-size:18px;color:#4B5B70;margin:0 0 22px}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.who button{border:0;background:#fff;border-radius:24px;padding:22px 12px;font:inherit;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 1px 3px rgba(15,42,71,.08);min-height:150px;cursor:pointer}
+.av{width:72px;height:72px;border-radius:50%;background:#0C447C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}
+.who b{font-size:21px;color:#0F2A47}
+.big{display:flex;align-items:center;gap:18px;width:100%;border:0;text-align:left;font:inherit;background:#fff;border-radius:26px;padding:24px 22px;margin:0 0 14px;box-shadow:0 1px 3px rgba(15,42,71,.08);cursor:pointer;text-decoration:none;color:#0F2A47;min-height:96px}
+.big svg{flex:0 0 auto}
+.big b{display:block;font-size:23px;font-weight:800}
+.big span{display:block;font-size:16px;color:#5B6B80;margin-top:2px}
+.big.primary{background:#0C447C;color:#fff;min-height:120px}
+.big.primary span{color:#CFE0F3}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.chip{border:2px solid #DCE3EC;background:#fff;border-radius:20px;padding:18px 12px;font:inherit;font-size:18px;font-weight:700;color:#0F2A47;min-height:72px;cursor:pointer}
+.chip.on{border-color:#0C447C;background:#E6F1FB}
+.q{font-size:22px;font-weight:800;color:#0F2A47;margin:8px 0 12px}
+textarea,input[type=date]{width:100%;font:inherit;font-size:19px;border:2px solid #DCE3EC;border-radius:18px;padding:16px;background:#fff;color:#1F2937;margin-bottom:18px}
+.send{width:100%;border:0;background:#15733C;color:#fff;font:inherit;font-size:23px;font-weight:800;border-radius:22px;padding:22px;min-height:76px;cursor:pointer;margin-top:6px}
+.back{border:0;background:transparent;font:inherit;font-size:18px;font-weight:700;color:#0C447C;padding:10px 0;margin-bottom:8px;cursor:pointer;min-height:44px}
+.err{background:#FDE8E8;color:#8F1D1D;border-radius:16px;padding:14px 16px;font-size:17px;font-weight:700;margin-bottom:14px}
+.done{text-align:center;padding-top:40px}
+.done .ok{width:120px;height:120px;border-radius:50%;background:#15733C;margin:0 auto 22px;display:flex;align-items:center;justify-content:center}
+.small{display:block;text-align:center;margin-top:26px;font-size:16px;color:#5B6B80;background:none;border:0;font:inherit;width:100%;padding:12px;cursor:pointer;text-decoration:underline}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.row2 label{font-size:16px;font-weight:700;color:#4B5B70;display:block;margin-bottom:6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><div class="brand">Xanadu</div><div class="lang" role="group" aria-label="Language"><button type="button" id="l_en">English</button><button type="button" id="l_es">Español</button></div></div>
+
+<section id="s_who">
+  <h1 data-t="who_h">Who are you?</h1>
+  <p class="sub" data-t="who_p">Tap your name. Your phone will remember you.</p>
+  <div class="who" id="names"></div>
+</section>
+
+<section id="s_home" hidden>
+  <h1 id="hello">Hi</h1>
+  <p class="sub" data-t="home_p">What do you need?</p>
+  <a class="big primary" id="go_check" href="shift-checklist.html">
+    <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
+    <div><b data-t="b_check">Finish My Shift</b><span data-t="b_check_s">Check off today’s list</span></div></a>
+  <button class="big" type="button" data-go="broke">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>
+    <div><b data-t="b_broke">Something Broke</b><span data-t="b_broke_s">Tell the office right away</span></div></button>
+  <button class="big" type="button" data-go="low">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8A4A00" stroke-width="2" aria-hidden="true"><path d="M3 6h18l-2 13H5z"/><path d="M8 6V4h8v2"/></svg>
+    <div><b data-t="b_low">We’re Running Low</b><span data-t="b_low_s">Add to the order list</span></div></button>
+  <button class="big" type="button" data-go="off">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+    <div><b data-t="b_off">Ask for Time Off</b><span data-t="b_off_s">Vacation, sick or personal</span></div></button>
+  <button class="small" type="button" id="notme" data-t="notme">Not you? Tap here</button>
+</section>
+
+<section id="s_broke" hidden>
+  <button class="back" type="button" data-t="back">‹ Back</button>
+  <div class="err" hidden></div>
+  <div class="q" data-t="q_house">Which house?</div>
+  <div class="chips" data-pick="house" data-one></div>
+  <div class="q" data-t="q_what">What broke?</div>
+  <div class="chips" data-pick="kind" data-one></div>
+  <div class="q" data-t="q_where">Where is it? What happened?</div>
+  <textarea rows="3" id="broke_txt" data-ph="ph_broke"></textarea>
+  <button class="send" type="button" data-send="broke" data-t="send">Send</button>
+</section>
+
+<section id="s_low" hidden>
+  <button class="back" type="button" data-t="back">‹ Back</button>
+  <div class="err" hidden></div>
+  <div class="q" data-t="q_house">Which house?</div>
+  <div class="chips" data-pick="house" data-one></div>
+  <div class="q" data-t="q_low">What’s running low? Tap all that apply.</div>
+  <div class="chips" data-pick="items"></div>
+  <textarea rows="2" id="low_txt" data-ph="ph_low"></textarea>
+  <button class="send" type="button" data-send="low" data-t="send">Send</button>
+</section>
+
+<section id="s_off" hidden>
+  <button class="back" type="button" data-t="back">‹ Back</button>
+  <div class="err" hidden></div>
+  <div class="q" data-t="q_type">What kind?</div>
+  <div class="chips" data-pick="type" data-one></div>
+  <div class="row2"><div><label for="off_from" data-t="from">First day off</label><input type="date" id="off_from"></div><div><label for="off_to" data-t="to">Last day off</label><input type="date" id="off_to"></div></div>
+  <textarea rows="2" id="off_txt" data-ph="ph_off"></textarea>
+  <button class="send" type="button" data-send="off" data-t="send">Send</button>
+</section>
+
+<section id="s_done" class="done" hidden>
+  <div class="ok"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>
+  <h1 data-t="done_h">Almost done!</h1>
+  <p class="sub" data-t="done_p">Your email app opened. Tap Send there.</p>
+  <button class="big primary" type="button" data-go="home" style="justify-content:center"><div><b data-t="home">Back Home</b></div></button>
+</section>
+</main>
+<script>
+(() => {
+const KELLY = 'kelly@clooco.com';
+const EMP = ['Angie Martinez','Angela "Cory" Monge','Erika Trevino','Mary Romero','Rita Monteza','Vilma Lopez'];
+const first = n => (n.match(/"([^"]+)"/) || [0, n.split(' ')[0]])[1];
+const T = {
+ en: {who_h:'Who are you?', who_p:'Tap your name. Your phone will remember you.', hi:'Hi', home_p:'What do you need?', b_check:'Finish My Shift', b_check_s:'Check off today’s list', b_broke:'Something Broke', b_broke_s:'Tell the office right away', b_low:'We’re Running Low', b_low_s:'Add to the order list', b_off:'Ask for Time Off', b_off_s:'Vacation, sick or personal', notme:'Not you? Tap here', back:'‹ Back', q_house:'Which house?', q_what:'What broke?', q_where:'Where is it? What happened?', ph_broke:'Example: Kitchen sink is leaking', q_low:'What’s running low? Tap all that apply.', ph_low:'Anything else? (optional)', q_type:'What kind?', from:'First day off', to:'Last day off', ph_off:'Anything to add? (optional)', send:'Send', done_h:'Almost done!', done_p:'Your email app opened. Tap Send there.', home:'Back Home', e_house:'Tap a house first.', e_kind:'Tap what broke.', e_items:'Tap at least one thing, or type it.', e_type:'Tap what kind.', e_dates:'Pick the first and last day.',
+   houses:['Beverly Hills','Malibu'], kinds:['Water or leak','Light or power','Appliance','Door or lock','Furniture','Something else'], items:['Paper towels','Toilet paper','Trash bags','Cleaning spray','Laundry soap','Dish soap','Coffee','Water bottles','Snacks','Something else'], types:['Vacation','Sick','Personal','Something else']},
+ es: {who_h:'¿Quién eres?', who_p:'Toca tu nombre. Tu teléfono te va a recordar.', hi:'Hola', home_p:'¿Qué necesitas?', b_check:'Terminar Mi Turno', b_check_s:'Marca la lista de hoy', b_broke:'Algo Se Descompuso', b_broke_s:'Avisa a la oficina de inmediato', b_low:'Se Está Acabando Algo', b_low_s:'Agrégalo a la lista de pedidos', b_off:'Pedir Días Libres', b_off_s:'Vacaciones, enfermedad o personal', notme:'¿No eres tú? Toca aquí', back:'‹ Atrás', q_house:'¿Qué casa?', q_what:'¿Qué se descompuso?', q_where:'¿Dónde está? ¿Qué pasó?', ph_broke:'Ejemplo: El lavabo de la cocina gotea', q_low:'¿Qué se está acabando? Toca todo lo que aplique.', ph_low:'¿Algo más? (opcional)', q_type:'¿De qué tipo?', from:'Primer día libre', to:'Último día libre', ph_off:'¿Algo que agregar? (opcional)', send:'Enviar', done_h:'¡Casi listo!', done_p:'Se abrió tu correo. Toca Enviar ahí.', home:'Volver al Inicio', e_house:'Primero toca una casa.', e_kind:'Toca qué se descompuso.', e_items:'Toca al menos una cosa o escríbela.', e_type:'Toca de qué tipo.', e_dates:'Escoge el primer y el último día.',
+   houses:['Beverly Hills','Malibu'], kinds:['Agua o fuga','Luz o electricidad','Aparato','Puerta o cerradura','Mueble','Otra cosa'], items:['Toallas de papel','Papel de baño','Bolsas de basura','Limpiador en spray','Jabón de ropa','Jabón de trastes','Café','Botellas de agua','Botanas','Otra cosa'], types:['Vacaciones','Enfermedad','Personal','Otra cosa']}
+};
+const $ = id => document.getElementById(id);
+const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e){ return null; } };
+let L = new URLSearchParams(location.search).get('lang') || store('xan-lang') || 'en'; if (!T[L]) L = 'en';
+let me = store('xan-hk-name'); if (me && !EMP.includes(me)) me = null;
+const pick = {};
+function show(id){ document.querySelectorAll('main > section').forEach(s => s.hidden = s.id !== 's_' + id); document.querySelectorAll('.err').forEach(e => e.hidden = true); window.scrollTo(0,0); }
+function chips(){ document.querySelectorAll('[data-pick]').forEach(box => { const k = box.dataset.pick, list = {house:'houses', kind:'kinds', items:'items', type:'types'}[k];
+  const one = box.hasAttribute('data-one'), sec = box.closest('section').id; pick[sec] = pick[sec] || {}; const cur = pick[sec][k] ?? (one ? null : []);
+  box.replaceChildren(...T[L][list].map((label, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = label; b.dataset.i = i;
+    const on = one ? cur === i : cur.includes(i); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+    b.onclick = () => { box.closest('section').querySelector('.err').hidden = true; if (one) pick[sec][k] = i; else { const a = pick[sec][k] || []; pick[sec][k] = a.includes(i) ? a.filter(x => x !== i) : a.concat(i); } chips(); };
+    return b; })); }); }
+function lang(l){ L = l; store('xan-lang', l); document.documentElement.lang = l;
+  $('l_en').classList.toggle('on', l === 'en'); $('l_es').classList.toggle('on', l === 'es');
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = T[L][e.dataset.t]);
+  document.querySelectorAll('[data-ph]').forEach(e => e.placeholder = T[L][e.dataset.ph]);
+  if (me) $('hello').textContent = T[L].hi + ', ' + first(me);
+  $('go_check').href = 'shift-checklist.html?emp=' + encodeURIComponent(me || '') + '&lang=' + L;
+  chips(); }
+$('names').replaceChildren(...EMP.map(n => { const b = document.createElement('button'); b.type = 'button';
+  const av = document.createElement('div'); av.className = 'av'; av.textContent = first(n)[0]; av.setAttribute('aria-hidden','true');
+  const nm = document.createElement('b'); nm.textContent = first(n); b.append(av, nm); b.setAttribute('aria-label', n);
+  b.onclick = () => { me = n; store('xan-hk-name', n); lang(L); show('home'); }; return b; }));
+$('notme').onclick = () => { me = null; store('xan-hk-name', null); show('who'); };
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
+document.querySelectorAll('.back').forEach(b => b.onclick = () => show('home'));
+$('l_en').onclick = () => lang('en'); $('l_es').onclick = () => lang('es');
+const EN = T.en, house = i => EN.houses[i];
+function fail(sec, k){ const e = $(sec).querySelector('.err'); e.textContent = T[L][k]; e.hidden = false; window.scrollTo(0,0); return false; }
+function mail(subject, lines){ location.href = 'mailto:' + KELLY + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n')); setTimeout(() => show('done'), 400); }
+const tag = i => i === 1 ? 'MB' : 'BH', note = () => L === 'es' ? ['(Sent in Spanish. Typed notes may be in Spanish.)', ''] : [];
+document.querySelectorAll('[data-send]').forEach(b => b.onclick = () => {
+  const k = b.dataset.send, sec = 's_' + k, p = pick[sec] || {};
+  if (k === 'broke') { if (p.house == null) return fail(sec,'e_house'); if (p.kind == null) return fail(sec,'e_kind');
+    mail('[Solace] Something Broke: ' + EN.kinds[p.kind] + ' - ' + house(p.house) + ' - ' + first(me), [...note(), '- From: ' + me, '- House: ' + house(p.house), '- What: ' + EN.kinds[p.kind], '', 'DETAILS', $('broke_txt').value.trim() || 'None given', '', 'Sent from the housekeeper page. Reply to ' + first(me) + ' if you need a photo.']); }
+  if (k === 'low') { const it = (p.items || []).map(i => EN.items[i]); if (p.house == null) return fail(sec,'e_house'); if (!it.length && !$('low_txt').value.trim()) return fail(sec,'e_items');
+    mail('[Solace] Running Low: ' + house(p.house) + ' - ' + first(me), [...note(), '- From: ' + me, '- House: ' + house(p.house), '', 'RUNNING LOW', ...it.map(x => '- ' + x), ...($('low_txt').value.trim() ? ['', 'NOTES', $('low_txt').value.trim()] : [])]); }
+  if (k === 'off') { if (p.type == null) return fail(sec,'e_type'); const f = $('off_from').value, t = $('off_to').value || $('off_from').value; if (!f) return fail(sec,'e_dates');
+    const fd = d => new Date(d + 'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+    mail('[Solace] Time Off Request: ' + first(me) + ' - ' + EN.types[p.type] + ' - ' + f, [...note(), '- From: ' + me, '- Type: ' + EN.types[p.type], '- Days off: ' + fd(f) + (t !== f ? ' to ' + fd(t) : ''), '', 'NOTES', $('off_txt').value.trim() || 'None', '', 'Not approved until confirmed. Log it on the Staff Schedule once approved.']); }
+});
+lang(L); show(me ? 'home' : 'who');
+})();
+</script>
+</body>
+</html>

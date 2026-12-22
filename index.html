@@ -1,54 +1,133 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Xanadu Forms</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Xanadu">
+<meta name="theme-color" content="#0F2A47">
+<title>Xanadu Forms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F3F7FA;color:#22313F;font:16px/1.5 Figtree,system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:32px 20px 48px}
-h1{margin:0 0 6px;font-size:clamp(30px,5vw,40px)}h2{margin:28px 0 10px;font-size:20px}
-p{color:#5F6F7D;margin:0 0 10px}
-.card{background:#fff;border:1px solid #DCE4EB;border-radius:16px;padding:6px 18px}
-.task{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #EEF2F5}
+*{box-sizing:border-box}
+body{margin:0;background:#F3F6FA;color:#1F2937;font:16px/1.45 Figtree,-apple-system,system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+a{color:inherit}
+.head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;margin-bottom:20px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5B6B80}
+h1{margin:4px 0 0;font-size:clamp(32px,5vw,44px);font-weight:800;color:#0F2A47;line-height:1.05}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #DCE3EC;border-radius:999px;padding:0 18px;height:52px;flex:0 1 420px;min-width:260px}
+.search input{border:0;outline:0;font:inherit;font-size:16px;flex:1;background:transparent;min-width:0}
+.search:focus-within{border-color:#0C447C;box-shadow:0 0 0 3px #E6F1FB}
+.top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.house{background:#fff;border:1px solid #DCE3EC;border-radius:18px;padding:18px 20px;border-top:6px solid #0C447C}
+.house.mb{border-top-color:#378ADD}
+.house h2{margin:0;font-size:19px;font-weight:800;color:#0C447C;display:flex;justify-content:space-between;align-items:center}
+.house.mb h2{color:#1F6DB5}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:#E6F1FB;color:#0C447C}
+.mb .tag{background:#DCECFB;color:#185FA5}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.stats b{display:block;font-size:28px;font-weight:800;line-height:1.1}
+.stats span{font-size:13px;color:#5B6B80}
+.today{margin-top:10px;font-size:14px;color:#374151;min-height:20px}
+.fri{background:#0C447C;color:#fff;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.fri .eyebrow{color:#CFE0F3}
+.fri .count{font-size:30px;font-weight:800;line-height:1.1}
+.fri ul{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
+.fri li{display:flex;gap:8px;align-items:center;margin:3px 0}
+.fri li i{width:18px;height:18px;border-radius:50%;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800;background:#ffffff33}
+.fri li.ok i{background:#4ADE80;color:#0F2A47}
+.attn{margin-top:16px;background:#fff;border:1px solid #DCE3EC;border-radius:18px;padding:6px 18px}
+.task{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid #EEF2F7}
 .task:first-child{border-top:0}
-.dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
-.ok .dot{background:#e6f4ea;color:#15733c}.due .dot{background:#fff1dc;color:#b45f00}.late .dot{background:#fde8e8;color:#b91c1c}.info .dot{background:#E6F1FB;color:#0C447C}
-.task b{display:block}.task small{color:#5F6F7D;font-size:14px}
-.late small{color:#b91c1c}
-.go{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #DCE4EB;background:#fff;color:#1F4F78;font-weight:700;text-decoration:none;font-size:14px;white-space:nowrap}
-a.form{display:block;background:#fff;border:1px solid #DCE4EB;border-radius:14px;padding:14px 16px;margin:10px 0;color:#1F4F78;font-weight:700;text-decoration:none}
-a.form span{display:block;font-weight:400;color:#5F6F7D;font-size:14px}
-.rule{background:#E6F1FB;color:#0C447C;border-radius:12px;padding:10px 14px;font-size:14px;margin:12px 0 0}
-@media(max-width:600px){.task{grid-template-columns:28px minmax(0,1fr)}.task .go{grid-column:2;justify-self:start}}
-.roles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px}
-.roles span{color:#6b7280;font-size:14px;margin-right:2px}
-.roles button{font:inherit;font-size:14px;font-weight:600;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #cfd8e3;background:#fff;color:#0C447C;cursor:pointer}
-.roles button.on{background:#0C447C;color:#fff;border-color:#0C447C}
-.grp{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut,#6b7280);margin:18px 0 6px}
-</style></head>
-<body><main>
-<h1>Xanadu Forms</h1>
-<p>Beverly Hills and Malibu. Start here every day. This list shows what’s due and what’s already sent.</p>
+.dot{width:12px;height:12px;border-radius:50%;margin-left:5px}
+.due .dot{background:#D97706}.late .dot{background:#B91C1C}.info .dot{background:#378ADD}.ok .dot{background:#15733C}
+.task b{display:block}.task small{color:#5B6B80;font-size:14px}.late small{color:#B91C1C}
+.go{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #CFD8E3;background:#fff;color:#0C447C;font-weight:700;text-decoration:none;font-size:14px;white-space:nowrap}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:30px 0 12px}
+.sec-h h2{margin:0;font-size:21px;font-weight:800;color:#0F2A47}
+.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"hk hk pa va" "hk hk se va";gap:16px;align-items:start}
+.grp.hk{grid-area:hk}.grp.pa{grid-area:pa}.grp.se{grid-area:se}.grp.va{grid-area:va}
+.grp.hk .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
+.grp h3{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#5B6B80}
+.tile{display:flex;align-items:center;gap:12px;border-radius:16px;padding:14px 14px;margin-bottom:10px;text-decoration:none;color:#0F2A47;min-height:64px;border:1px solid transparent;transition:transform .12s}
+.tile:hover{transform:translateY(-1px);border-color:#0000001a}
+.tile:focus-visible{outline:3px solid #0C447C;outline-offset:2px}
+.tile svg{flex:0 0 auto}
+.tile b{display:block;font-size:16px;line-height:1.2}
+.tile span{display:block;font-size:13px;color:#4B5B70;margin-top:2px}
+.hk .tile{background:#E6F1FB}.va .tile{background:#FFF1DC}.pa .tile{background:#EDE9FC}.se .tile{background:#E6F4EA}
+.tile.red{background:#FDE8E8!important}
+.tile.phone{background:#0C447C!important;color:#fff}.tile.phone span{color:#CFE0F3}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{background:#fff;border:1px solid #DCE3EC;border-radius:14px;padding:10px;min-height:140px;display:flex;flex-direction:column;gap:6px}
+.day.now{border:2px solid #0C447C;background:#F5FAFF}
+.day h4{margin:0;font-size:14px;font-weight:800}.day.now h4{color:#0C447C}
+.day .staff{font-size:12px;color:#5B6B80}
+.ev{font-size:12px;border-radius:8px;padding:5px 7px;line-height:1.3;border-left:4px solid}
+.ev.v{background:#FFF1DC;border-color:#F3A64B}.ev.g{background:#EEEAFB;border-color:#8B7BE0}.ev.d{background:#FDE8E8;border-color:#B91C1C;color:#8F1D1D;font-weight:700}
+.more{font-size:12px;color:#5B6B80}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#4B5B70}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.rule{margin-top:26px;background:#E6F1FB;color:#0C447C;border-radius:14px;padding:12px 16px;font-size:14px}
+.empty{color:#5B6B80;font-size:14px;padding:4px 0}
+[hidden]{display:none!important}
+@media(max-width:900px){.top{grid-template-columns:1fr 1fr}.fri{grid-column:1/-1}.groups{grid-template-columns:1fr 1fr;grid-template-areas:"hk hk" "pa va" "se va"}}
+@media(max-width:640px){.top{grid-template-columns:1fr}.groups{grid-template-columns:1fr;grid-template-areas:"hk" "pa" "se" "va"}.grp.hk .tiles{grid-template-columns:1fr}.week{grid-template-columns:repeat(7,minmax(118px,1fr));overflow-x:auto;padding-bottom:6px}.task{grid-template-columns:22px minmax(0,1fr)}.task .go{grid-column:2;justify-self:start}}
+@media (prefers-reduced-motion: reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="head">
+  <div><div class="eyebrow" id="date">Beverly Hills · Malibu</div><h1>Xanadu Forms</h1></div>
+  <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6B80" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="What do you need? Try “invite” or “broken”" aria-label="Search forms"></label>
+</div>
 
-<h2 id="wkTitle">This Week</h2>
-<div class="card" id="tasks"></div>
+<div class="top">
+  <section class="house" aria-label="Beverly Hills today"><h2>Beverly Hills <span class="tag">BH</span></h2>
+    <div class="stats"><div><b id="bh_s">0</b><span>Staff on today</span></div><div><b id="bh_v">0</b><span>Vendors today</span></div><div><b id="bh_g">0</b><span>Guests or events</span></div></div>
+    <div class="today" id="bh_t"></div></section>
+  <section class="house mb" aria-label="Malibu today"><h2>Malibu <span class="tag">MB</span></h2>
+    <div class="stats"><div><b id="mb_s">0</b><span>Staff on today</span></div><div><b id="mb_v">0</b><span>Vendors today</span></div><div><b id="mb_g">0</b><span>Guests or events</span></div></div>
+    <div class="today" id="mb_t"></div></section>
+  <section class="fri" aria-label="Friday reports"><div class="eyebrow">Friday Reports Due In</div><div class="count" id="cd">–</div><ul id="fri"></ul></section>
+</div>
+
+<div class="attn" id="attn"></div>
+
+<div class="sec-h"><h2>Forms</h2><span class="empty" id="nomatch" hidden>No form matches that. Try another word.</span></div>
+<div class="groups" id="groups">
+  <div class="grp hk"><h3>Housekeeper Forms</h3>
+  <div class="tiles">
+    <a class="tile phone" href="housekeepers.html" data-k="housekeeper phone home spanish checklist broke low time off"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><div><b>Housekeeper Home</b><span>For their phones · English and Spanish</span></div></a>
+    <a class="tile" href="shift-checklist.html" data-k="daily shift checklist housekeeper end of shift"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><div><b>Daily Shift Checklist</b><span>End of every shift</span></div></a>
+    <a class="tile red" href="incident-report.html" data-k="incident report broken damage injury complaint accident"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><b>Incident Report</b><span>Same day · Private</span></div></a>
+    <a class="tile" href="housekeeper-reviews.html" data-k="monthly housekeeper reviews performance"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="2" aria-hidden="true"><path d="M12 2l3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9z"/></svg><div><b>Monthly Housekeeper Reviews</b><span>By the 5th</span></div></a>
+    <a class="tile" href="new-hire.html" data-k="new hire setup onboarding gusto"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="2" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21c1-4 3.5-6 7-6s6 2 7 6M19 7v6M16 10h6"/></svg><div><b>New Hire Setup</b><span>To Jake for Gusto</span></div></a>
+    <a class="tile" href="offboarding.html" data-k="offboarding leaving quit fired keys codes final pay"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="2" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21c1-4 3.5-6 7-6s6 2 7 6M16 10h6"/></svg><div><b>Offboarding Checklist</b><span>Keys, codes, final pay</span></div></a>
+    <a class="tile" href="staff-schedule.html" data-k="staff schedule time off whatsapp shifts calendar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><div><b>Staff Schedule and Time Off</b><span>Copy to WhatsApp</span></div></a>
+    <a class="tile red" href="warning-notice.html" data-k="warning notice discipline write up"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/><path d="M12 8v3M12 13.5v.5"/></svg><div><b>Warning Notice</b><span>Jake approves first</span></div></a>
+  </div>
+  </div>
+  <div class="grp pa"><h3>Personal Assistant Forms</h3>
+    <a class="tile" href="calendar-invite.html" data-k="calendar invite meeting outlook email"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4B3A99" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M12 12v6M9 15h6"/></svg><div><b>Calendar Invite</b><span>Drag in an email</span></div></a>
+    <a class="tile" href="guests-events.html" data-k="guests events party dinner visit meeting"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4B3A99" stroke-width="2" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg><div><b>Guests and Events</b><span>Brief to Jake, SJC, Security</span></div></a>
+  </div>
+  <div class="grp se"><h3>Security Forms</h3>
+    <a class="tile" href="security-weekly.html" data-k="security weekly l4s lions gate cameras"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#15733C" stroke-width="2" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg><div><b>Security Weekly</b><span>Fridays · To Jake and SJC</span></div></a>
+  </div>
+  <div class="grp va"><h3>Vendor Forms</h3>
+    <a class="tile" href="vendors.html" data-k="vendors w-9 w9 insurance coi new vendor"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8A4A00" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg><div><b>Vendors and W-9s</b><span id="vins">W-9 and insurance</span></div></a>
+    <a class="tile" href="project-review.html" data-k="weekly project review friday packet vendor repair broken book reschedule proposal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8A4A00" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><div><b>Weekly Project Review and Friday Packet</b><span>Book, reschedule, report</span></div></a>
+  </div>
+</div>
+
+<div class="sec-h"><h2 id="wkTitle">This Week</h2><div class="legend"><span><i style="background:#F3A64B"></i>Vendor</span><span><i style="background:#8B7BE0"></i>Guest or event</span><span><i style="background:#B91C1C"></i>Deadline</span></div></div>
+<div class="week" id="week"></div>
+
 <p class="rule"><b>One rule:</b> never save vendor documents, proposals or invoices on this computer. Forward the email to jake@clooco.com and it files itself in Jake’s OneDrive.</p>
-
-<h2>Forms</h2>
-<h3 class="grp">Housekeeper Forms</h3>
-<a class="form" data-r="hk" href="shift-checklist.html">Daily Shift Checklist<span>Housekeepers, on their phones · End of every shift</span></a>
-<a class="form" data-r="hk" href="incident-report.html">Incident Report<span>Same day · Private: Jake and Elias only</span></a>
-<a class="form" data-r="hk" href="housekeeper-reviews.html">Monthly Housekeeper Reviews<span>To Jake and Elias only · By the 5th</span></a>
-<a class="form" data-r="hk" href="new-hire.html">New Hire Setup<span>To Jake for Gusto setup · Private details go straight into Gusto</span></a>
-<a class="form" data-r="hk" href="offboarding.html">Offboarding Checklist<span>Keys, codes, access, final pay · Private: Jake and Elias only</span></a>
-<a class="form" data-r="hk" href="staff-schedule.html">Staff Schedule and Time Off<span>Who’s on duty, time off · To Security, Jake and SJC copied · Fridays</span></a>
-<a class="form" data-r="hk" href="warning-notice.html">Warning Notice<span>Private: Jake and Elias only · Jake approves before it’s given</span></a>
-<h3 class="grp">Personal Assistant Forms</h3>
-<a class="form" data-r="pa" href="calendar-invite.html">Calendar Invite<span>For SJC · Drag in an email or type it, then send from Outlook</span></a>
-<a class="form" data-r="pa" href="guests-events.html">Guests and Events<span>Guests, meetings and events · Brief to Jake, SJC and Security</span></a>
-<h3 class="grp">Security Forms</h3>
-<a class="form" data-r="sec" href="security-weekly.html">Security Weekly<span>Lions 4 Security supervisor · To Jake and SJC · Fridays</span></a>
-<h3 class="grp">Vendor Forms</h3>
-<a class="form" data-r="vp" href="vendors.html">Vendors and W-9s<span>W-9, insurance, new vendors · Documents go to Jake</span></a>
-<a class="form" data-r="vp" href="project-review.html">Weekly Project Review and Friday Packet<span>Vendors, repairs, orders, reschedules · Friday Packet to Jake, SJC and Elias</span></a>
 </main>
 <script>
 (() => {
@@ -58,75 +137,83 @@ const ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
 const monday = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay()+6)%7)); return x; };
 const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } };
-const today = new Date(); today.setHours(0,0,0,0);
+const sent = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
+const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 const wk = monday(today), nwk = addDays(wk,7), fri = addDays(wk,4);
-const o = {month:'short', day:'numeric'};
+const o = {month:'short', day:'numeric'}, DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+$('date').textContent = today.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'}) + ' · Beverly Hills · Malibu';
 $('wkTitle').textContent = 'This Week · ' + wk.toLocaleDateString('en-US',o) + ' to ' + addDays(wk,6).toLocaleDateString('en-US',o);
-const T = [];
-let R = 'all';
-const add = (state, title, note, href, label, role) => T.push({state, title, note, href, label, role});
-const isFriOrLater = today >= fri;
 
-// 1. jobs to mark this week
-const S = get('solace-project-review-v1') || {items:[]};
-const inWeek = (s, w) => s >= ymd(w) && s <= ymd(addDays(w,6));
-const open = (S.items||[]).filter(i => i.status !== 'done' && inWeek(i.date, wk) && i.date <= ymd(today)).length;
-add(open ? (isFriOrLater ? 'late' : 'due') : 'ok', open ? open + ' job' + (open>1?'s':'') + ' to mark Done or Not done' : 'Jobs up to date',
-  open ? 'Vendor visits, repairs and orders from this week' : 'Nothing waiting to be marked', 'project-review.html', 'Open', 'vp');
+// data
+const S = get('solace-project-review-v1') || {items:[]}, ITEMS = S.items || [];
+const EV = get('solace-guests-events') || [];
+const SCH = get('solace-staff-schedule:weeks/' + ymd(wk)) || {cells:{}};
+const BHC = ['rm','ru','rf','re','rp'], MBC = ['ma','mp'];
+const isMB = h => /malibu/i.test(h || '');
+const staff = (i, cols) => new Set(cols.map(c => (SCH.cells||{})['d'+i+'_'+c]).filter(Boolean)).size;
+const vendorsOn = d => ITEMS.filter(x => x.date === ymd(d));
+const guestsOn = d => EV.filter(e => e.d1 && e.d1 <= ymd(d) && (e.d2 || e.d1) >= ymd(d));
+const hm = t => { if (!t) return ''; const [H,M] = t.split(':').map(Number); return ((H+11)%12+1) + (M ? ':' + pad(M) : '') + (H < 12 ? ' AM' : ' PM'); };
 
-// 2. next week's staff schedule
-const sch = get('solace-staff-schedule:weeks/' + ymd(nwk));
-const filled = !!(sch && sch.cells && Object.values(sch.cells).some(Boolean));
-const sentSch = localStorage.getItem('solace-sent:schedule') === ymd(nwk);
-add(sentSch ? 'ok' : (isFriOrLater ? 'late' : 'due'), sentSch ? 'Next week’s schedule sent to security' : filled ? 'Send next week’s schedule to security' : 'Fill in and send next week’s staff schedule', 'To Security, Jake and SJC copied · Friday by 5 PM', 'staff-schedule.html', sentSch ? 'Review' : 'Open', 'hk');
+// top cards
+const ti = (today.getDay()+6)%7;
+[['bh', BHC, h => !isMB(h)], ['mb', MBC, isMB]].forEach(([k, cols, f]) => {
+  const v = vendorsOn(today).filter(x => f(x.house)), g = guestsOn(today).filter(e => f(e.house));
+  $(k+'_s').textContent = staff(ti, cols); $(k+'_v').textContent = v.length; $(k+'_g').textContent = g.length;
+  const line = [...v.map(x => (x.time ? hm(x.time) + ' ' : '') + (x.who || x.what)), ...g.map(e => e.name)].slice(0,3).join(' · ');
+  $(k+'_t').textContent = line || 'Nothing scheduled today';
+});
 
-// 3. Friday packet + 4. schedule to security
-const sentP = localStorage.getItem('solace-sent:packet') === ymd(wk);
-add(sentP ? 'ok' : (isFriOrLater ? 'late' : 'due'), sentP ? 'Friday Packet sent' : 'Send the Friday Packet', 'To Jake, SJC and Elias · Friday by 5 PM', 'project-review.html#send', sentP ? 'Open' : 'Send', 'vp');
-const sentS = localStorage.getItem('solace-sent:security') === ymd(wk);
-add(sentS ? 'ok' : (isFriOrLater ? 'late' : 'due'), sentS ? 'Vendor visits sent to security' : 'Send next week’s vendor visits to security', 'Vendor visits, no costs · Friday', 'project-review.html#send', sentS ? 'Open' : 'Send', 'vp');
+// Friday countdown
+const due = new Date(fri); due.setHours(17,0,0,0);
+const FR = [['Friday Packet', 'solace-sent:packet', ymd(wk)], ['Staff schedule to Security', 'solace-sent:schedule', ymd(nwk)], ['Vendor visits to Security', 'solace-sent:security', ymd(wk)]];
+const allSent = FR.every(f => sent(f[1]) === f[2]);
+function tick(){ const ms = due - new Date();
+  if (allSent) $('cd').textContent = 'All sent'; else if (ms <= 0) $('cd').textContent = 'Overdue';
+  else { const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60; $('cd').textContent = d ? d + 'd ' + h + 'h' : h + 'h ' + m + 'm'; } }
+tick(); setInterval(tick, 60000);
+$('fri').replaceChildren(...FR.map(f => { const li = el('li', sent(f[1]) === f[2] ? 'ok' : ''); li.append(el('i', null, sent(f[1]) === f[2] ? '✓' : ''), el('span', null, f[0])); return li; }));
 
-// 5. monthly reviews (first 10 days of the month = last month's reviews)
-if (today.getDate() <= 10) {
-  const pm = new Date(today.getFullYear(), today.getMonth()-1, 1), key = pm.getFullYear() + '-' + pad(pm.getMonth()+1);
-  const R = (get('solace-housekeeper-reviews') || {})[key] || {}; const n = Object.keys(R).length;
-  add(n >= 6 ? 'ok' : (today.getDate() > 5 ? 'late' : 'due'), n >= 6 ? pm.toLocaleDateString('en-US',{month:'long'}) + ' reviews done' : pm.toLocaleDateString('en-US',{month:'long'}) + ' housekeeper reviews: ' + n + ' of 6',
-    'To Jake and Elias by the 5th', 'housekeeper-reviews.html', 'Open', 'hk');
-}
-
-// 6. upcoming events this week and next
-const EV = (get('solace-guests-events') || []).filter(e => e.d1 && e.d1 >= ymd(today) && e.d1 <= ymd(addDays(today,10)));
-const evs = EV.filter(e => e.kind === 'Event'), gs = EV.filter(e => e.kind !== 'Event');
-if (evs.length) add('info', evs.length + ' event' + (evs.length>1?'s':'') + ' in the next 10 days', evs.map(e => e.name).slice(0,3).join(', '), 'guests-events.html', 'Open', 'vp');
-if (gs.length) add('info', gs.length + ' guest visit' + (gs.length>1?'s or meetings':' or meeting') + ' in the next 10 days', gs.map(e => e.name).slice(0,3).join(', '), 'guests-events.html', 'Open', 'pa');
-
-function draw(){
-  const box = $('tasks'); box.replaceChildren();
-  const icon = {ok:'✓', due:'!', late:'!', info:'i'};
-  const show = T.filter(t => R === 'all' || t.role === R);
-  if (!show.length) { const r = document.createElement('div'); r.className = 'task ok'; r.innerHTML = '<div class="dot">✓</div><div><b>Nothing due</b><small>Add guests or meetings on the Guests and Events page.</small></div>'; box.append(r); }
-  show.forEach(t => { const r = document.createElement('div'); r.className = 'task ' + t.state;
-    const d = document.createElement('div'); d.className = 'dot'; d.textContent = icon[t.state];
-    const m = document.createElement('div'); const b = document.createElement('b'); b.textContent = t.title; const s = document.createElement('small'); s.textContent = (t.state==='late' ? 'Overdue · ' : '') + t.note; m.append(b, s);
-    const a = document.createElement('a'); a.className = 'go'; a.href = t.href; a.textContent = t.label;
-    r.append(d, m, a); box.append(r); });
-}
-function roles(){ document.querySelectorAll('#roles button').forEach(b => b.classList.toggle('on', b.dataset.r === R));
-  document.querySelectorAll('a.form').forEach(a => { a.style.display = (R === 'all' || a.dataset.r.split(' ').includes(R)) ? '' : 'none'; }); }
-[].forEach(b => b.onclick = () => { R = b.dataset.r; try { localStorage.setItem('solace-role', R); } catch(e){} roles(); draw(); });
-roles(); draw();
-
-// 7. vendor insurance (reads the Vendors page)
-fetch('vendors.html').then(r => r.text()).then(h => {
-  const m = h.match(/const V = (\[[\s\S]*?\]);\n/); if (!m) return; const V = JSON.parse(m[1]);
-  let expired = 0, soon = 0, missing = 0;
-  V.forEach(v => { if (!v.coiReq) return; if (!v.coi) { missing++; return; } if (!v.exp) return;
-    const [y,mo,d] = v.exp.split('-').map(Number); const days = (new Date(y,mo-1,d) - today)/864e5; if (days < 0) expired++; else if (days <= 30) soon++; });
-  const bad = expired + missing;
-  T.push({state: bad ? 'late' : soon ? 'due' : 'ok', title: bad ? bad + ' vendors need insurance' + (soon ? ', ' + soon + ' expiring soon' : '') : soon ? soon + ' vendor insurance certificates expire within 30 days' : 'Vendor insurance up to date',
-    note: expired + ' expired · ' + missing + ' missing · request them from the Vendors page', href:'vendors.html?f=need', label:'Request', role:'vp'});
-  draw();
+// needs attention
+const T = []; const add = (state, title, note, href, label) => T.push({state, title, note, href, label});
+const late = today >= fri;
+const open = ITEMS.filter(i => i.status !== 'done' && i.date >= ymd(wk) && i.date <= ymd(today)).length;
+if (open) add(late ? 'late' : 'due', open + ' job' + (open>1?'s':'') + ' to mark Done or Not done', 'Vendor visits, repairs and orders from this week', 'project-review.html', 'Open');
+const nsch = get('solace-staff-schedule:weeks/' + ymd(nwk)); const filled = !!(nsch && nsch.cells && Object.values(nsch.cells).some(Boolean));
+if (sent('solace-sent:schedule') !== ymd(nwk)) add(late ? 'late' : 'due', filled ? 'Send next week’s staff schedule' : 'Fill in next week’s staff schedule', 'To Security, Jake and SJC copied · Friday by 5 PM', 'staff-schedule.html', 'Open');
+if (sent('solace-sent:packet') !== ymd(wk)) add(late ? 'late' : 'due', 'Send the Friday Packet', 'To Jake, SJC and Elias · Friday by 5 PM', 'project-review.html#send', 'Send');
+if (sent('solace-sent:security') !== ymd(wk)) add(late ? 'late' : 'due', 'Send next week’s vendor visits to Security', 'Vendor visits, no costs · Friday', 'project-review.html#send', 'Send');
+if (today.getDate() <= 10) { const pm = new Date(today.getFullYear(), today.getMonth()-1, 1), key = pm.getFullYear() + '-' + pad(pm.getMonth()+1);
+  const n = Object.keys((get('solace-housekeeper-reviews') || {})[key] || {}).length;
+  if (n < 6) add(today.getDate() > 5 ? 'late' : 'due', pm.toLocaleDateString('en-US',{month:'long'}) + ' housekeeper reviews: ' + n + ' of 6', 'To Jake and Elias by the 5th', 'housekeeper-reviews.html', 'Open'); }
+function drawAttn(){ const box = $('attn'); box.replaceChildren();
+  if (!T.length) { const r = el('div','task ok'); const m = el('div'); m.append(el('b', null, 'All caught up'), el('small', null, 'Nothing needs attention right now.')); r.append(el('div','dot'), m); box.append(r); return; }
+  T.forEach(t => { const r = el('div','task ' + t.state); const m = el('div'); m.append(el('b', null, t.title), el('small', null, (t.state === 'late' ? 'Overdue · ' : '') + t.note));
+    const a = el('a','go', t.label); a.href = t.href; r.append(el('div','dot'), m, a); box.append(r); }); }
+drawAttn();
+fetch('vendors.html').then(r => r.text()).then(h => { const m = h.match(/const V = (\[[\s\S]*?\]);\n/); if (!m) return; const V = JSON.parse(m[1]);
+  let bad = 0, soon = 0; V.forEach(v => { if (!v.coiReq) return; if (!v.coi || !v.exp) { if (!v.coi) bad++; return; } const [y,mo,d] = v.exp.split('-').map(Number); const days = (new Date(y,mo-1,d) - today)/864e5; if (days < 0) bad++; else if (days <= 30) soon++; });
+  if (bad || soon) { add(bad ? 'late' : 'due', (bad ? bad + ' vendors need insurance' : '') + (bad && soon ? ', ' : '') + (soon ? soon + ' expiring soon' : ''), 'Request them from the Vendors page', 'vendors.html?f=need', 'Request'); $('vins').textContent = bad + ' need insurance'; drawAttn(); }
 }).catch(() => {});
+
+// mini week
+$('week').replaceChildren(...DAYS.map((d, i) => { const day = addDays(wk, i), box = el('div', 'day' + (ymd(day) === ymd(today) ? ' now' : ''));
+  box.append(el('h4', null, d + ' ' + day.getDate() + (ymd(day) === ymd(today) ? ' · Today' : '')), el('div', 'staff', 'Staff ' + staff(i, BHC) + ' BH · ' + staff(i, MBC) + ' MB'));
+  const list = [];
+  if (i === 4) list.push(['d', 'Due 5 PM: Friday reports']);
+  vendorsOn(day).forEach(x => list.push(['v', (isMB(x.house) ? 'MB ' : 'BH ') + (x.who || x.what) + (x.time ? ' · ' + hm(x.time) : '')]));
+  guestsOn(day).forEach(e => list.push(['g', (isMB(e.house) ? 'MB ' : 'BH ') + e.name]));
+  list.slice(0, 4).forEach(([c, t]) => box.append(el('div', 'ev ' + c, t)));
+  if (list.length > 4) box.append(el('div', 'more', '+' + (list.length - 4) + ' more'));
+  return box; }));
+
+// search
+$('q').addEventListener('input', () => { const q = $('q').value.trim().toLowerCase(); let any = false;
+  document.querySelectorAll('.grp').forEach(g => { let n = 0; g.querySelectorAll('.tile').forEach(t => { const hit = !q || (t.textContent + ' ' + t.dataset.k).toLowerCase().includes(q); t.hidden = !hit; if (hit) n++; }); g.hidden = !n; if (n) any = true; });
+  $('nomatch').hidden = any; });
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter') { const t = [...document.querySelectorAll('.tile')].find(x => !x.hidden); if (t) location.href = t.href; } });
 })();
 </script>
-</body></html>
+</body>
+</html>
