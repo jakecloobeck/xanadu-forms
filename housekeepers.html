@@ -80,6 +80,13 @@ textarea,input[type=date]{width:100%;font:inherit;font-size:19px;border:2px soli
   <div class="chips" data-pick="kind" data-one></div>
   <div class="q" data-t="q_where">Where is it? What happened?</div>
   <textarea rows="3" id="broke_txt" data-ph="ph_broke"></textarea>
+  <div class="q" data-t="q_photo">Add a photo? (optional)</div>
+  <label class="big" id="ph_btn" style="margin-bottom:14px">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="2" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>
+    <div><b data-t="b_photo">Take or Pick a Photo</b><span data-t="b_photo_s">Camera or photo library</span></div>
+    <input type="file" id="ph_in" accept="image/*" capture="environment" hidden>
+  </label>
+  <div id="ph_prev" hidden style="position:relative;margin-bottom:16px"><img id="ph_img" alt="" style="width:100%;max-height:280px;object-fit:cover;border-radius:20px;display:block"><button type="button" id="ph_rm" style="position:absolute;top:10px;right:10px;border:0;background:#0F2A47d9;color:#fff;font:inherit;font-weight:700;font-size:16px;border-radius:999px;padding:10px 16px;min-height:44px" data-t="ph_rm">Remove</button></div>
   <button class="send" type="button" data-send="broke" data-t="send">Send</button>
 </section>
 
@@ -98,6 +105,13 @@ textarea,input[type=date]{width:100%;font:inherit;font-size:19px;border:2px soli
   <div class="ok"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>
   <h1 data-t="done_h">Almost done!</h1>
   <p class="sub" data-t="done_p">Your email app opened. Tap Send there.</p>
+  <div id="ph_step" hidden>
+    <p class="sub" style="font-weight:700;color:#0F2A47" data-t="ph_step_p">Then send the photo:</p>
+    <button class="big" type="button" id="ph_share" style="justify-content:center;border:2px solid #0C447C">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="2" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>
+      <div><b data-t="ph_share">Send the Photo</b><span data-t="ph_share_s">Pick WhatsApp, then Kelly</span></div></button>
+    <p class="sub" id="ph_fallback" hidden data-t="ph_fallback">This phone can’t share from here. Send the photo to Kelly in WhatsApp or by text.</p>
+  </div>
   <button class="big primary" type="button" data-go="home" style="justify-content:center"><div><b data-t="home">Back Home</b></div></button>
 </section>
 </main>
@@ -107,9 +121,9 @@ const KELLY = 'kelly@clooco.com';
 const EMP = ['Angie Martinez','Angela "Cory" Monge','Erika Trevino','Mary Romero','Rita Monteza','Vilma Lopez'];
 const first = n => (n.match(/"([^"]+)"/) || [0, n.split(' ')[0]])[1];
 const T = {
- en: {who_h:'Who are you?', who_p:'Tap your name. Your phone will remember you.', hi:'Hi', home_p:'What do you need?', b_check:'Finish My Shift', b_check_s:'Check off today’s list', b_broke:'Something Broke', b_broke_s:'Tell the office right away', b_low:'We’re Running Low', b_low_s:'Add to the order list', b_off:'Ask for Time Off', b_off_s:'Vacation, sick or personal', notme:'Not you? Tap here', back:'‹ Back', q_house:'Which house?', q_what:'What broke?', q_where:'Where is it? What happened?', ph_broke:'Example: Kitchen sink is leaking', q_low:'What’s running low? Tap all that apply.', ph_low:'Anything else? (optional)', q_type:'What kind?', from:'First day off', to:'Last day off', ph_off:'Anything to add? (optional)', send:'Send', done_h:'Almost done!', done_p:'Your email app opened. Tap Send there.', home:'Back Home', e_house:'Tap a house first.', e_kind:'Tap what broke.', e_items:'Tap at least one thing, or type it.', e_type:'Tap what kind.', e_dates:'Pick the first and last day.',
+ en: {who_h:'Who are you?', who_p:'Tap your name. Your phone will remember you.', hi:'Hi', home_p:'What do you need?', b_check:'Finish My Shift', b_check_s:'Check off today’s list', b_broke:'Something Broke', b_broke_s:'Tell the office right away', b_low:'We’re Running Low', b_low_s:'Add to the order list', b_off:'Ask for Time Off', b_off_s:'Vacation, sick or personal', notme:'Not you? Tap here', back:'‹ Back', q_house:'Which house?', q_what:'What broke?', q_where:'Where is it? What happened?', ph_broke:'Example: Kitchen sink is leaking', q_photo:'Add a photo? (optional)', b_photo:'Take or Pick a Photo', b_photo_s:'Camera or photo library', ph_rm:'Remove', ph_step_p:'Then send the photo:', ph_share:'Send the Photo', ph_share_s:'Pick WhatsApp, then Kelly', ph_fallback:'This phone can’t share from here. Send the photo to Kelly in WhatsApp or by text.', ph_done:'Photo sent?', q_low:'What’s running low? Tap all that apply.', ph_low:'Anything else? (optional)', q_type:'What kind?', from:'First day off', to:'Last day off', ph_off:'Anything to add? (optional)', send:'Send', done_h:'Almost done!', done_p:'Your email app opened. Tap Send there.', home:'Back Home', e_house:'Tap a house first.', e_kind:'Tap what broke.', e_items:'Tap at least one thing, or type it.', e_type:'Tap what kind.', e_dates:'Pick the first and last day.',
    houses:['Beverly Hills','Malibu'], kinds:['Water or leak','Light or power','Appliance','Door or lock','Furniture','Something else'], items:['Paper towels','Toilet paper','Trash bags','Cleaning spray','Laundry soap','Dish soap','Coffee','Water bottles','Snacks','Something else'], types:['Vacation','Sick','Personal','Something else']},
- es: {who_h:'¿Quién eres?', who_p:'Toca tu nombre. Tu teléfono te va a recordar.', hi:'Hola', home_p:'¿Qué necesitas?', b_check:'Terminar Mi Turno', b_check_s:'Marca la lista de hoy', b_broke:'Algo Se Descompuso', b_broke_s:'Avisa a la oficina de inmediato', b_low:'Se Está Acabando Algo', b_low_s:'Agrégalo a la lista de pedidos', b_off:'Pedir Días Libres', b_off_s:'Vacaciones, enfermedad o personal', notme:'¿No eres tú? Toca aquí', back:'‹ Atrás', q_house:'¿Qué casa?', q_what:'¿Qué se descompuso?', q_where:'¿Dónde está? ¿Qué pasó?', ph_broke:'Ejemplo: El lavabo de la cocina gotea', q_low:'¿Qué se está acabando? Toca todo lo que aplique.', ph_low:'¿Algo más? (opcional)', q_type:'¿De qué tipo?', from:'Primer día libre', to:'Último día libre', ph_off:'¿Algo que agregar? (opcional)', send:'Enviar', done_h:'¡Casi listo!', done_p:'Se abrió tu correo. Toca Enviar ahí.', home:'Volver al Inicio', e_house:'Primero toca una casa.', e_kind:'Toca qué se descompuso.', e_items:'Toca al menos una cosa o escríbela.', e_type:'Toca de qué tipo.', e_dates:'Escoge el primer y el último día.',
+ es: {who_h:'¿Quién eres?', who_p:'Toca tu nombre. Tu teléfono te va a recordar.', hi:'Hola', home_p:'¿Qué necesitas?', b_check:'Terminar Mi Turno', b_check_s:'Marca la lista de hoy', b_broke:'Algo Se Descompuso', b_broke_s:'Avisa a la oficina de inmediato', b_low:'Se Está Acabando Algo', b_low_s:'Agrégalo a la lista de pedidos', b_off:'Pedir Días Libres', b_off_s:'Vacaciones, enfermedad o personal', notme:'¿No eres tú? Toca aquí', back:'‹ Atrás', q_house:'¿Qué casa?', q_what:'¿Qué se descompuso?', q_where:'¿Dónde está? ¿Qué pasó?', ph_broke:'Ejemplo: El lavabo de la cocina gotea', q_photo:'¿Agregar una foto? (opcional)', b_photo:'Tomar o Escoger una Foto', b_photo_s:'Cámara o galería de fotos', ph_rm:'Quitar', ph_step_p:'Después manda la foto:', ph_share:'Mandar la Foto', ph_share_s:'Escoge WhatsApp y luego a Kelly', ph_fallback:'Este teléfono no puede compartir desde aquí. Manda la foto a Kelly por WhatsApp o mensaje.', ph_done:'¿Ya mandaste la foto?', q_low:'¿Qué se está acabando? Toca todo lo que aplique.', ph_low:'¿Algo más? (opcional)', q_type:'¿De qué tipo?', from:'Primer día libre', to:'Último día libre', ph_off:'¿Algo que agregar? (opcional)', send:'Enviar', done_h:'¡Casi listo!', done_p:'Se abrió tu correo. Toca Enviar ahí.', home:'Volver al Inicio', e_house:'Primero toca una casa.', e_kind:'Toca qué se descompuso.', e_items:'Toca al menos una cosa o escríbela.', e_type:'Toca de qué tipo.', e_dates:'Escoge el primer y el último día.',
    houses:['Beverly Hills','Malibu'], kinds:['Agua o fuga','Luz o electricidad','Aparato','Puerta o cerradura','Mueble','Otra cosa'], items:['Toallas de papel','Papel de baño','Bolsas de basura','Limpiador en spray','Jabón de ropa','Jabón de trastes','Café','Botellas de agua','Botanas','Otra cosa'], types:['Vacaciones','Enfermedad','Personal','Otra cosa']}
 };
 const $ = id => document.getElementById(id);
@@ -117,7 +131,7 @@ const store = (k, v) => { try { if (v === undefined) return localStorage.getItem
 let L = new URLSearchParams(location.search).get('lang') || store('xan-lang') || 'en'; if (!T[L]) L = 'en';
 let me = store('xan-hk-name'); if (me && !EMP.includes(me)) me = null;
 const pick = {};
-function show(id){ document.querySelectorAll('main > section').forEach(s => s.hidden = s.id !== 's_' + id); document.querySelectorAll('.err').forEach(e => e.hidden = true); window.scrollTo(0,0); }
+function show(id){ document.querySelectorAll('main > section').forEach(s => s.hidden = s.id !== 's_' + id); if (typeof PHOTO !== 'undefined') { $('ph_step').hidden = !(id === 'done' && PHOTO && LASTK === 'broke'); if (id === 'home') { PHOTO = null; $('ph_prev').hidden = true; $('ph_btn').hidden = false; $('ph_fallback').hidden = true; } } document.querySelectorAll('.err').forEach(e => e.hidden = true); window.scrollTo(0,0); }
 function chips(){ document.querySelectorAll('[data-pick]').forEach(box => { const k = box.dataset.pick, list = {house:'houses', kind:'kinds', items:'items', type:'types'}[k];
   const one = box.hasAttribute('data-one'), sec = box.closest('section').id; pick[sec] = pick[sec] || {}; const cur = pick[sec][k] ?? (one ? null : []);
   box.replaceChildren(...T[L][list].map((label, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = label; b.dataset.i = i;
@@ -144,13 +158,22 @@ function fail(sec, k){ const e = $(sec).querySelector('.err'); e.textContent = T
 function mail(subject, lines, cc){ location.href = 'mailto:' + KELLY + '?' + (cc ? 'cc=' + cc + '&' : '') + 'subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n')); setTimeout(() => show('done'), 400); }
 const tag = i => i === 1 ? 'MB' : 'BH', note = () => L === 'es' ? ['(Sent in Spanish. Typed notes may be in Spanish.)', ''] : [];
 document.querySelectorAll('[data-send]').forEach(b => b.onclick = () => {
-  const k = b.dataset.send, sec = 's_' + k, p = pick[sec] || {};
+  const k = b.dataset.send, sec = 's_' + k, p = pick[sec] || {}; LASTK = k;
   if (k === 'broke') { if (p.house == null) return fail(sec,'e_house'); if (p.kind == null) return fail(sec,'e_kind');
     const det = $('broke_txt').value.trim(), link = 'https://jakecloobeck.github.io/xanadu-forms/project-review.html?' + new URLSearchParams({repair:'1', house:house(p.house), what:EN.kinds[p.kind] + (det ? ': ' + det : ''), by:me}).toString();
-    mail('[Solace] Something Broke: ' + EN.kinds[p.kind] + ' - ' + house(p.house) + ' - ' + first(me), [...note(), '- From: ' + me, '- House: ' + house(p.house), '- What: ' + EN.kinds[p.kind], '', 'DETAILS', det || 'None given', '', 'TO ADD IT TO REPAIRS AND BOOK A VENDOR, OPEN THIS LINK:', link, '', 'Reply to ' + first(me) + ' if you need a photo.']); }
+    LAST = 'Something Broke: ' + EN.kinds[p.kind] + ' - ' + house(p.house) + ' - ' + first(me);
+    mail('[Solace] ' + LAST, [...note(), '- From: ' + me, '- House: ' + house(p.house), '- What: ' + EN.kinds[p.kind], '- Photo: ' + (PHOTO ? 'Sent separately by WhatsApp or text' : 'None'), '', 'DETAILS', det || 'None given', '', 'TO ADD IT TO REPAIRS AND BOOK A VENDOR, OPEN THIS LINK:', link, '', 'Reply to ' + first(me) + ' if you need a photo.']); }
   if (k === 'low') { const it = (p.items || []).map(i => EN.items[i]); if (p.house == null) return fail(sec,'e_house'); if (!it.length && !$('low_txt').value.trim()) return fail(sec,'e_items');
     mail('[Solace] Running Low: ' + house(p.house) + ' - ' + first(me), [...note(), '- From: ' + me, '- House: ' + house(p.house), '', 'RUNNING LOW', ...it.map(x => '- ' + x), ...($('low_txt').value.trim() ? ['', 'NOTES', $('low_txt').value.trim()] : [])]); }
 });
+let PHOTO = null;
+$('ph_in').onchange = e => { const f = e.target.files && e.target.files[0]; if (!f) return; PHOTO = f; $('ph_img').src = URL.createObjectURL(f); $('ph_prev').hidden = false; $('ph_btn').hidden = true; e.target.value = ''; };
+$('ph_rm').onclick = () => { PHOTO = null; $('ph_prev').hidden = true; $('ph_btn').hidden = false; };
+$('ph_share').onclick = async () => { if (!PHOTO) return;
+  const ext = (PHOTO.type.split('/')[1] || 'jpg').replace('jpeg','jpg'), file = new File([PHOTO], 'Something broke - ' + first(me) + '.' + ext, {type: PHOTO.type || 'image/jpeg'});
+  const data = {files:[file], text: 'Photo: ' + LAST};
+  if (navigator.canShare && navigator.canShare({files:[file]})) { try { await navigator.share(data); } catch(e){} } else { $('ph_fallback').hidden = false; } };
+let LAST = '', LASTK = '';
 lang(L); show(me ? 'home' : 'who');
 })();
 </script>
