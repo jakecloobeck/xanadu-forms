@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solace Staff Schedule</title>
+<title>Xanadu 3 Staff Schedule</title>
 <meta name="description" content="A weekly housekeeping duty schedule for two houses with AM, PM and event shifts. Pick who is on each shift, then download a calendar file and email it to the owner, the manager and security so everyone knows who is on duty. Soft blue and white grid.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@ header p{margin:0;color:var(--mut);max-width:72ch}
 <header>
   <h1>Weekly Staff Schedule</h1>
   <p>Who is on duty, at which house, every shift. Fill it in by Friday for the next week, log any approved time off below, then send it to the calendar so Jake, SJC and security know who is on and who is off. Highlighted means a Main Floor or Upstairs shift has nobody, someone is booked twice in one day, or someone is over 5 days.</p>
-  <div class="who">Housekeeping Manager fills it in · Sent to Security, Jake and SJC copied · Saves on this computer</div>
+  <div class="who">Housekeeper Forms · Sent to Security, Jake and SJC copied · Saves on this computer</div>
 </header>
 
 <style>
@@ -69,7 +69,7 @@ td.dup select{border:2px solid var(--red);color:var(--red);font-weight:700}
   <div class="scroll"><table id="grid"></table></div>
   <div class="sum" id="sum"></div>
   <h2 style="font-weight:700;font-size:24px;margin:30px 0 4px">Time Off</h2>
-  <p style="color:var(--mut);margin:0 0 10px">When the Housekeeping Manager approves time off, log it here. It shows as Off on the schedule, goes in Friday’s email and calendar file, and you can save a calendar file for it right away.</p>
+  <p style="color:var(--mut);margin:0 0 10px">When time off is approved, log it here. It shows as Off on the schedule, goes in Friday’s email and calendar file, and you can save a calendar file for it right away.</p>
   <div class="tobox" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px">
     <div><label class="tl" for="to_emp">Housekeeper</label><select id="to_emp"></select></div>
     <div><label class="tl" for="to_from">First day off</label><input id="to_from" type="date"></div>
@@ -81,7 +81,7 @@ td.dup select{border:2px solid var(--red);color:var(--red);font-weight:700}
   </div>
   <div id="to_list" style="margin-top:10px"></div>
   <style>.tl{display:block;font-weight:600;font-size:14px;margin-bottom:4px}@media(max-width:700px){.tobox{grid-template-columns:1fr!important}}.toi{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px}.toi .m{color:var(--mut);font-size:14px}.offline{display:block;font-size:13px;color:var(--flagink);margin-top:4px}</style>
-  <p style="color:var(--mut);font-size:14px;margin:30px 0 40px">Solace Management · Beverly Hills (1014 N. Roxbury Drive) and Malibu (26814 Malibu Cove Colony)</p>
+  <p style="color:var(--mut);font-size:14px;margin:30px 0 40px">Xanadu 3 LLC · Beverly Hills (1014 N. Roxbury Drive) and Malibu (26814 Malibu Cove Colony)</p>
 </main>
 
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -168,7 +168,7 @@ window.SolaceTextPdf = function (title, subtitle, text) {
     parts.forEach(p => { if (y > B) { doc.addPage(); y = 56; } doc.text(p, M + ind, y); y += t.trim() ? 13.5 : 7; });
   });
   const n = doc.getNumberOfPages();
-  for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(130); doc.text('Solace Management  -  Confidential', M, 770); doc.text(i + ' / ' + n, W - M, 770, { align: 'right' }); }
+  for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(130); doc.text('Xanadu 3 LLC  -  Confidential', M, 770); doc.text(i + ' / ' + n, W - M, 770, { align: 'right' }); }
   return doc.output('blob');
 };
 window.SolaceSecurity = {
@@ -331,7 +331,7 @@ function toRender(){ const box = $('to_list'); box.replaceChildren(); const toda
 const toEvent = (t, st) => { const nd = (() => { const [y,m,d] = t.to.split('-').map(Number); return ymd(new Date(y,m-1,d+1)); })();
   return ['BEGIN:VEVENT','UID:solace-off-' + t.id + '@solacemgmt','DTSTAMP:' + st,'DTSTART;VALUE=DATE:' + t.from.replace(/-/g,''),'DTEND;VALUE=DATE:' + nd.replace(/-/g,''),'SUMMARY:' + esc('Off: ' + t.emp + ' (' + t.type + ')'),'DESCRIPTION:' + esc('Approved time off.' + (t.cover ? ' Covering: ' + t.cover + '.' : '') + (t.note ? ' ' + t.note : '')),'CATEGORIES:Time Off','TRANSP:TRANSPARENT','END:VEVENT']; };
 async function toIcs(t){ const st = new Date().toISOString().replace(/[-:]/g,'').slice(0,15) + 'Z';
-  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Solace Management//Time Off//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH', ...toEvent(t, st), 'END:VCALENDAR'];
+  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Xanadu 3 LLC//Time Off//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH', ...toEvent(t, st), 'END:VCALENDAR'];
   try { const r = await dl.save({ filename: 'Time Off ' + t.emp.replace(/[^A-Za-z ]/g,'') + ' ' + t.from + '.ics', data: new Blob([L.map(fold).join('\r\n') + '\r\n'], {type:'text/calendar'}) }); msg(SolaceSaved(r, 'Calendar file')); } catch(e){ msg('Not saved.'); } }
 $('to_emp').append(...EMP.map(n => el('option',{text:n})));
 $('to_add').onclick = () => { const t = { id: Date.now().toString(36), emp: $('to_emp').value, from: $('to_from').value, to: $('to_to').value || $('to_from').value, type: $('to_type').value, cover: $('to_cover').value.trim(), note: $('to_note').value.trim() };
@@ -346,7 +346,7 @@ $('ics').onclick = async () => {
   if (!dl) return msg('Downloads aren’t available here.', true);
   const list = shifts(); if (!list.length && !TO_LIST.length) return msg('Nobody is scheduled this week yet.', true);
   const now = new Date(), stamp = now.toISOString().replace(/[-:]/g,'').slice(0,15) + 'Z';
-  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Solace Management//Staff Schedule//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Solace Staff Schedule','BEGIN:VTIMEZONE','TZID:America/Los_Angeles','BEGIN:DAYLIGHT','TZOFFSETFROM:-0800','TZOFFSETTO:-0700','TZNAME:PDT','DTSTART:19700308T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:-0700','TZOFFSETTO:-0800','TZNAME:PST','DTSTART:19701101T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE'];
+  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Xanadu 3 LLC//Staff Schedule//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Xanadu 3 Staff Schedule','BEGIN:VTIMEZONE','TZID:America/Los_Angeles','BEGIN:DAYLIGHT','TZOFFSETFROM:-0800','TZOFFSETTO:-0700','TZNAME:PDT','DTSTART:19700308T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:-0700','TZOFFSETTO:-0800','TZNAME:PST','DTSTART:19701101T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE'];
   list.forEach(s => { const day = ymd(dayDate(s.i)).replace(/-/g,''); const t = x => x.replace(':','') + '00';
     L.push('BEGIN:VEVENT','UID:solace-' + ymd(dayDate(s.i)) + '-' + s.c[0] + '@solacemgmt','DTSTAMP:' + stamp,
       'DTSTART;TZID=America/Los_Angeles:' + day + 'T' + t(s.c[4]), 'DTEND;TZID=America/Los_Angeles:' + day + 'T' + t(s.c[5]),
@@ -363,7 +363,7 @@ $('mail').onclick = () => {
   const lines = DAYS.map((d,i) => { const on = COLS.map(c => { const v = (doc.cells||{})['d'+i+'_'+c[0]]; return v ? '  ' + (c[1] === 'Malibu' ? '[MB] ' : '[BH] ') + c[1] + ' ' + c[2] + ' (' + hm(c[4]) + '–' + hm(c[5]) + '): ' + v : null; }).filter(Boolean); const off = (doc.off||{})['d'+i]; const tos = offOn(dayDate(i));
     return d + ' ' + label(dayDate(i)) + '\n' + (on.length ? on.join('\n') : '  Nobody scheduled') + (tos.length ? '\n  Off: ' + tos.map(t => t.emp + ' (' + t.type + (t.cover ? ', covered by ' + t.cover : '') + ')').join(', ') : '') + (off ? '\n  Notes: ' + off : ''); });
   const to = (secMail() || '') + '?cc=jake@clooco.com,sjc@clooco.com&';
-  const body = 'Hi,\n\nHere is who is on duty for the ' + $('wk').textContent.replace('Week of','week of') + '. The calendar file is attached; open it to add the shifts to your calendar.\n\n' + lines.join('\n\n') + '\n\nThank you,\nHousekeeping Manager';
+  const body = 'Hi,\n\nHere is who is on duty for the ' + $('wk').textContent.replace('Week of','week of') + '. The calendar file is attached; open it to add the shifts to your calendar.\n\n' + lines.join('\n\n') + '\n\nThank you,\nXanadu 3 LLC';
   const url = 'mailto:' + to + 'subject=' + encodeURIComponent('[Solace] Staff Schedule (Beverly Hills and Malibu) - ' + (() => { const e = dayDate(6), o = {month:'short',day:'numeric'}; return wk.toLocaleDateString('en-US',o) + ' to ' + e.toLocaleDateString('en-US',o) + ', ' + e.getFullYear(); })()) + '&body=' + encodeURIComponent(body);
   try { localStorage.setItem('solace-sent:schedule', ymd(wk)); } catch(e){}
   if (!secMail()) msg('Add the security email above, or type it in the To line. Jake and SJC are copied.', true); else msg('Email opened to security with Jake and SJC copied. Attach the calendar file and send.');

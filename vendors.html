@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solace Vendors and W-9s</title>
+<title>Xanadu 3 Vendors and W-9s</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -154,7 +154,7 @@ window.SolaceTextPdf = function (title, subtitle, text, colorOf) {
     parts.forEach(p => { if (y > B) { doc.addPage(); y = 56; } doc.text(p, M + ind, y); y += t.trim() ? 13.5 : 7; });
   });
   const n = doc.getNumberOfPages();
-  for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(130); doc.text('Solace Management  -  Confidential', M, 770); doc.text(i + ' / ' + n, W - M, 770, { align: 'right' }); }
+  for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(130); doc.text('Xanadu 3 LLC  -  Confidential', M, 770); doc.text(i + ' / ' + n, W - M, 770, { align: 'right' }); }
   return doc.output('blob');
 };
 window.SolaceSecurity = {
@@ -168,7 +168,7 @@ window.SolaceSecurity = {
 <header>
   <h1>Vendors and W-9s</h1>
   <p>Every vendor’s W-9, insurance certificate and compliance certificate at a glance. Tap Request Missing Docs to email the vendor; Jake is copied and their reply saves to his OneDrive. New vendor? Fill in the form at the bottom and send it to Jake. Nothing on this page saves to this computer.</p>
-  <div class="who">Vendor Project Manager · Documents go to Jake’s OneDrive, never this computer</div>
+  <div class="who">Vendor Forms · Documents go to Jake’s OneDrive, never this computer</div>
 </header>
 <main>
 <div id="msg" role="status"></div>
@@ -189,10 +189,10 @@ window.SolaceSecurity = {
   <div class="full"><label for="sc">Work they will do</label><textarea id="sc"></textarea></div>
   <div class="full"><label>Documents received <span class="hint">(the vendor sends these to Jake; don’t download them here)</span></label><div id="docs"></div></div>
   <div><label for="ce">Insurance expires <span class="hint">(from the certificate)</span></label><input id="ce" type="date"></div>
-  <div><label for="by">Submitted by</label><input id="by" placeholder="Vendor Project Manager"></div>
+  <div><label for="by">Submitted by</label><input id="by" placeholder="Your name"></div>
   <div class="full btns"><button type="button" class="go" id="send">Send to Jake</button><button type="button" id="req">Request Documents From Vendor</button><button type="button" id="clr">Clear</button></div>
 </div></form></div>
-<p class="foot">Solace Management · Beverly Hills (1014 N. Roxbury Drive) and Malibu (26814 Malibu Cove Colony). Drafts save in this browser on this computer.</p>
+<p class="foot">Xanadu 3 LLC · Beverly Hills (1014 N. Roxbury Drive) and Malibu (26814 Malibu Cove Colony). Drafts save in this browser on this computer.</p>
 </main>
 <script>
 (() => {
@@ -221,9 +221,9 @@ const missing = v => { if (!v.req) return []; const m = []; if (!v.w9) m.push('W
 const chip = (cls, label, txt) => el('span',{class:'vc ' + cls}, el('b',{text: cls === 'ok' ? '✓' : cls === 'na' ? '–' : cls === 'warn' ? '!' : '✕'}), ' ' + label + (txt ? ': ' + txt : ''));
 let filt = 'all';
 function reqMail(name, list){
-  const body = ['Hello,','','We are updating our vendor files for Solace Management (Beverly Hills and Malibu). Please send the following:','', ...list.map(x => '- ' + x),'',
-    'The certificate of insurance should list Solace Management, LLC as certificate holder.','',
-    'Please reply all to this email and keep the subject line as is, so it reaches the right file.','','Thank you,', $('by') && $('by').value.trim() || 'Vendor Project Manager', 'Solace Management, LLC'].join('\n');
+  const body = ['Hello,','','We are updating our vendor files for Xanadu 3 LLC (Beverly Hills and Malibu). Please send the following:','', ...list.map(x => '- ' + x),'',
+    'The certificate of insurance should list Xanadu 3 LLC as certificate holder.','',
+    'Please reply all to this email and keep the subject line as is, so it reaches the right file.','','Thank you,', $('by') && $('by').value.trim() || '', 'Xanadu 3 LLC'].filter(Boolean).join('\n');
   window.__go('mailto:?cc=' + JAKE + '&subject=' + encodeURIComponent('[Solace] Vendor Documents: ' + name) + '&body=' + encodeURIComponent(body));
   msg('Email opened. Add the vendor’s email in the To line. Jake is copied, and their reply saves to OneDrive automatically.');
 }
@@ -247,10 +247,10 @@ if (new URLSearchParams(location.search).get('f') === 'need') { filt = 'need'; d
 $('docs').append(el('div',null, ...DOCS.map((t,k) => el('label',{class:'rb',style:'display:flex;gap:8px;align-items:center;font-weight:500;margin:4px 0'}, el('input',{type:'checkbox',id:'d'+k,style:'position:static;opacity:1;width:20px;height:20px;min-height:0'}), t))));
 $('send').onclick = () => { const co = val('co'); if (!co) return msg('Enter the company name.', true);
   const got = DOCS.filter((t,k) => $('d'+k).checked), miss = DOCS.filter((t,k) => !$('d'+k).checked);
-  const L = ['Hi Jake,','','New vendor for Solace Management:','','VENDOR','- Company: ' + co,'- Trade: ' + (val('tr') || '-'),'- House: ' + val('hs'),'- Work: ' + (val('sc') || '-'),'',
+  const L = ['Hi Jake,','','New vendor for Xanadu 3 LLC:','','VENDOR','- Company: ' + co,'- Trade: ' + (val('tr') || '-'),'- House: ' + val('hs'),'- Work: ' + (val('sc') || '-'),'',
     'CONTACT','- Name: ' + (val('cn') || '-'),'- Phone: ' + (val('ph') || '-'),'- Email: ' + (val('em') || '-'),'- Address: ' + (val('ad') || '-'),'',
     'DOCUMENTS RECEIVED', ...(got.length ? got.map(x => '- ' + x) : ['- None yet']),'', 'STILL NEEDED', ...(miss.length ? miss.map(x => '- ' + x) : ['- Nothing, all received']),
-    '', '- Insurance expires: ' + (val('ce') ? fmt(val('ce')) : 'not entered'),'','Thank you,', val('by') || 'Vendor Project Manager'];
+    '', '- Insurance expires: ' + (val('ce') ? fmt(val('ce')) : 'not entered'),'','Thank you,', val('by') || 'Xanadu 3 LLC'];
   openMail([JAKE], '[Solace] New Vendor: ' + co, L.join('\n'));
   msg('Email opened to Jake. Then tap Request Documents From Vendor for anything still needed.'); };
 $('req').onclick = () => { const co = val('co'); if (!co) return msg('Enter the company name.', true);

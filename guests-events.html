@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solace Guests & Events</title>
+<title>Xanadu 3 Guests & Events</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -154,7 +154,7 @@ window.SolaceTextPdf = function (title, subtitle, text, colorOf) {
     parts.forEach(p => { if (y > B) { doc.addPage(); y = 56; } doc.text(p, M + ind, y); y += t.trim() ? 13.5 : 7; });
   });
   const n = doc.getNumberOfPages();
-  for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(130); doc.text('Solace Management  -  Confidential', M, 770); doc.text(i + ' / ' + n, W - M, 770, { align: 'right' }); }
+  for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(130); doc.text('Xanadu 3 LLC  -  Confidential', M, 770); doc.text(i + ' / ' + n, W - M, 770, { align: 'right' }); }
   return doc.output('blob');
 };
 window.SolaceSecurity = {
@@ -167,8 +167,8 @@ window.SolaceSecurity = {
 <body class="page">
 <header>
   <h1>Guests & Events</h1>
-  <p>Guests, family and meetings are the Personal Assistant’s. Events are the Vendor Project Manager’s. Add them for either house. Each one gets an event brief email to Jake, SJC and security, a calendar file, and a PDF. Tick off each lead’s checklist as it gets done and send the brief again if anything changes.</p>
-  <div class="who">Guests: Personal Assistant · Events: Vendor Project Manager · Brief to Jake, SJC and Security</div>
+  <p>Add guests, family, meetings and events for either house. Each one gets an event brief email to Jake, SJC and security, a calendar file, and a PDF. Tick off each lead’s checklist as it gets done and send the brief again if anything changes.</p>
+  <div class="who">Personal Assistant Forms · Brief to Jake, SJC and Security</div>
 </header>
 <main>
 <div id="msg" role="status"></div>
@@ -186,7 +186,7 @@ window.SolaceSecurity = {
   <div class="full"><label for="guests">Guest names and needs <span class="hint">(dietary, arrival times, cars)</span></label><textarea id="guests"></textarea></div>
   <div class="full"><label for="vendors">Vendors coming <span class="hint">(catering, rentals, valet, with arrival times)</span></label><textarea id="vendors"></textarea></div>
   <div class="full"><label for="notes">Notes</label><textarea id="notes"></textarea></div>
-  <div><label>Housekeeping Manager checklist</label><div id="hk_box"></div><label style="margin-top:12px">Vendor Project Manager checklist</label><div id="hm_box"></div></div>
+  <div><label>House checklist</label><div id="hk_box"></div><label style="margin-top:12px">Vendor checklist</label><div id="hm_box"></div></div>
   <div><label>Security checklist</label><div id="sc_box"></div></div>
   <div class="full"><label for="sec">Security (L4S) email <span class="hint">(saved for next time)</span></label><input id="sec" type="email" placeholder="L4S supervisor email"></div>
   <div class="full btns"><button type="button" class="go" id="save">Save</button><button type="button" id="new">Start a New One</button></div>
@@ -194,7 +194,7 @@ window.SolaceSecurity = {
 <h2>Coming Up</h2><div id="list" class="list"></div>
 <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Past</summary><div id="past" class="list" style="margin-top:8px"></div></details>
 <div class="btns" style="margin-top:24px"><button type="button" class="sm" id="backup">Download Backup</button><label class="sm" style="margin:0"><span class="tab" style="display:inline-flex;align-items:center;min-height:36px;font-size:14px;cursor:pointer">Restore Backup</span><input type="file" id="restore" accept=".json" hidden></label></div>
-<p class="foot">Solace Management · Beverly Hills (1014 N. Roxbury Drive) and Malibu (26814 Malibu Cove Colony). Drafts save in this browser on this computer.</p>
+<p class="foot">Xanadu 3 LLC · Beverly Hills (1014 N. Roxbury Drive) and Malibu (26814 Malibu Cove Colony). Drafts save in this browser on this computer.</p>
 </main>
 <script>
 (() => {
@@ -229,7 +229,7 @@ const when = e => fd(e.d1) + (e.d2 && e.d2 !== e.d1 ? ' to ' + fd(e.d2) : '') + 
 function setForm(e){ cur = e || null; FIELDS.forEach(i => $(i).value = (e && e[i]) || ($(i).tagName==='SELECT' ? $(i).options[0].value : ''));
   HM.forEach((_,k) => $('hm'+k).checked = !!(e && e.hm && e.hm[k])); SC.forEach((_,k) => $('sc'+k).checked = !!(e && e.sc && e.sc[k]));
   $('fh').textContent = e ? 'Edit: ' + e.name : 'Add Guests, an Event or a Meeting'; }
-const owner = e => e.kind === 'Event' ? 'Vendor Project Manager' : 'Personal Assistant to SJC';
+const owner = e => 'Xanadu 3 LLC';
 const subject = e => '[Solace] Event Brief: ' + e.name + ' (' + (e.house === 'Malibu' ? '[MB] ' : '[BH] ') + e.house + ') - ' + fd(e.d1) + (e.d2 && e.d2 !== e.d1 ? ' to ' + fd(e.d2) : '');
 function body(e){
   const L = ['Hi Jake, SJC and Security,','','Here is the brief for ' + e.name + ' at ' + (e.house === 'Malibu' ? '[MB] ' : '[BH] ') + e.house + '.','',
@@ -237,7 +237,7 @@ function body(e){
   if (e.guests) L.push('GUESTS AND NEEDS', ...e.guests.split('\n').map(x => '- ' + x), '');
   if (e.vendors) L.push('VENDORS COMING', ...e.vendors.split('\n').map(x => '- ' + x), '');
   const ck = (t,k) => (e.hm && e.hm[k] ? '[x] ' : '[ ] ') + t;
-  L.push('HOUSEKEEPING MANAGER CHECKLIST', ...HM.slice(0,2).map((t,k) => ck(t,k)), '', 'VENDOR PROJECT MANAGER CHECKLIST', ...HM.slice(2).map((t,k) => ck(t,k+2)), '', 'SECURITY CHECKLIST', ...SC.map((t,k) => (e.sc && e.sc[k] ? '[x] ' : '[ ] ') + t));
+  L.push('HOUSE CHECKLIST', ...HM.slice(0,2).map((t,k) => ck(t,k)), '', 'VENDOR CHECKLIST', ...HM.slice(2).map((t,k) => ck(t,k+2)), '', 'SECURITY CHECKLIST', ...SC.map((t,k) => (e.sc && e.sc[k] ? '[x] ' : '[ ] ') + t));
   if (e.notes) L.push('', 'NOTES', e.notes);
   L.push('', 'Thank you,', owner(e));
   return L.join('\n');
@@ -246,7 +246,7 @@ function sendMail(e){ const to = ['jake@clooco.com','sjc@clooco.com'].concat(Sol
 const fold = l => { const o=[]; while (l.length>74){ o.push(l.slice(0,74)); l=' '+l.slice(74); } o.push(l); return o.join('\r\n'); };
 const esc = s => String(s).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
 async function ics(e){ const st = new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z', D = s => s.replace(/-/g,'');
-  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Solace Management//Guests and Events//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VTIMEZONE','TZID:America/Los_Angeles','BEGIN:DAYLIGHT','TZOFFSETFROM:-0800','TZOFFSETTO:-0700','TZNAME:PDT','DTSTART:19700308T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:-0700','TZOFFSETTO:-0800','TZNAME:PST','DTSTART:19701101T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE','BEGIN:VEVENT','UID:solace-event-'+e.id+'@solacemgmt','DTSTAMP:'+st];
+  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Xanadu 3 LLC//Guests and Events//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VTIMEZONE','TZID:America/Los_Angeles','BEGIN:DAYLIGHT','TZOFFSETFROM:-0800','TZOFFSETTO:-0700','TZNAME:PDT','DTSTART:19700308T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:-0700','TZOFFSETTO:-0800','TZNAME:PST','DTSTART:19701101T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE','BEGIN:VEVENT','UID:solace-event-'+e.id+'@solacemgmt','DTSTAMP:'+st];
   if (e.t1) { const end = e.t2 || e.t1; L.push('DTSTART;TZID=America/Los_Angeles:'+D(e.d1)+'T'+e.t1.replace(':','')+'00','DTEND;TZID=America/Los_Angeles:'+D(e.d2||e.d1)+'T'+end.replace(':','')+'00'); }
   else { const n = pd(e.d2||e.d1); n.setDate(n.getDate()+1); L.push('DTSTART;VALUE=DATE:'+D(e.d1),'DTEND;VALUE=DATE:'+ymd(n).replace(/-/g,'')); }
   L.push('SUMMARY:'+esc(e.kind+': '+e.name+' ('+e.house+')'),'DESCRIPTION:'+esc(body(e).split('\n').slice(4,-3).join('\n')),'LOCATION:'+esc(ADDR[e.house]),'END:VEVENT','END:VCALENDAR');
@@ -264,7 +264,7 @@ $('save').onclick = () => { const e = cur || { id: Date.now().toString(36) }; FI
   if (!e.name || !e.d1) return msg('Add a name and a start date.', true); if (e.d2 && e.d2 < e.d1) return msg('The end date is before the start date.', true);
   if (!cur) S.push(e); save(); render(); setForm(e); msg('Saved. Use Email Brief to send it to Jake, SJC and security.'); };
 $('new').onclick = () => { setForm(null); msg(''); };
-$('backup').onclick = async () => msg(SolaceSaved(await SolaceSave('Solace Guests and Events Backup ' + ymd(new Date()) + '.json', new Blob([JSON.stringify(S)],{type:'application/json'}), 'json'), 'Backup'));
+$('backup').onclick = async () => msg(SolaceSaved(await SolaceSave('Xanadu 3 Guests and Events Backup ' + ymd(new Date()) + '.json', new Blob([JSON.stringify(S)],{type:'application/json'}), 'json'), 'Backup'));
 $('restore').onchange = async ev => { const f = ev.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); if (!Array.isArray(d)) throw 0; S = d; save(); render(); msg('Backup restored.'); } catch(x){ msg('That file isn’t a Guests and Events backup.', true); } ev.target.value=''; };
 setForm(null); render();
 

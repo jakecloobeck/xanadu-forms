@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solace Incident Report</title>
+<title>Xanadu 3 Incident Report</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -154,7 +154,7 @@ window.SolaceTextPdf = function (title, subtitle, text, colorOf) {
     parts.forEach(p => { if (y > B) { doc.addPage(); y = 56; } doc.text(p, M + ind, y); y += t.trim() ? 13.5 : 7; });
   });
   const n = doc.getNumberOfPages();
-  for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(130); doc.text('Solace Management  -  Confidential', M, 770); doc.text(i + ' / ' + n, W - M, 770, { align: 'right' }); }
+  for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(130); doc.text('Xanadu 3 LLC  -  Confidential', M, 770); doc.text(i + ' / ' + n, W - M, 770, { align: 'right' }); }
   return doc.output('blob');
 };
 window.SolaceSecurity = {
@@ -168,7 +168,7 @@ window.SolaceSecurity = {
 <header>
   <h1>Incident Report</h1>
   <p>Fill this out the same day as any damage, complaint, injury, safety or conduct problem. Stick to facts: what happened, who, when and where.</p>
-  <div class="who">Housekeeping Manager (or any manager) · Private: to Jake and Elias only</div>
+  <div class="who">Housekeeper Forms · Private: to Jake and Elias only</div>
 </header>
 <main>
 <div id="msg" role="status"></div>
@@ -196,7 +196,7 @@ window.SolaceSecurity = {
 <p class="autonote">Private. Nothing is kept on this computer after you send: the email goes to Jake and Elias and saves to Jake's OneDrive. Serious? Call Jake at (310) 717-3335 now, then send this.</p>
 </form>
 
-<p class="foot">Solace Management · Beverly Hills (1014 N. Roxbury Drive) and Malibu (26814 Malibu Cove Colony). Drafts save in this browser on this computer.</p>
+<p class="foot">Xanadu 3 LLC · Beverly Hills (1014 N. Roxbury Drive) and Malibu (26814 Malibu Cove Colony). Drafts save in this browser on this computer.</p>
 </main>
 <script>
 (() => {

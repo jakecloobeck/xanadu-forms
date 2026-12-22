@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Solace Forms</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Xanadu 3 Forms</title>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F3F7FA;color:#22313F;font:16px/1.5 Figtree,system-ui,sans-serif}
@@ -22,24 +22,28 @@ a.form span{display:block;font-weight:400;color:#5F6F7D;font-size:14px}
 .roles span{color:#6b7280;font-size:14px;margin-right:2px}
 .roles button{font:inherit;font-size:14px;font-weight:600;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #cfd8e3;background:#fff;color:#0C447C;cursor:pointer}
 .roles button.on{background:#0C447C;color:#fff;border-color:#0C447C}
+.grp{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut,#6b7280);margin:18px 0 6px}
 </style></head>
 <body><main>
-<h1>Solace Forms</h1>
-<p>Beverly Hills and Malibu. Start here every day. Pick your role once and this list shows what’s due and what’s already sent.</p>
+<h1>Xanadu 3 Forms</h1>
+<p>Beverly Hills and Malibu. Start here every day. This list shows what’s due and what’s already sent.</p>
 
-<div class="roles" id="roles"><span>I am the</span><button type="button" data-r="hk">Housekeeping Manager</button><button type="button" data-r="vp">Vendor Project Manager</button><button type="button" data-r="pa">Personal Assistant</button><button type="button" data-r="all">Show all</button></div>
 <h2 id="wkTitle">This Week</h2>
 <div class="card" id="tasks"></div>
 <p class="rule"><b>One rule:</b> never save vendor documents, proposals or invoices on this computer. Forward the email to jake@clooco.com and it files itself in Jake’s OneDrive.</p>
 
 <h2>Forms</h2>
-<a class="form" data-r="hk" href="staff-schedule.html">Staff Schedule and Time Off<span>Housekeeping Manager · Who’s on duty, time off · To Security, Jake and SJC copied</span></a>
-<a class="form" data-r="hk" href="housekeeper-reviews.html">Monthly Housekeeper Reviews<span>Housekeeping Manager · To Jake and Elias only · By the 5th</span></a>
-<a class="form" data-r="hk" href="incident-report.html">Incident Report<span>Housekeeping Manager or any manager · Same day · Private: Jake and Elias only</span></a>
-<a class="form" data-r="hk" href="shift-checklist.html">Daily Shift Checklist<span>Housekeepers, on their phones · End of every shift · Goes to the Housekeeping Manager</span></a>
-<a class="form" data-r="vp" href="project-review.html">Weekly Project Review and Friday Packet<span>Vendor Project Manager · Vendors, repairs, orders, reschedules · Friday Packet to Jake, SJC and Elias</span></a>
-<a class="form" data-r="vp" href="vendors.html">Vendors and W-9s<span>Vendor Project Manager · W-9, insurance, new vendors · Documents go to Jake</span></a>
-<a class="form" data-r="vp pa" href="guests-events.html">Guests and Events<span>Guests: Personal Assistant · Events: Vendor Project Manager · Brief to Jake, SJC and Security</span></a>
+<h3 class="grp">Housekeeper Forms</h3>
+<a class="form" data-r="hk" href="shift-checklist.html">Daily Shift Checklist<span>Housekeepers, on their phones · End of every shift</span></a>
+<a class="form" data-r="hk" href="staff-schedule.html">Staff Schedule and Time Off<span>Who’s on duty, time off · To Security, Jake and SJC copied · Fridays</span></a>
+<a class="form" data-r="hk" href="housekeeper-reviews.html">Monthly Housekeeper Reviews<span>To Jake and Elias only · By the 5th</span></a>
+<a class="form" data-r="hk" href="incident-report.html">Incident Report<span>Same day · Private: Jake and Elias only</span></a>
+<h3 class="grp">Vendor Forms</h3>
+<a class="form" data-r="vp" href="project-review.html">Weekly Project Review and Friday Packet<span>Vendors, repairs, orders, reschedules · Friday Packet to Jake, SJC and Elias</span></a>
+<a class="form" data-r="vp" href="vendors.html">Vendors and W-9s<span>W-9, insurance, new vendors · Documents go to Jake</span></a>
+<h3 class="grp">Personal Assistant Forms</h3>
+<a class="form" data-r="pa" href="guests-events.html">Guests and Events<span>Guests, meetings and events · Brief to Jake, SJC and Security</span></a>
+<h3 class="grp">Security Forms</h3>
 <a class="form" data-r="sec" href="security-weekly.html">Security Weekly<span>Lions 4 Security supervisor · To Jake and SJC · Fridays</span></a>
 </main>
 <script>
@@ -55,7 +59,7 @@ const wk = monday(today), nwk = addDays(wk,7), fri = addDays(wk,4);
 const o = {month:'short', day:'numeric'};
 $('wkTitle').textContent = 'This Week · ' + wk.toLocaleDateString('en-US',o) + ' to ' + addDays(wk,6).toLocaleDateString('en-US',o);
 const T = [];
-let R = 'all'; try { R = localStorage.getItem('solace-role') || 'all'; } catch(e){}
+let R = 'all';
 const add = (state, title, note, href, label, role) => T.push({state, title, note, href, label, role});
 const isFriOrLater = today >= fri;
 
@@ -105,7 +109,7 @@ function draw(){
 }
 function roles(){ document.querySelectorAll('#roles button').forEach(b => b.classList.toggle('on', b.dataset.r === R));
   document.querySelectorAll('a.form').forEach(a => { a.style.display = (R === 'all' || a.dataset.r.split(' ').includes(R)) ? '' : 'none'; }); }
-document.querySelectorAll('#roles button').forEach(b => b.onclick = () => { R = b.dataset.r; try { localStorage.setItem('solace-role', R); } catch(e){} roles(); draw(); });
+[].forEach(b => b.onclick = () => { R = b.dataset.r; try { localStorage.setItem('solace-role', R); } catch(e){} roles(); draw(); });
 roles(); draw();
 
 // 7. vendor insurance (reads the Vendors page)
