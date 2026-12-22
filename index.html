@@ -47,7 +47,7 @@ h1{margin:4px 0 0;font-size:clamp(32px,5vw,44px);font-weight:800;color:#0F2A47;l
 .go{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #CFD8E3;background:#fff;color:#0C447C;font-weight:700;text-decoration:none;font-size:14px;white-space:nowrap}
 .sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:30px 0 12px}
 .sec-h h2{margin:0;font-size:21px;font-weight:800;color:#0F2A47}
-.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"hk hk pa va" "hk hk se va";gap:16px;align-items:start}
+.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"hk hk pa se" "hk hk va va";gap:16px;align-items:start}
 .grp.hk{grid-area:hk}.grp.pa{grid-area:pa}.grp.se{grid-area:se}.grp.va{grid-area:va}
 .grp.hk .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
 .grp h3{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#5B6B80}
@@ -73,7 +73,7 @@ h1{margin:4px 0 0;font-size:clamp(32px,5vw,44px);font-weight:800;color:#0F2A47;l
 .rule{margin-top:26px;background:#E6F1FB;color:#0C447C;border-radius:14px;padding:12px 16px;font-size:14px}
 .empty{color:#5B6B80;font-size:14px;padding:4px 0}
 [hidden]{display:none!important}
-@media(max-width:900px){.top{grid-template-columns:1fr 1fr}.fri{grid-column:1/-1}.groups{grid-template-columns:1fr 1fr;grid-template-areas:"hk hk" "pa va" "se va"}}
+@media(max-width:900px){.top{grid-template-columns:1fr 1fr}.fri{grid-column:1/-1}.groups{grid-template-columns:1fr 1fr;grid-template-areas:"hk hk" "pa se" "va va"}}
 @media(max-width:640px){.top{grid-template-columns:1fr}.groups{grid-template-columns:1fr;grid-template-areas:"hk" "pa" "se" "va"}.grp.hk .tiles{grid-template-columns:1fr}.week{grid-template-columns:repeat(7,minmax(118px,1fr));overflow-x:auto;padding-bottom:6px}.task{grid-template-columns:22px minmax(0,1fr)}.task .go{grid-column:2;justify-self:start}}
 @media (prefers-reduced-motion: reduce){.tile{transition:none}}
 </style>
@@ -101,9 +101,9 @@ h1{margin:4px 0 0;font-size:clamp(32px,5vw,44px);font-weight:800;color:#0F2A47;l
 <div class="groups" id="groups">
   <div class="grp hk"><h3>Housekeeper Forms</h3>
   <div class="tiles">
-    <a class="tile phone" href="housekeepers.html" data-k="housekeeper phone home spanish checklist broke low"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><div><b>Housekeeper Home</b><span>For their phones · English and Spanish</span></div></a>
     <a class="tile" href="shift-checklist.html" data-k="daily shift checklist housekeeper end of shift"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><div><b>Daily Shift Checklist</b><span>End of every shift</span></div></a>
-    <a class="tile red" href="incident-report.html" data-k="incident report broken damage injury complaint accident"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><b>Incident Report</b><span>Same day · Private</span></div></a>
+    <a class="tile phone" href="housekeepers.html" data-k="housekeeper phone home spanish checklist broke low"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><div><b>Housekeeper Home</b><span>For their phones · English and Spanish</span></div></a>
+    <a class="tile red" href="incident-report.html" data-k="incident report broken damage injury complaint accident"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div><b>Incident Report</b><span>Same day · To SJC and Elias</span></div></a>
     <a class="tile" href="housekeeper-reviews.html" data-k="monthly housekeeper reviews performance"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="2" aria-hidden="true"><path d="M12 2l3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9z"/></svg><div><b>Monthly Housekeeper Reviews</b><span>By the 5th</span></div></a>
     <a class="tile" href="new-hire.html" data-k="new hire setup onboarding gusto"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="2" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21c1-4 3.5-6 7-6s6 2 7 6M19 7v6M16 10h6"/></svg><div><b>New Hire Setup</b><span>To Jake for Gusto</span></div></a>
     <a class="tile" href="offboarding.html" data-k="offboarding leaving quit fired keys codes final pay"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0C447C" stroke-width="2" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21c1-4 3.5-6 7-6s6 2 7 6M16 10h6"/></svg><div><b>Offboarding Checklist</b><span>Keys, codes, final pay</span></div></a>
@@ -116,6 +116,7 @@ h1{margin:4px 0 0;font-size:clamp(32px,5vw,44px);font-weight:800;color:#0F2A47;l
     <a class="tile" href="guests-events.html" data-k="guests events party dinner visit meeting"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4B3A99" stroke-width="2" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg><div><b>Guests and Events</b><span>Brief to Jake, SJC, Security</span></div></a>
   </div>
   <div class="grp se"><h3>Security Forms</h3>
+    <a class="tile red" href="security-incident.html" data-k="security incident report trespass alarm theft police break in"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M12 8v4M12 15v.5"/></svg><div><b>Security Incident Report</b><span>Same day · To SJC and Elias</span></div></a>
     <a class="tile" href="security-weekly.html" data-k="security weekly l4s lions gate cameras"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#15733C" stroke-width="2" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg><div><b>Security Weekly</b><span>Fridays · To Jake and SJC</span></div></a>
   </div>
   <div class="grp va"><h3>Vendor Forms</h3>

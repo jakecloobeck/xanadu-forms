@@ -168,7 +168,7 @@ window.SolaceSecurity = {
 <header>
   <h1>Incident Report</h1>
   <p>Fill this out the same day as any damage, complaint, injury, safety or conduct problem. Stick to facts: what happened, who, when and where.</p>
-  <div class="who">Housekeeper Forms · Private: to Jake and Elias only</div>
+  <div class="who">Housekeeper Forms · Private: to SJC and Elias only</div>
 </header>
 <main>
 <div id="msg" role="status"></div>
@@ -192,8 +192,8 @@ window.SolaceSecurity = {
 </div>
 <label style="margin-top:14px">Follow-up</label><div id="fu_rb"></div>
 </div>
-<div class="btnrow"><button type="button" class="go" id="send">Email Report to Jake and Elias</button><button type="button" id="clear">Clear Form</button></div>
-<p class="autonote">Private. Nothing is kept on this computer after you send: the email goes to Jake and Elias and saves to Jake's OneDrive. Serious? Call Jake at (310) 717-3335 now, then send this.</p>
+<div class="btnrow"><button type="button" class="go" id="send">Email Report to SJC and Elias</button><button type="button" id="clear">Clear Form</button></div>
+<p class="autonote">Private. Nothing is kept on this computer after you send: the email goes to SJC and Elias and saves to Jake's OneDrive. Serious? Call Jake at (310) 717-3335 now, then send this.</p>
 </form>
 
 <p class="foot">Xanadu 3 LLC · Beverly Hills (1014 N. Roxbury Drive) and Malibu (26814 Malibu Cove Colony). Drafts save in this browser on this computer.</p>
@@ -226,7 +226,7 @@ $('send').onclick = () => {
   if (miss.length) return msg('Fill in: ' + miss.join(', ') + '.', true);
   const fu = val('fu'), serious = /^Serious/.test(fu), warn = /^Warning/.test(fu);
   const dt = $('d').value ? new Date($('d').value + 'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}) : '';
-  const L = ['Hi Jake and Elias,','', 'Incident report below. Private: Jake and Elias only.',''];
+  const L = ['Hi SJC and Elias,','', 'Incident report below. Private: SJC and Elias only.',''];
   if (serious) L.push('URGENT: SERIOUS INCIDENT. Jake has been or is being called.','');
   else if (warn) L.push('REVIEW: Warning Notice needed. Jake approves first.','');
   L.push('=== ' + tag(val('house')) + ' ' + val('house').toUpperCase() + ' ===',
@@ -235,8 +235,8 @@ $('send').onclick = () => {
     'WHAT HAPPENED', val('desc'), '', 'ACTIONS TAKEN', val('act') || 'None yet', '',
     '- Witnesses: ' + (val('wit') || 'None'), '- Photos, CCTV or statements saved: ' + (val('evid') || 'Not answered'), '- Follow-up: ' + fu, '', 'Thank you,', val('by'));
   const subj = '[Solace] Incident Report: ' + (serious ? 'SERIOUS - ' : '') + val('type') + ' - ' + val('house') + ' - ' + ($('d').value || ymd(new Date()));
-  openMail(['jake@clooco.com','edabaie@dabaiekelley.com'], subj, L.join('\n'));
-  msg('Email opened to Jake and Elias. Tap Send in your email, then Clear Form.' + (serious ? ' Call Jake now if you haven’t.' : ''));
+  openMail(['edabaie@dabaiekelley.com','sjc@clooco.com'], subj, L.join('\n'));
+  msg('Email opened to SJC and Elias. Tap Send in your email, then Clear Form.' + (serious ? ' Call Jake now if you haven’t.' : ''));
 };
 $('clear').onclick = ev => { const b = ev.target; if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'Tap again to clear'; return setTimeout(()=>{ b.textContent='Clear Form'; delete b.dataset.arm; },4000); }
   try { localStorage.removeItem(K); } catch(e){} load(); b.textContent='Clear Form'; delete b.dataset.arm; msg('Cleared.'); };
