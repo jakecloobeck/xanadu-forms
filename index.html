@@ -23,6 +23,11 @@ h1{margin:4px 0 0;font-size:clamp(32px,5vw,44px);font-weight:800;line-height:1.0
 .dayseg{display:inline-flex;background:#ffffff1a;border-radius:999px;padding:4px;gap:4px;margin-bottom:12px}
 .dayseg button{border:0;background:transparent;color:#CFE0F3;font:inherit;font-weight:700;font-size:15px;border-radius:999px;padding:8px 18px;min-height:40px;cursor:pointer}
 .dayseg button[aria-pressed=true]{background:#fff;color:#0F2A47}
+.dayseg button small{display:block;font-size:11px;font-weight:600;opacity:.8;line-height:1.1}
+.dayseg button.td{box-shadow:inset 0 0 0 2px #ffffff55}
+.dayseg .wk{padding:8px 12px;font-size:18px;line-height:1}
+.dayrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}.dayrow .dayseg{margin-bottom:0}
+@media(max-width:700px){.dayseg{display:flex;width:100%;overflow-x:auto}.dayseg button{padding:6px 10px;flex:1 0 auto}}
 .houses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .house{background:#fff;color:#1F2937;border-radius:22px;padding:20px;border-top:6px solid #0C447C}
 .house.mb{border-top-color:#378ADD}
@@ -79,7 +84,7 @@ h1{margin:4px 0 0;font-size:clamp(32px,5vw,44px);font-weight:800;line-height:1.0
   <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6B80" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="What do you need? Try “invite” or “broken”" aria-label="Search forms"></label>
 </div>
 
-<div class="dayseg" role="group" aria-label="Pick a day"><button type="button" id="d0" aria-pressed="true">Today</button><button type="button" id="d1" aria-pressed="false">Tomorrow</button></div>
+<div class="dayrow"><div class="dayseg" role="group" aria-label="Pick a day" id="days"></div></div>
 <div class="houses" id="houses"></div>
 
 <div class="sec-h"><h2>Forms</h2><span class="empty" id="nomatch" hidden>No form matches that. Try another word.</span></div>
@@ -144,7 +149,8 @@ function data(d){
 }
 function row(cls, avtxt, title, lines, done){ const r = el('div','row'), t = el('div'); const b = el('b', null, title); if (done) b.append(el('span','done','Done')); t.append(b, ...lines.filter(Boolean).map(l => el('small', null, l))); r.append(el('div','av ' + cls, avtxt), t); return r; }
 function draw(){
-  const when = ymd(day) === ymd(today) ? 'today' : 'tomorrow';
+  const diff = Math.round((day - today) / 864e5);
+  const when = diff === 0 ? 'today' : diff === 1 ? 'tomorrow' : diff === -1 ? 'yesterday' : day.toLocaleDateString('en-US',{weekday:'long'});
   $('houses').replaceChildren(...data(day).map(([k, name, tag, staff, vend, guests]) => {
     const card = el('section','house' + (k === 'mb' ? ' mb' : '')); card.setAttribute('aria-label', name + ' ' + when);
     const h = el('h2', null, name); h.append(el('span','tag', tag)); card.append(h);
@@ -168,7 +174,18 @@ function draw(){
       card.append(p); }
     return card; }));
 }
-[['d0',0],['d1',1]].forEach(([id,n]) => $(id).onclick = () => { day = addDays(today, n); $('d0').setAttribute('aria-pressed', n === 0); $('d1').setAttribute('aria-pressed', n === 1); draw(); });
+let wk = monday(today);
+function drawDays(){
+  const btn = (txt, lab, fn, cls) => { const b = el('button', cls || null); b.type = 'button'; b.append(txt); b.setAttribute('aria-label', lab); b.onclick = fn; return b; };
+  const kids = [btn('‹', 'Previous week', () => { wk = addDays(wk, -7); day = wk; drawDays(); draw(); }, 'wk')];
+  for (let i = 0; i < 7; i++) { const d = addDays(wk, i), isT = ymd(d) === ymd(today);
+    const b = el('button', isT ? 'td' : null); b.type = 'button';
+    b.append(isT ? 'Today' : d.toLocaleDateString('en-US',{weekday:'short'}), el('small', null, d.toLocaleDateString('en-US',{month:'short', day:'numeric'})));
+    b.setAttribute('aria-pressed', ymd(d) === ymd(day)); b.onclick = () => { day = d; drawDays(); draw(); }; kids.push(b); }
+  kids.push(btn('›', 'Next week', () => { wk = addDays(wk, 7); day = wk; drawDays(); draw(); }, 'wk'));
+  $('days').replaceChildren(...kids);
+}
+drawDays();
 draw();
 fetch('vendors.html').then(r => r.text()).then(h => { const m = h.match(/const V = (\[[\s\S]*?\]);\n/); if (!m) return; const V = JSON.parse(m[1]); let bad = 0;
   V.forEach(v => { if (!v.coiReq) return; if (!v.coi || !v.exp) { if (!v.coi) bad++; return; } const [y,mo,d] = v.exp.split('-').map(Number); if (new Date(y,mo-1,d) < today) bad++; });
